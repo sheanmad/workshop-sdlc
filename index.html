@@ -1373,7 +1373,7 @@ body.snap .slide *{transition:none!important;animation:none!important}
     <p>[The pen line leads into the notebook.] The phases take an idea to software people use, and keep it alive. Hands-on today: Plan, Design, Implement. Short, no hands-on: Test, Deploy, Maintain (the pencil words).</p>
     <p>SDLC: Software Development Life Cycle. Six phases. Plan: what and for whom. Design: the shape of the solution. Implement: the code. Test: is it right. Deploy: get it to users. Maintain: watch, fix, improve.</p>
     <p>This is how I sketch it in my notebook: a loop, not a line, because Maintain feeds the next Plan. Every product you use is somewhere on this loop right now.</p>
-    <p>Red pen: hands-on today. We go inside three of these phases with our case, starting with Plan. [Next dives into the word "Plan".]</p>
+    <p>Red pen: hands-on today. We go inside three of these phases with our case, starting with Plan. Everything I show today, any coding agent can do: I used Claude; you'll do the same steps in OpenCode. [Next dives into the word "Plan".]</p>
   </aside>
 </section>
 
@@ -1439,12 +1439,12 @@ body.snap .slide *{transition:none!important;animation:none!important}
   </aside>
 </section>
 
-<!-- 7 ── PLAN · ASK FIRST (book: the prompt on an index card, Claude's questions with our answers in pen) ── -->
+<!-- 7 ── PLAN · ASK FIRST (book: the prompt on an index card, the AI's questions with our answers in pen) ── -->
 <section class="slide" id="s-ask" data-place="room" data-phase="plan" data-title="Plan · AI asks first">
   <div class="pg" data-page="10">
     <div class="abs" style="left:64px;top:84px;width:612px"><div class="kick">1 of 4</div><h2 class="hl">Make the AI ask before it writes.</h2></div>
     <div class="abs xcard" style="left:70px;top:320px;width:600px;transform:rotate(-1.2deg)"><i class="tp"></i>
-      <div class="who"><span>Prompt · Claude</span></div>
+      <div class="who"><span>Prompt · AI</span></div>
       <p class="prompt">Read 00-request.md: a WhatsApp chat from Nadia, founder of KILAT.
 
 Before you write a brief, ask me at most 5 questions whose answers would change the scope. Then wait for my answers.
@@ -1454,7 +1454,7 @@ Before you write a brief, ask me at most 5 questions whose answers would change 
   </div>
   <div class="pg" data-page="11">
     <div class="paper sheet abs tape qa-sheet" style="left:64px;top:150px;width:612px;transform:rotate(.7deg)">
-      <div class="who"><span class="ai">Claude · 5 questions</span><span class="pen">answers in pen</span></div>
+      <div class="who"><span class="ai">AI · 5 questions</span><span class="pen">answers in pen</span></div>
       <ol class="qa">
         <li><span>Who pre-orders first?</span><b>IG followers, 18–30</b></li>
         <li><span>What number = success?</span><b>500 pre-orders in 30 days</b></li>
@@ -1478,10 +1478,10 @@ Before you write a brief, ask me at most 5 questions whose answers would change 
     .qa b{font:700 36px/1.1 var(--hand);color:var(--pen);margin-top:4px}
   </style>
   <aside class="notes">
-    <p>Prompt 1 in kit/PROMPTS.md (the Copy prompt button copies all of it). Our answers are there too, to paste after Claude's questions.</p>
-    <p>Full questions Claude asked: who should pre-order first (IG followers, cafés, resellers)? What number makes the launch a success? Take payment now, or reserve and pay on delivery? What does “premium” mean to your buyers? Is 3D needed, and must it run on cheap laptops? Team answers: IG followers 18–30 in Jakarta + Bandung; 500 pre-orders in 30 days; reserve now, pay on delivery; it looks ice cold, like an ad; yes, the can is the star, a website first, on a laptop.</p>
+    <p>Prompt 1 in kit/PROMPTS.md (the Copy prompt button copies all of it). Our answers are there too, to paste after the AI's questions.</p>
+    <p>Full questions the AI asked: who should pre-order first (IG followers, cafés, resellers)? What number makes the launch a success? Take payment now, or reserve and pay on delivery? What does “premium” mean to your buyers? Is 3D needed, and must it run on cheap laptops? Team answers: IG followers 18–30 in Jakarta + Bandung; 500 pre-orders in 30 days; reserve now, pay on delivery; it looks ice cold, like an ad; yes, the can is the star, a website first, on a laptop.</p>
     <p>The single most useful prompting habit for beginners: don't ask the AI to do the work yet. Ask it to ask you. (Point at the prompt card.)</p>
-    <p>Claude came back with five questions. They are exactly the holes we circled in Nadia's chat, plus two more.</p>
+    <p>The AI came back with five questions. They are exactly the holes we circled in Nadia's chat, plus two more.</p>
     <p>The answers in red pen come from people: Nadia and the team. 500 pre-orders in 30 days. Reserve now, pay on delivery. “Premium” means it looks ice cold. A website first, on a laptop; a mobile version waits for iteration 3. The AI cannot know these. It can only make sure we don't forget to decide them.</p>
   </aside>
 </section>
@@ -1489,10 +1489,10 @@ Before you write a brief, ask me at most 5 questions whose answers would change 
 <!-- 8 ── PLAN · BRIEF (book: the brief printed and taped in; the red pen cuts it, and talks back on the facing page) ── -->
 <section class="slide" id="s-brief" data-place="room" data-phase="plan" data-title="Plan · The brief">
   <div class="pg" data-page="12">
-    <div class="abs" style="left:64px;top:84px;width:612px"><div class="kick">2 of 4</div><h2 class="hl">Claude drafts. We cut.</h2></div>
+    <div class="abs" style="left:64px;top:84px;width:612px"><div class="kick">2 of 4</div><h2 class="hl">AI drafts. We cut.</h2></div>
     <div class="paper sheet abs tape brief-sheet" style="left:64px;top:236px;width:612px;transform:rotate(.6deg)">
       <svg class="abs brief-brace" viewBox="0 0 60 190" aria-hidden="true"><path d="M8 6 C 34 8, 30 40, 32 80 C 33 92, 40 95, 52 96 C 40 97, 33 102, 32 114 C 30 150, 34 182, 8 184"/></svg>
-      <h4>KILAT pre-order page · Brief v0.1</h4><div class="meta">drafted by Claude · red pen by Shean</div>
+      <h4>KILAT pre-order page · Brief v0.1</h4><div class="meta">drafted by AI · red pen by Shean</div>
       <div class="k">Goal</div><p><span class="ring">500 pre-orders in 30 days</span></p>
       <div class="k">Feel in 5 seconds</div><p>“That looks ice cold. I want one.”</p>
       <div class="k">Scope</div>
@@ -1538,7 +1538,7 @@ Before you write a brief, ask me at most 5 questions whose answers would change 
   </style>
   <aside class="notes">
     <p>What the AI did: turned 5 answers into a one-page brief, plus 4 features nobody asked for. What we did: cut the extras. Version 1 only has to prove the feeling, and pass the order on: Pre-order opens WhatsApp with the order text filled in, because Nadia already takes orders there. No server, no database. A pre-order form with an API is version 2. Website first, for a laptop; a mobile version is iteration 3. Done when (the card on the right, from context/01-brief.md): can + Pre-order button visible in 2 s on a laptop · the splash plays once and never covers the button · Pre-order opens WhatsApp with the order text · on a small 1280 px laptop nothing scrolls sideways and the Pre-order step fits · without WebGL a still image shows and Pre-order still works.</p>
-    <p>From the answers, Claude drafted a one-page brief. And like most AI drafts, it over-delivered: accounts, online payment, an admin dashboard, a blog in two languages.</p>
+    <p>From the answers, the AI drafted a one-page brief. And like most AI drafts, it over-delivered: accounts, online payment, an admin dashboard, a blog in two languages.</p>
     <p>None of it is wrong. All of it is too much for a first loop. The red pen is the most important tool in this phase: we cut everything that doesn't help prove the one thing version 1 must prove: people see the can, feel “ice cold”, and pre-order. Even the order form waits: in version 1 the button opens WhatsApp.</p>
     <p>Note the “Done when” line. Those are acceptance criteria: sentences you can check true or false. The coding agent will use exactly these later to check its own work.</p>
   </aside>
@@ -1547,7 +1547,7 @@ Before you write a brief, ask me at most 5 questions whose answers would change 
 <!-- 9 ── PLAN · KANBAN (book: sticky notes across a spread, placed by hand) ── -->
 <section class="slide" id="s-board" data-place="room" data-phase="plan" data-title="Plan · Backlog on a Kanban board">
   <div class="pg" data-page="14">
-    <div class="abs" style="left:64px;top:84px;width:612px"><div class="kick">3 of 4</div><h2 class="hl">Claude proposed 15 cards. We kept 7 for v1.</h2></div>
+    <div class="abs" style="left:64px;top:84px;width:612px"><div class="kick">3 of 4</div><h2 class="hl">AI proposed 15 cards. We kept 7 for v1.</h2></div>
     <div class="abs board" id="board" style="left:0;top:0;width:740px;height:1050px"></div>
   </div>
   <div class="pg" data-page="15">
@@ -1555,7 +1555,7 @@ Before you write a brief, ask me at most 5 questions whose answers would change 
     <div class="ext abs" style="left:500px;top:96px"><button data-copy="p-board">Copy prompt</button></div>
   </div>
   <aside class="notes">
-    <p>Prompt 2 in kit/PROMPTS.md (Copy prompt, top right): “Read context/01-brief.md. Break it into tasks small enough for one person in one day. Tag each: design, frontend, data, API, QA. Write each task on one line as [tag] task.” Claude proposed 15 cards.</p>
+    <p>Prompt 2 in kit/PROMPTS.md (Copy prompt, top right): “Read context/01-brief.md. Break it into tasks small enough for one person in one day. Tag each: design, frontend, data, API, QA. Write each task on one line as [tag] task.” The AI proposed 15 cards.</p>
     <p>Notice what a pre-order page really is: design work and frontend work, but also a database table for the orders, an API that saves one, and checking. Beginners often think “a website” is one task. It's fifteen.</p>
     <p>Then the human decision. Seven cards go into version 1, this week: the design, the can, the splash, the laptop layout, a Pre-order button that opens WhatsApp, and the check. [The dotted arrow.] The pre-order form moves to version 2, with the preorders table and POST /api/preorder: Nadia already takes orders on WhatsApp, so version 1 needs no server at all. Five move to Later: payment, accounts, the dashboard, the blog, and an A/B test. And no mobile version yet: it's iteration 3, once the website proves the feeling.</p>
     <p>[The red note under the seven.] The seven don't stay on the board. They go into SOLUTIONING.md as tasks T-1 to T-7 (in the kit: context/03-solutioning.md), and the three v2 cards go in as its Version 2 list. That file is what every agent reads, so the board's decision becomes the agents' scope.</p>
@@ -1568,7 +1568,7 @@ Before you write a brief, ask me at most 5 questions whose answers would change 
   <div class="pg" data-page="16">
     <div class="abs" style="left:64px;top:84px;width:612px"><div class="kick">4 of 4</div><h2 class="hl">Choose how to build it. Write down why.</h2></div>
     <div class="paper sheet abs tape sol-sheet" style="left:64px;top:330px;width:612px;transform:rotate(-.5deg)">
-      <h4>Solutioning · v1</h4><div class="meta">Claude's draft, our edits in red</div>
+      <h4>Solutioning · v1</h4><div class="meta">AI's draft, our edits in red</div>
       <div class="k">Stack</div>
       <p><span class="strike">Next.js + Prisma + Postgres + Redis + Kubernetes</span></p><p class="redline" style="font-size:30px;margin:6px 0 8px">too much for one page →</p>
       <p>One page + Three.js · no server</p>
@@ -1606,7 +1606,7 @@ Before you write a brief, ask me at most 5 questions whose answers would change 
     <p>Prompt 3 in kit/PROMPTS.md: it reads the brief and the board and asks for a table of choice, decision, why, then the data, then the task list.</p>
     <p>Also in the sheet (say it, not on the slide): the can is built from code, not a file, so it stays light and recolourable; pause when hidden; still image without WebGL.</p>
     <p>Last Plan document: solutioning. How will we build it, and why.</p>
-    <p>Claude's first draft proposed a full modern stack: Next.js, Prisma, Postgres, Redis, even Kubernetes. That's machinery for a company, not for one page. You fix: one HTML page with Three.js, and no server at all in version 1.</p>
+    <p>The AI's first draft proposed a full modern stack: Next.js, Prisma, Postgres, Redis, even Kubernetes. That's machinery for a company, not for one page. You fix: one HTML page with Three.js, and no server at all in version 1.</p>
     <p>The can is built from code, not a downloaded model, so it stays light and we can recolour it. Pre-order opens a wa.me link to Nadia's WhatsApp with the order text filled in; she already takes orders there, and pays on delivery. [The red line.] The form, the API and SQLite are version 2 (the dashed database in the sketch).</p>
     <p>On the right: the table version 2 will need, written down now so nobody guesses later. The interesting word is UNIQUE: the database rule that stops the same WhatsApp number ordering twice by accident. Writing the reason next to every choice matters even more with AI: when the reasons are written down, the coding agent won't quietly add a framework you didn't want.</p>
     <p>[Tasks · v1, bottom of the sheet.] SOLUTIONING.md holds three things: the decisions with their reasons, the tasks T-1 to T-7, the seven v1 cards from the board, and a Version 2 list: the form, the table, the API. It is the file every agent reads. In the kit it is context/03-solutioning.md.</p>
@@ -1675,7 +1675,7 @@ Before you write a brief, ask me at most 5 questions whose answers would change 
     <div class="cq drop" data-carry="sari" style="left:96px;top:740px;rotate:-1deg;--d:.25s;--rd:0.26s"><p>“If I have to scroll to order, I'm gone.”</p><small>Sari, 31, accountant</small></div>
   </div>
   <div class="pg" data-page="21">
-    <div class="abs who emp-who"><span class="ai">Claude clustered 23 notes</span><span class="pen">we renamed one</span></div>
+    <div class="abs who emp-who"><span class="ai">AI clustered 23 notes</span><span class="pen">we renamed one</span></div>
     <div class="abs emp-row" style="top:160px"><h5 class="ai">Cold sells it</h5>
       <div class="sticky drop" style="left:0;rotate:-2deg;--d:.3s;--rd:0.23s">drops on the can</div><div class="sticky drop" style="left:204px;rotate:3deg;--d:.36s;--rd:0.21s">ice = fresh</div><div class="sticky drop" style="left:408px;rotate:-1deg;--d:.42s;--rd:0.18s">looks like an ad</div></div>
     <div class="abs emp-row" style="top:420px"><h5 class="ai">Picture first</h5>
@@ -1733,7 +1733,7 @@ Before you write a brief, ask me at most 5 questions whose answers would change 
     <p>[Left: the three cards from Empathize, with the interviewer's notes from all five people around them, kit/interviews.md.] Look where this one came from. Watch the red pen. Raka picks a drink by “how cold it looks”. Dinda: “I look at the picture”, and ice in a photo means fresh to her. Bima likes it when a product “looks like an ad”. Sari: the photo decides whether she clicks. Tari wants to see the can turn. Sari's scroll line gets no underline: that one is about ordering, and it comes back in Test.</p>
     <p>[The strokes gather.] Five people out of five decide by the look of it before they read a word. Two of five say ice cold means fresh. One word for all of it: feel. [The line crosses to the right page.] That word goes straight into the question: make visitors feel how cold KILAT is, without reading.</p>
     <p>And this matters doubly with AI: an HMW is the problem statement you hand the AI in the next step. A vague HMW gives you a generic page.</p>
-    <p>[One sheet: the question we kept, written large, and two drafts that were the wrong size, struck through.] Claude drafted twelve HMWs from the interview notes (prompt 6 in kit/PROMPTS.md). Most were the wrong size. Too broad: “sell more soda”. You can't start; everything and nothing answers it. Too narrow: “add a 3D can to the hero”. The solution is already inside the question. About right: you can think of five quite different answers in a minute: frost, a splash, ice, a fridge door, a cold sunset.</p>
+    <p>[One sheet: the question we kept, written large, and two drafts that were the wrong size, struck through.] The AI drafted twelve HMWs from the interview notes (prompt 6 in kit/PROMPTS.md). Most were the wrong size. Too broad: “sell more soda”. You can't start; everything and nothing answers it. Too narrow: “add a 3D can to the hero”. The solution is already inside the question. About right: you can think of five quite different answers in a minute: frost, a splash, ice, a fridge door, a cold sunset.</p>
     <p>[Exercise, 2 minutes] With your neighbour, pick something you want to build. Write one How Might We. Then test it: five answers in sixty seconds? [Collect two out loud and size them together.]</p>
   </aside>
 </section>
@@ -1750,12 +1750,12 @@ Before you write a brief, ask me at most 5 questions whose answers would change 
     <div class="ext abs" style="left:64px;top:84px"><button data-copy="p-c8">Copy prompt</button></div>
     <div class="abs c8p" id="c8b" style="left:64px;top:156px;width:612px;height:500px"></div>
     <p class="abs pencil wr" style="left:70px;top:690px;--d:.9s;rotate:-1.5deg">1 + 2: our pencil sketches</p>
-    <p class="abs pencil wr" style="left:70px;top:742px;--d:1.3s;rotate:-1.5deg">3 – 8: Claude, from the HMW</p>
+    <p class="abs pencil wr" style="left:70px;top:742px;--d:1.3s;rotate:-1.5deg">3 – 8: AI, from the HMW</p>
   </div>
   <aside class="notes">
-    <p>Prompt 7 in kit/PROMPTS.md (Copy prompt, top right): it hands Claude the brief and the HMW and asks for 8 hero sections: same can, same copy length, each a different art direction, with our two sketches described in words. Click any concept to open it full size.</p>
+    <p>Prompt 7 in kit/PROMPTS.md (Copy prompt, top right): it hands the AI the brief and the HMW and asks for 8 hero sections: same can, same copy length, each a different art direction, with our two sketches described in words. Click any concept to open it full size.</p>
     <p>Mode three: Ideate. The classic technique is Crazy 8s from Google Ventures: fold a sheet into eight, sketch eight ideas in eight minutes. Quantity first, judgement later.</p>
-    <p>Two of these started as my own pencil sketches: the can turns and a splash bursts around it (1), and the can drops into a lake at sunset (2). I gave both to Claude with the HMW and asked for six more, each a different art direction: wipe the fogged glass (3), crack the tab to fizz (4), scroll to turn the can face by face (5), a lime and lychee split (6), an ice-cold dark studio (7), a riso street poster (8).</p>
+    <p>Two of these started as my own pencil sketches: the can turns and a splash bursts around it (1), and the can drops into a lake at sunset (2). I gave both to the AI with the HMW and asked for six more, each a different art direction: wipe the fogged glass (3), crack the tab to fizz (4), scroll to turn the can face by face (5), a lime and lychee split (6), an ice-cold dark studio (7), a riso street poster (8).</p>
     <p>[Click one to open it full size, then click again to go back.] They all move by themselves so you can judge them from your seat.</p>
     <p>Ask the room: which ones make you feel “ice cold” in five seconds? Which ones make you work for it?</p>
   </aside>
@@ -1788,7 +1788,7 @@ Before you write a brief, ask me at most 5 questions whose answers would change 
     <div class="abs mode-word" style="--rw:600px" aria-hidden="true">Prototype<svg viewBox="0 0 640 200" preserveAspectRatio="none"><path class="ink-d" pathLength="1" style="--d:0s;--t:.55s" d="M560 40 C 470 8, 190 6, 80 40 C 6 64, 10 150, 120 172 C 280 200, 540 190, 602 120 C 632 84, 600 46, 530 32"/></svg></div>
     <div class="abs kick mode-kick">Mode 4 of 5</div>
     <h2 class="abs hl mode-hl">Click it before the real code.</h2>
-    <div class="sticky abs peel" style="left:84px;top:476px;width:420px;padding:28px 30px;font-size:38px;--d:.3s;--r0:-12deg;--r1:-3deg">A Claude Artifact:<br>click it, share the link</div>
+    <div class="sticky abs peel" style="left:84px;top:476px;width:420px;padding:28px 30px;font-size:38px;--d:.3s;--r0:-12deg;--r1:-3deg">A clickable page:<br>open it, share the link</div>
     <div class="abs ext" style="left:64px;top:760px;flex-direction:column;align-items:flex-start;gap:16px"><button data-copy="p-proto">Copy prompt</button><a href="https://claude.ai/artifact/87R2zDJDLme7pV9vwUbSJB#page-dcb81aee8d83" target="_blank" rel="noopener">Example: this deck's design canvas ↗</a></div>
   </div>
   <div class="pg" data-page="29">
@@ -1800,8 +1800,8 @@ Before you write a brief, ask me at most 5 questions whose answers would change 
   </div>
   <style>.ab-l{font:500 18px var(--mono);color:var(--ink2)}.ab-l b{color:var(--design);font-weight:600;margin-right:10px}</style>
   <aside class="notes">
-    <p>A Claude Artifact: a clickable page, shared by link, commented on by the team. No server, no setup. Prompt 8 in kit/PROMPTS.md (Copy prompt, left).</p>
-    <p>Mode four: Prototype. Before any production code, make something people can click. Here it's the winning concept as a working page, built as a Claude Artifact: you describe it, it appears, you share the link, the team comments on it.</p>
+    <p>A clickable page: one HTML file, opened in a browser, shared by link. No server, no setup. Prompt 8 in kit/PROMPTS.md (Copy prompt, left).</p>
+    <p>Mode four: Prototype. Before any production code, make something people can click. Here it's the winning concept as a working page. I made it as a Claude Artifact and shared the link so the team could comment. In OpenCode the same prompt writes prototype.html and you open it in your browser: that's what you'll do in the hands-on.</p>
     <p>[Click it to open it full size; click again to come back.] Look at the top right: Pre-order is a small underlined word in the nav, next to a very big picture. Remember where it is. It matters on the next slide.</p>
     <p>Extra, if online: one real artifact, the design canvas I used to pick the cold open, the notebook and the product for this very deck, rejected options side by side. Open it in a new tab, then come back.</p>
   </aside>
@@ -1970,7 +1970,7 @@ Before you write a brief, ask me at most 5 questions whose answers would change 
     <p>The context pack: six files, every one of them produced in Plan and Design. The brief gives the goal and the checks. The board holds the seven v1 cards, and the three for v2. Solutioning gives the stack, the reasons, the seven cards as tasks T-1 to T-7 and the Version 2 list; the prompt's rules say to build only version 1. The HMW says what the page must make people feel. The winning design shows the look. The test notes say what changed: the button under the headline.</p>
     <p>And the prompt is short. Because the detail is in the files, the prompt only points at them, says what to build, sets the rules, and, most importantly, says when it's done.</p>
     <p>That "Done when" paragraph (highlighted) is the most important part. It gives the agent a way to check its own work. Without it, the agent stops when the code merely looks finished.</p>
-    <p>Optional live demo (about 10 minutes): open the kit/ folder in Claude Code or Codex, paste 07-agent-prompt.md, narrate while it works. No server, no npm install: any static file server shows the page (python3 -m http.server).</p>
+    <p>Optional live demo (about 10 minutes): open the kit/ folder in Claude Code, Codex or OpenCode, paste 07-agent-prompt.md, narrate while it works. No server, no npm install: any static file server shows the page (python3 -m http.server).</p>
     <p>[Next: the card flips over. On its back, what the agent sent back.]</p>
   </aside>
 </section>
@@ -1983,7 +1983,7 @@ Before you write a brief, ask me at most 5 questions whose answers would change 
   </div>
   <div class="pg" data-page="39">
     <div class="paper sheet abs tape pcard2 pface bcard" data-carry="prompt" data-fly="H:.34 via:0 peel:.04 spin:0 flip:1 f0:.22 f1:.7 x1:.8 dn:.66 t1:1.62" style="top:96px">
-      <div class="who"><span class="ai">Agent 1 · reply</span><span>Claude Code</span></div>
+      <div class="who"><span class="ai">Agent 1 · reply</span><span>coding agent</span></div>
       <p class="bc-done">Done.</p>
       <div class="pl">Version 1 of the KILAT pre-order page is built.</div>
       <div class="bc-files"><b>+ product.js</b><em>935 lines</em><b>+ index.html</b><em>418 lines</em></div>
@@ -2014,7 +2014,7 @@ Before you write a brief, ask me at most 5 questions whose answers would change 
     <div class="abs kick" style="left:64px;top:84px;color:var(--ink3)">E2E test · the agent’s run</div>
     <div class="paper sheet abs rv-rep2 dropon" data-carry="pwr" style="top:262px;--d:.15s">
       <p class="rv-sum">5 of 5 checks <span>✓</span></p>
-      <div class="who"><span class="ai">Agent report</span><span>Claude Code</span></div>
+      <div class="who"><span class="ai">Agent report</span><span>coding agent</span></div>
       <div class="rv-pw"><span class="tool ai">Playwright</span><span>real browser · clicks · screenshots</span></div>
       <div class="rep">
         <p class="ok">Can + Pre-order visible in 2 s<em>laptop screenshot</em></p>
@@ -2040,7 +2040,7 @@ Before you write a brief, ask me at most 5 questions whose answers would change 
     <h2 class="abs hl" style="left:64px;top:120px;width:612px;margin:0">Checks pass ≠ looks right.</h2>
     <div class="paper sheet abs rv-rep2" data-carry="pwr" data-fly="H:.3 via:.1 peel:.1 spin:.03 x1:.75 dn:.62 t1:1.6" style="top:262px">
       <p class="rv-sum">5 of 5 checks <span>✓</span></p>
-      <div class="who"><span class="ai">Agent report</span><span>Claude Code</span></div>
+      <div class="who"><span class="ai">Agent report</span><span>coding agent</span></div>
       <div class="rv-pw"><span class="tool ai">Playwright</span><span>real browser · clicks · screenshots</span></div>
       <div class="rep">
         <p class="ok">Can + Pre-order visible in 2 s<em>laptop screenshot</em></p>
