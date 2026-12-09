@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>KILAT — Cold, clear, sparkling</title>
+<style>
+  :root{
+    --paper:#edf0ea;
+    --ink:#0b1410;
+    --mint:#d9f2e3;
+    --lime:#b8e986;
+    --line:rgba(11,20,16,.16);
+    --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    --mono:"SF Mono","Roboto Mono",Menlo,Consolas,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:var(--paper);color:var(--ink)}
+  body{font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .page{max-width:1440px;margin:0 auto;padding:0 48px}
+
+  header{height:77px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+  .logo{font-size:20px;font-weight:800;letter-spacing:-.02em}
+  .logo sup{font-size:8px;font-weight:400;vertical-align:super;margin-left:2px}
+  .head-mid{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+  .head-cta{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px}
+  .head-cta:hover{background:var(--ink);color:var(--paper)}
+
+  /* hero */
+  .hero{min-height:calc(100vh - 77px);display:flex;flex-direction:column;justify-content:space-between;padding:20px 0 26px}
+  .meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+  .meta span{opacity:.55}
+
+  .stage{position:relative;height:560px;margin:6px 0;
+    background-image:linear-gradient(rgba(11,20,16,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(11,20,16,.055) 1px,transparent 1px);
+    background-size:72px 72px;background-position:center}
+  .plus{position:absolute;font-family:var(--mono);font-size:14px;opacity:.35}
+  .plus.p1{left:0;top:0}.plus.p2{right:0;top:0}.plus.p3{left:0;bottom:0}.plus.p4{right:0;bottom:0}
+
+  .bigword{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:306px;letter-spacing:-.075em;line-height:.8;user-select:none}
+  .bigword span{display:inline-block;transform:translateY(-6px)}
+
+  .can{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:520px;width:auto;filter:drop-shadow(0 40px 45px rgba(11,20,16,.22))}
+
+  .callout{position:absolute;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+  .callout .dot{width:5px;height:5px;border-radius:50%;background:var(--ink)}
+  .callout .line{height:1px;background:var(--ink);opacity:.4}
+  .callout.left .line{width:120px}
+  .callout.right .line{width:120px}
+  .c1{left:0;top:74px}
+  .c2{left:0;bottom:96px}
+  .c3{right:0;top:74px}
+  .c4{right:0;bottom:96px}
+  .c5{left:0;top:50%;transform:translateY(-50%)}
+  .c6{right:0;top:50%;transform:translateY(-50%)}
+  .c5 .line,.c6 .line{width:72px}
+
+  .hero-foot{display:grid;grid-template-columns:1fr auto auto;align-items:end;gap:56px;border-top:1px solid var(--line);padding-top:22px}
+  .tagline{font-size:44px;line-height:.98;font-weight:700;letter-spacing:-.035em}
+  .priceblock{display:flex;flex-direction:column;gap:6px;text-align:right}
+  .priceblock b{font-size:40px;letter-spacing:-.03em;font-weight:700}
+  .priceblock span{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+  .cta{display:inline-flex;align-items:center;gap:16px;background:var(--ink);color:var(--paper);padding:18px 24px;font-size:13px;font-weight:500}
+  .cta svg{width:16px;height:16px}
+  .cta:hover{background:#1d3a2c}
+
+  /* ticker */
+  .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;overflow:hidden;white-space:nowrap;font-family:var(--mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase}
+  .ticker span{margin-right:40px}
+  .ticker i{font-style:normal;margin-right:40px;opacity:.4}
+
+  /* spec */
+  .section{padding:100px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:50px;gap:40px}
+  .sec-label{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;opacity:.55;margin-bottom:18px}
+  .sec-head h2{font-size:58px;line-height:1;letter-spacing:-.04em;font-weight:700;max-width:700px}
+  .sec-head p{max-width:280px;font-size:13px;line-height:1.6;opacity:.6;text-align:right}
+
+  .spectable{border-top:1px solid var(--ink)}
+  .row{display:grid;grid-template-columns:70px 240px 1fr;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+  .row .idx{font-family:var(--mono);font-size:10px;opacity:.5}
+  .row .key{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.55}
+  .row .val{font-size:18px;letter-spacing:-.01em}
+  .row .val b{font-weight:600}
+
+  /* how */
+  .how{border-top:1px solid var(--line)}
+  .how-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+  .how-col{padding:28px 32px 6px 0;border-right:1px solid var(--line)}
+  .how-col:last-child{border-right:0;padding-right:0}
+  .how-col + .how-col{padding-left:32px}
+  .how-num{font-size:72px;font-weight:700;letter-spacing:-.05em;line-height:1;margin-bottom:24px}
+  .how-col h3{font-size:19px;margin-bottom:10px;letter-spacing:-.01em}
+  .how-col p{font-size:13px;line-height:1.65;opacity:.62;max-width:300px}
+
+  /* footer */
+  footer{background:var(--ink);color:var(--paper);margin-top:40px}
+  .foot-inner{max-width:1440px;margin:0 auto;padding:64px 48px 28px}
+  .foot-top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding-bottom:50px;border-bottom:1px solid rgba(237,240,234,.2)}
+  .foot-word{font-size:190px;line-height:.78;font-weight:800;letter-spacing:-.06em}
+  .foot-right{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+  .foot-right .cta{background:var(--lime);color:var(--ink)}
+  .foot-right .cta:hover{background:var(--paper)}
+  .foot-right small{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+  .foot-bottom{display:flex;justify-content:space-between;padding-top:20px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;opacity:.5}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <a class="logo" href="#">KILAT<sup>®</sup></a>
+    <div class="head-mid">Sparkling Soda / Lime + Leci / 6 Kaleng</div>
+    <a class="head-cta" href="https://wa.me/6281200000000?text=Halo%20Nadia%2C%20saya%20mau%20pre-order%20KILAT%206%20kaleng%20(Rp%2099.000).%20Nama%20saya%3A%20">Pre-order →</a>
+  </header>
+
+  <section class="hero">
+    <div class="meta">
+      <span>01 / Hero</span>
+      <span>Served ice cold</span>
+      <span>Rp 99.000 / 6 kaleng</span>
+    </div>
+
+    <div class="stage">
+      <span class="plus p1">+</span><span class="plus p2">+</span><span class="plus p3">+</span><span class="plus p4">+</span>
+
+      <div class="bigword"><span>KILAT</span></div>
+
+      <svg class="can" viewBox="0 0 320 640" role="img" aria-label="Kaleng KILAT rasa lime dan leci">
+        <defs>
+          <linearGradient id="bBody" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#9aa5a0"/>
+            <stop offset=".12" stop-color="#e7ece8"/>
+            <stop offset=".3" stop-color="#fbfcfa"/>
+            <stop offset=".46" stop-color="#d7e0da"/>
+            <stop offset=".62" stop-color="#f7faf7"/>
+            <stop offset=".82" stop-color="#cfd9d3"/>
+            <stop offset="1" stop-color="#8b9691"/>
+          </linearGradient>
+          <linearGradient id="bTop" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#7f8a85"/>
+            <stop offset=".25" stop-color="#edf0ed"/>
+            <stop offset=".55" stop-color="#b4bdb9"/>
+            <stop offset=".78" stop-color="#f5f7f5"/>
+            <stop offset="1" stop-color="#6d7873"/>
+          </linearGradient>
+          <linearGradient id="bLabel" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#b9d8c4"/>
+            <stop offset=".2" stop-color="#e2f3e7"/>
+            <stop offset=".55" stop-color="#eaf7ee"/>
+            <stop offset=".82" stop-color="#cfe6d7"/>
+            <stop offset="1" stop-color="#a4c3ae"/>
+          </linearGradient>
+          <clipPath id="bClip">
+            <path d="M42 48 C42 32 160 32 160 32 C160 32 278 32 278 48 L268 558 C268 592 52 592 52 558 Z"/>
+          </clipPath>
+        </defs>
+
+        <ellipse cx="160" cy="50" rx="118" ry="26" fill="url(#bTop)"/>
+        <path d="M42 48 C42 32 160 32 160 32 C160 32 278 32 278 48 L268 558 C268 592 52 592 52 558 Z" fill="url(#bBody)"/>
+
+        <g clip-path="url(#bClip)">
+          <rect x="30" y="146" width="260" height="316" fill="url(#bLabel)"/>
+          <rect x="30" y="146" width="260" height="1" fill="#0b1410" opacity=".5"/>
+          <rect x="30" y="461" width="260" height="1" fill="#0b1410" opacity=".5"/>
+
+          <text x="160" y="188" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9" letter-spacing="4" fill="#0b1410">SPARKLING SODA</text>
+          <text x="160" y="276" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="58" font-weight="800" letter-spacing="2" fill="#0b1410">KILAT</text>
+          <rect x="77" y="300" width="166" height="1" fill="#0b1410" opacity=".6"/>
+          <text x="160" y="326" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" letter-spacing="3.5" fill="#0b1410">LIME + LECI</text>
+
+          <!-- lime slice -->
+          <g transform="translate(103 404)">
+            <circle r="25" fill="none" stroke="#2f6b49" stroke-width="3"/>
+            <circle r="18" fill="none" stroke="#2f6b49" stroke-width="1"/>
+            <path d="M0 -17 L0 17 M-17 0 L17 0 M-12 -12 L12 12 M-12 12 L12 -12" stroke="#2f6b49" stroke-width="1"/>
+          </g>
+          <!-- lychee -->
+          <g transform="translate(216 404)">
+            <circle r="21" fill="#e7c4d4"/>
+            <circle r="21" fill="none" stroke="#a9738b" stroke-width="1"/>
+            <circle cx="-6" cy="-5" r="1.4" fill="#a9738b"/>
+            <circle cx="5" cy="-8" r="1.2" fill="#a9738b"/>
+            <circle cx="8" cy="4" r="1.4" fill="#a9738b"/>
+            <circle cx="-3" cy="8" r="1.2" fill="#a9738b"/>
+          </g>
+
+          <!-- barcode -->
+          <g fill="#0b1410" opacity=".75">
+            <rect x="126" y="470" width="2" height="18"/><rect x="131" y="470" width="4" height="18"/>
+            <rect x="138" y="470" width="2" height="18"/><rect x="143" y="470" width="3" height="18"/>
+            <rect x="149" y="470" width="2" height="18"/><rect x="154" y="470" width="5" height="18"/>
+            <rect x="162" y="470" width="2" height="18"/><rect x="167" y="470" width="3" height="18"/>
+            <rect x="173" y="470" width="2" height="18"/><rect x="178" y="470" width="4" height="18"/>
+            <rect x="185" y="470" width="2" height="18"/>
+          </g>
+          <text x="160" y="502" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="8" letter-spacing="3" fill="#0b1410">6 CANS · PRE-ORDER</text>
+
+          <!-- condensation -->
+          <g fill="#fff">
+            <ellipse cx="72" cy="126" rx="2.6" ry="4.4" opacity=".55"/>
+            <ellipse cx="86" cy="182" rx="2" ry="3.4" opacity=".45"/>
+            <ellipse cx="66" cy="252" rx="3" ry="5" opacity=".5"/>
+            <ellipse cx="90" cy="320" rx="2" ry="3.4" opacity=".45"/>
+            <ellipse cx="74" cy="388" rx="2.8" ry="4.6" opacity=".5"/>
+            <ellipse cx="88" cy="452" rx="1.8" ry="3" opacity=".4"/>
+            <ellipse cx="68" cy="512" rx="2.6" ry="4.2" opacity=".45"/>
+            <ellipse cx="246" cy="140" rx="2.2" ry="3.8" opacity=".45"/>
+            <ellipse cx="254" cy="208" rx="2.8" ry="4.6" opacity=".4"/>
+            <ellipse cx="240" cy="278" rx="1.8" ry="3" opacity=".5"/>
+            <ellipse cx="252" cy="344" rx="3" ry="5" opacity=".4"/>
+            <ellipse cx="242" cy="412" rx="2" ry="3.4" opacity=".45"/>
+            <ellipse cx="256" cy="478" rx="2.6" ry="4.2" opacity=".4"/>
+            <ellipse cx="148" cy="108" rx="1.8" ry="3" opacity=".35"/>
+            <ellipse cx="204" cy="530" rx="2.4" ry="4" opacity=".4"/>
+          </g>
+        </g>
+
+        <ellipse cx="160" cy="50" rx="118" ry="26" fill="none" stroke="url(#bTop)" stroke-width="7"/>
+        <ellipse cx="160" cy="50" rx="97" ry="18" fill="#cfd8d4"/>
+        <ellipse cx="160" cy="50" rx="97" ry="18" fill="url(#bTop)" opacity=".75"/>
+        <ellipse cx="160" cy="50" rx="68" ry="10.5" fill="#8f9b96"/>
+        <rect x="149" y="40" width="34" height="7" rx="3.5" fill="#7d8983"/>
+        <circle cx="166" cy="43.5" r="4.5" fill="#65706b"/>
+        <ellipse cx="160" cy="560" rx="106" ry="21" fill="#1a2a22" opacity=".35"/>
+      </svg>
+
+      <div class="callout left c1"><span class="dot"></span><span class="line"></span><span>01 / Lime + leci</span></div>
+      <div class="callout left c2"><span class="dot"></span><span class="line"></span><span>02 / 6 kaleng / pack</span></div>
+      <div class="callout left c5"><span class="dot"></span><span class="line"></span><span>Dingin</span></div>
+      <div class="callout right c3"><span class="dot"></span><span class="line"></span><span>03 / Rp 99.000</span></div>
+      <div class="callout right c4"><span class="dot"></span><span class="line"></span><span>04 / Bayar saat diterima</span></div>
+      <div class="callout right c6"><span class="dot"></span><span class="line"></span><span>Berkilau</span></div>
+    </div>
+
+    <div class="hero-foot">
+      <div class="tagline">Dingin.<br>Segar.<br>Berkilau.</div>
+      <div class="priceblock">
+        <b>Rp 99.000</b>
+        <span>6 kaleng / pack · bayar saat diterima</span>
+      </div>
+      <a class="cta" href="https://wa.me/6281200000000?text=Halo%20Nadia%2C%20saya%20mau%20pre-order%20KILAT%206%20kaleng%20(Rp%2099.000).%20Nama%20saya%3A%20">
+        Pesan via WhatsApp
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <div class="ticker">
+    <span>LIME + LECI</span><i>·</i><span>6 KALENG</span><i>·</i><span>Rp 99.000</span><i>·</i><span>BAYAR SAAT DITERIMA</span><i>·</i><span>PRE-ORDER VIA WHATSAPP</span><i>·</i><span>LIME + LECI</span><i>·</i><span>6 KALENG</span><i>·</i><span>Rp 99.000</span>
+  </div>
+
+  <section class="section">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label">02 / Spesifikasi</div>
+        <h2>Satu produk.<br>Semua jelas.</h2>
+      </div>
+      <p>Tidak ada varian, tidak ada keranjang. Enam kaleng, satu harga, satu nomor WhatsApp.</p>
+    </div>
+    <div class="spectable">
+      <div class="row"><span class="idx">01</span><span class="key">Rasa</span><span class="val">Lime &amp; leci</span></div>
+      <div class="row"><span class="idx">02</span><span class="key">Isi</span><span class="val">6 kaleng per pack</span></div>
+      <div class="row"><span class="idx">03</span><span class="key">Harga</span><span class="val"><b>Rp 99.000</b></span></div>
+      <div class="row"><span class="idx">04</span><span class="key">Pembayaran</span><span class="val">Bayar saat diterima</span></div>
+      <div class="row"><span class="idx">05</span><span class="key">Ongkir</span><span class="val">Dikonfirmasi di chat WhatsApp</span></div>
+      <div class="row"><span class="idx">06</span><span class="key">Pesan</span><span class="val">WhatsApp +62 812 0000 0000</span></div>
+    </div>
+  </section>
+
+  <section class="section how" style="padding-top:0">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label">03 / Cara pesan</div>
+        <h2>Tiga langkah.</h2>
+      </div>
+      <p>Pesanan dikelola langsung oleh Nadia di WhatsApp.</p>
+    </div>
+    <div class="how-grid">
+      <div class="how-col">
+        <div class="how-num">01</div>
+        <h3>Klik WhatsApp</h3>
+        <p>Tombol membuka chat Nadia dengan pesan pre-order yang sudah disiapkan.</p>
+      </div>
+      <div class="how-col">
+        <div class="how-num">02</div>
+        <h3>Konfirmasi</h3>
+        <p>Jumlah, alamat, dan ongkir diatur langsung di chat.</p>
+      </div>
+      <div class="how-col">
+        <div class="how-num">03</div>
+        <h3>Bayar saat diterima</h3>
+        <p>Tidak ada pembayaran di halaman ini. Bayar setelah pesanan sampai.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-top">
+      <div class="foot-word">KILAT</div>
+      <div class="foot-right">
+        <a class="cta" href="https://wa.me/6281200000000?text=Halo%20Nadia%2C%20saya%20mau%20pre-order%20KILAT%206%20kaleng%20(Rp%2099.000).%20Nama%20saya%3A%20">
+          Pre-order via WhatsApp
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+        <small>Rp 99.000 · 6 kaleng · Bayar saat diterima</small>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 KILAT</span>
+      <span>WhatsApp +62 812 0000 0000</span>
+      <span>Lime + Leci</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

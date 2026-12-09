@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KILAT · Pre-order · Arah C: Beku</title>
+<style>
+:root{
+  --navy:#0b2f45;
+  --paper:#eef6f8;
+  --pink:#d9446c;
+  --lime:#c8f03c;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--sans);color:var(--navy);background:var(--paper);overflow-x:hidden}
+
+.hero{
+  position:relative;height:100vh;min-height:680px;max-height:960px;overflow:hidden;
+  display:grid;grid-template-columns:1fr 600px;
+}
+
+/* left: editorial */
+.left{position:relative;display:flex;flex-direction:column;justify-content:center;padding:0 72px 0 96px;background:var(--paper)}
+.nav{position:absolute;top:0;left:0;right:0;padding:30px 72px 0 96px;display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;letter-spacing:.16em}
+.logo svg{width:20px;height:26px}
+.tag{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--pink)}
+
+.kicker{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:22px;display:flex;gap:14px;align-items:center}
+.kicker::after{content:"";height:1px;width:60px;background:var(--navy);opacity:.5}
+h1{font-family:var(--serif);font-weight:400;font-size:112px;line-height:.92;letter-spacing:-.035em}
+h1 i{color:var(--pink);font-style:italic;padding-right:6px}
+.sub{margin-top:26px;font-size:19px;line-height:1.45;max-width:440px;opacity:.82}
+
+.row{margin-top:38px;padding-top:26px;border-top:1px solid rgba(11,47,69,.28);display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:660px}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.6;margin-bottom:6px}
+.amt{font-family:var(--serif);font-size:58px;line-height:1;letter-spacing:-.03em}
+.amt small{font-size:22px;margin-right:6px;letter-spacing:0;opacity:.7}
+.per{font-size:14px;margin-top:6px;opacity:.7}
+.btn{display:inline-block;text-decoration:none;background:var(--navy);color:#fff;font-weight:700;font-size:17px;padding:22px 30px;border-radius:4px;box-shadow:6px 6px 0 var(--lime);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--lime)}
+.notes{margin-top:24px;font-size:14px;display:flex;gap:28px;opacity:.78}
+.notes span{display:flex;gap:8px;align-items:center}
+.notes span::before{content:"";width:7px;height:7px;background:var(--pink);transform:rotate(45deg)}
+
+/* right: the frozen can */
+.right{position:relative;background:linear-gradient(160deg,#10608a 0%,#0b3b5a 48%,#071d31 100%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.right::before{content:"";position:absolute;left:-20%;top:-10%;width:90%;height:70%;background:radial-gradient(ellipse,rgba(255,255,255,.22),rgba(255,255,255,0) 65%)}
+.flake{position:absolute;opacity:.4}
+.f1{width:70px;left:42px;top:96px}
+.f2{width:40px;right:56px;top:210px}
+.f3{width:54px;right:70px;bottom:92px}
+.ice{position:relative;height:min(86vh,720px);width:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.4))}
+.cap{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:#9cc8de;font-weight:600}
+</style>
+</head>
+<body>
+<main class="hero">
+
+  <section class="left">
+    <nav class="nav">
+      <div class="logo">
+        <svg viewBox="0 0 20 26" aria-hidden="true"><path d="M12 0 1 15h7l-2 11L19 9h-7z" fill="#d9446c"/></svg>
+        KILAT
+      </div>
+      <div class="tag">Pre-order dibuka</div>
+    </nav>
+
+    <div class="kicker">Soda sparkling lime &amp; lychee</div>
+    <h1>Dingin itu<br><i>nagih.</i></h1>
+    <p class="sub">Dibekukan dulu, baru dibuka. Pesan sekarang, bayar pas sampai.</p>
+
+    <div class="row">
+      <div>
+        <div class="lbl">1 pack · isi 6 kaleng</div>
+        <div class="amt"><small>Rp</small>99.000</div>
+      </div>
+      <a class="btn" href="https://wa.me/6281200000000?text=Halo%20Nadia%2C%20aku%20mau%20pre-order%20KILAT%20lime%20%26%20lychee%3A%201%20pack%20isi%206%20kaleng%2C%20Rp%2099.000%2C%20bayar%20di%20tempat.%20Terima%20kasih!">Pre-order via WhatsApp &rarr;</a>
+    </div>
+    <div class="notes"><span>Bayar di tempat</span><span>Area pengiriman: segera diumumkan</span></div>
+  </section>
+
+  <section class="right">
+    <svg class="flake f1" viewBox="-20 -20 40 40" aria-hidden="true"><g stroke="#fff" stroke-width="1.2" stroke-linecap="round"><path id="arm" d="M0 0V-18M0-11-5-16M0-11 5-16"/><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/></g></svg>
+    <svg class="flake f2" viewBox="-20 -20 40 40" aria-hidden="true"><g stroke="#fff" stroke-width="1.4" stroke-linecap="round"><use href="#arm"/><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/></g></svg>
+    <svg class="flake f3" viewBox="-20 -20 40 40" aria-hidden="true"><g stroke="#fff" stroke-width="1.3" stroke-linecap="round"><use href="#arm"/><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/></g></svg>
+
+    <svg class="ice" viewBox="0 0 360 640" role="img" aria-label="Kaleng KILAT rasa lime dan lychee, membeku di dalam balok es">
+      <defs>
+        <linearGradient id="gm" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#4f8a14"/><stop offset=".14" stop-color="#8fcc26"/><stop offset=".34" stop-color="#d6f55c"/><stop offset=".55" stop-color="#b4e939"/><stop offset=".86" stop-color="#6fa91c"/><stop offset="1" stop-color="#437510"/>
+        </linearGradient>
+        <linearGradient id="gs" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#8a9aa2"/><stop offset=".2" stop-color="#e9f0f3"/><stop offset=".45" stop-color="#fff"/><stop offset=".7" stop-color="#c3ced4"/><stop offset="1" stop-color="#7d8d95"/>
+        </linearGradient>
+        <linearGradient id="gp" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#e8708f"/><stop offset=".3" stop-color="#ffc2d1"/><stop offset=".55" stop-color="#ffa3bb"/><stop offset=".9" stop-color="#e0678a"/><stop offset="1" stop-color="#c9507a"/>
+        </linearGradient>
+        <linearGradient id="gh" x1="0" y1="0" x2="1" y2="0">
+          <stop offset=".16" stop-color="#fff" stop-opacity="0"/><stop offset=".22" stop-color="#fff" stop-opacity=".7"/><stop offset=".27" stop-color="#fff" stop-opacity="0"/>
+          <stop offset=".74" stop-color="#fff" stop-opacity="0"/><stop offset=".78" stop-color="#fff" stop-opacity=".28"/><stop offset=".82" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="gf" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset=".16" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/>
+        </linearGradient>
+        <radialGradient id="gd" cx=".35" cy=".3" r=".8">
+          <stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset=".8" stop-color="#e9fbff" stop-opacity=".12"/><stop offset="1" stop-color="#0a3a4a" stop-opacity=".35"/>
+        </radialGradient>
+        <clipPath id="cb"><path d="M48 24H152C152 24 170 40 170 66V340C170 356 160 366 152 372H48C40 366 30 356 30 340V66C30 40 48 24 48 24Z"/></clipPath>
+        <clipPath id="blk"><rect x="20" y="20" width="320" height="600" rx="28"/></clipPath>
+        <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".4" stop-color="#d3f1fb" stop-opacity=".34"/><stop offset="1" stop-color="#84cbe8" stop-opacity=".42"/>
+        </linearGradient>
+        <radialGradient id="fog" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      </defs>
+
+      <ellipse cx="180" cy="626" rx="190" ry="12" fill="#000" opacity=".28"/>
+
+      <g clip-path="url(#blk)">
+        <rect x="20" y="20" width="320" height="600" fill="#d7f1fb" fill-opacity=".25"/>
+
+        <g transform="translate(80 118)">
+          <g clip-path="url(#cb)">
+            <rect width="200" height="400" fill="url(#gm)"/>
+            <rect width="200" height="66" fill="url(#gs)"/>
+            <rect y="352" width="200" height="30" fill="url(#gs)"/>
+            <polygon points="0,176 200,128 200,262 0,310" fill="url(#gp)"/>
+            <polygon points="0,170 200,122 200,128 0,176" fill="#fff" opacity=".85"/>
+            <polygon points="0,310 200,262 200,268 0,316" fill="#fff" opacity=".85"/>
+            <text x="100" y="116" font-family="Arial Black,Helvetica Neue,Arial,sans-serif" font-weight="900" font-size="32" fill="#0e3d20" text-anchor="middle" textLength="118" lengthAdjust="spacingAndGlyphs">KILAT</text>
+            <text x="100" y="136" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="7.5" fill="#0e3d20" text-anchor="middle" textLength="84" lengthAdjust="spacing">SPARKLING SODA</text>
+            <path d="M112 168 80 228H98L88 276 124 210H105Z" fill="#0e3d20"/>
+            <text x="100" y="334" font-family="Helvetica Neue,Arial,sans-serif" font-weight="800" font-size="12" fill="#0e3d20" text-anchor="middle" textLength="112" lengthAdjust="spacingAndGlyphs">LIME &amp; LYCHEE</text>
+            <rect width="200" height="400" fill="url(#gh)"/>
+            <rect width="200" height="400" fill="url(#gf)"/>
+            <g id="drops"></g>
+          </g>
+          <ellipse cx="100" cy="24" rx="52" ry="6" fill="url(#gs)"/>
+          <ellipse cx="100" cy="24" rx="45" ry="3.8" fill="#9fb0b8"/>
+          <ellipse cx="100" cy="24.6" rx="40" ry="2.2" fill="#6e7f87"/>
+          <path d="M86 22q14-5 28 0-2 5-14 5-12 0-14-5z" fill="#e3eaed" stroke="#7d8d95" stroke-width=".8"/>
+        </g>
+
+        <g transform="translate(86 560) rotate(-12)">
+          <circle r="34" fill="#5fae1f"/><circle r="30" fill="#e9fb9a"/><circle r="27" fill="#cdf26a"/>
+          <path d="M0 0V-27M0 0 19-19M0 0H27M0 0 19 19M0 0V27M0 0-19 19M0 0H-27M0 0-19-19" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+          <circle r="4" fill="#fff"/>
+        </g>
+        <g transform="translate(278 566) rotate(16)">
+          <circle r="31" fill="#e0526f"/><circle r="26" fill="#fff7f3"/>
+          <ellipse cx="0" cy="2" rx="9" ry="12" fill="#5a2d1c"/><ellipse cx="-3" cy="-4" rx="2" ry="3.4" fill="#fff" opacity=".35"/>
+        </g>
+
+        <rect x="20" y="20" width="320" height="600" fill="url(#ice)"/>
+        <polygon points="40,20 128,20 56,330 20,330" fill="#fff" opacity=".2"/>
+        <polygon points="150,20 168,20 96,330 78,330" fill="#fff" opacity=".12"/>
+        <polygon points="340,380 340,610 300,620 300,420" fill="#fff" opacity=".1"/>
+        <g fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">
+          <polyline points="22,200 66,214 58,248 104,264"/>
+          <polyline points="338,110 298,142 312,184 276,208"/>
+          <polyline points="238,618 254,578 232,548 248,520"/>
+          <polyline points="60,420 36,452 58,478"/>
+          <polyline points="300,300 324,326 304,352"/>
+        </g>
+        <g fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".7" stroke-width="1">
+          <circle cx="52" cy="62" r="5"/><circle cx="76" cy="84" r="2.5"/><circle cx="296" cy="58" r="3.5"/><circle cx="318" cy="84" r="6"/>
+          <circle cx="170" cy="62" r="2"/><circle cx="244" cy="86" r="4"/><circle cx="46" cy="352" r="3"/><circle cx="318" cy="470" r="3.5"/>
+          <circle cx="170" cy="600" r="3"/><circle cx="140" cy="586" r="5"/><circle cx="196" cy="584" r="2"/>
+        </g>
+        <ellipse cx="180" cy="612" rx="200" ry="40" fill="url(#fog)"/>
+      </g>
+      <rect x="20" y="20" width="320" height="600" rx="28" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2"/>
+      <rect x="30" y="30" width="300" height="580" rx="20" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.2"/>
+    </svg>
+    <div class="cap">Lime · Lychee · Sparkling</div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var g=document.getElementById('drops'),s=53,o='',i,x,y,d;
+  function r(){s=s*16807%2147483647;return (s-1)/2147483646}
+  for(i=0;i<110;i++){
+    x=32+r()*136;y=34+316*Math.pow(r(),.8);d=.7+Math.pow(r(),2.2)*3.6;
+    if(d>2.3)o+='<path d="M'+x.toFixed(1)+' '+(y+d).toFixed(1)+'v'+(10+r()*34).toFixed(0)+'" stroke="#fff" stroke-opacity=".3" stroke-width="'+(d*.55).toFixed(1)+'" stroke-linecap="round" fill="none"/>';
+    o+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+d.toFixed(2)+'" fill="url(#gd)"/><circle cx="'+(x-d*.3).toFixed(1)+'" cy="'+(y-d*.35).toFixed(1)+'" r="'+(d*.25).toFixed(2)+'" fill="#fff" fill-opacity=".9"/>';
+  }
+  for(i=0;i<170;i++){
+    x=32+r()*136;y=r()<.5?28+r()*34:300+r()*56;
+    o+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(.3+r()*.7).toFixed(2)+'" fill="#fff" fill-opacity="'+(.5+r()*.45).toFixed(2)+'"/>';
+  }
+  g.innerHTML=o;
+})();
+</script>
+</body>
+</html>

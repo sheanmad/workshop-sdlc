@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1440">
+  <title>KILAT — Sparkling Soda Lime & Lychee</title>
+  <style>
+    :root {
+      --ice: #eefcff;
+      --aqua: #bfeee8;
+      --teal: #1f7f78;
+      --deep: #0f3f3d;
+      --lime: #8fd84a;
+      --lychee: #f0b7c8;
+      --silver: #dfe8ea;
+      --ink: #123331;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif;
+      background: #dff3f1;
+      color: var(--ink);
+      min-width: 1440px;
+    }
+    .page {
+      width: 1440px;
+      min-height: 900px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 700px 500px at 720px 260px, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.0) 70%),
+        radial-gradient(ellipse 500px 300px at 300px 700px, rgba(191,238,232,0.9) 0%, rgba(191,238,232,0.0) 70%),
+        linear-gradient(180deg, #f3ffff 0%, #e6f7f5 38%, #d4ecea 100%);
+    }
+    /* ice crystal / frost */
+    .frost {
+      position: absolute;
+      border: 1px solid rgba(255,255,255,0.8);
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(2px);
+      transform: rotate(45deg);
+      pointer-events: none;
+    }
+    .f1 { width: 180px; height: 180px; top: 70px; left: -40px; }
+    .f2 { width: 90px; height: 90px; top: 120px; left: 120px; background: rgba(191,238,232,0.25); }
+    .f3 { width: 140px; height: 140px; bottom: 80px; right: 120px; }
+    .f4 { width: 60px; height: 60px; bottom: 160px; right: 260px; background: rgba(255,255,255,0.35); }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 34px 84px;
+      position: relative;
+      z-index: 5;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+    .wordmark {
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      color: #133f3d;
+    }
+    .brand small {
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #4f7f7b;
+      font-weight: 700;
+    }
+    .nav-pill {
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(31,127,120,0.18);
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #1f6f69;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 520px 1fr;
+      align-items: center;
+      padding: 0 84px;
+      min-height: 760px;
+      position: relative;
+      z-index: 2;
+      gap: 20px;
+    }
+    .left { padding-right: 20px; }
+    .kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #2f8480;
+      margin-bottom: 24px;
+      padding: 10px 0;
+      border-top: 2px solid #8fd84a;
+      border-bottom: 1px solid rgba(47,132,128,0.2);
+    }
+    h1 {
+      font-size: 82px;
+      line-height: 0.9;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: #103a38;
+      margin-bottom: 26px;
+      text-transform: uppercase;
+    }
+    h1 .line2 {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 1.5px #1f7f78;
+      text-stroke: 1.5px #1f7f78;
+    }
+    h1 .line3 {
+      display: block;
+      font-size: 44px;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: #5ea9a2;
+      margin-top: 14px;
+      text-transform: none;
+      font-weight: 700;
+    }
+    .desc {
+      font-size: 17px;
+      line-height: 1.8;
+      color: #3f6664;
+      max-width: 390px;
+      margin-bottom: 30px;
+    }
+    .flavors {
+      display: flex;
+      gap: 12px;
+    }
+    .flavor-tag {
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .flavor-tag.lime { background: #eaf7c8; color: #567a1a; border: 1px solid #cfe68d; }
+    .flavor-tag.lychee { background: #fdeef2; color: #a85f74; border: 1px solid #f2cfda; }
+
+    /* center can */
+    .center {
+      position: relative;
+      height: 760px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .disc {
+      position: absolute;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 40%, #ffffff 0%, #dff3f0 45%, #c5e7e2 100%);
+      border: 1px solid rgba(255,255,255,0.9);
+      box-shadow: 0 30px 100px rgba(31, 127, 120, 0.12);
+      top: 140px;
+    }
+    .disc::before {
+      content: "KILAT";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 150px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      color: rgba(31,127,120,0.05);
+      white-space: nowrap;
+    }
+    .can-wrap {
+      position: relative;
+      z-index: 3;
+      filter: drop-shadow(0 35px 45px rgba(20, 70, 68, 0.28));
+      margin-top: -10px;
+    }
+    .cold-badge {
+      position: absolute;
+      top: 120px;
+      right: 10px;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: #1f7f78;
+      color: #f3ffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 5;
+      transform: rotate(12deg);
+      box-shadow: 0 10px 30px rgba(31,127,120,0.3);
+    }
+    .cold-badge .top {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+    .cold-badge .mid {
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1;
+      margin: 6px 0;
+      letter-spacing: 0.02em;
+    }
+    .cold-badge .bot {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+    /* ice cubes */
+    .ice-cube {
+      position: absolute;
+      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(191,238,232,0.55));
+      border: 1px solid rgba(255,255,255,0.9);
+      border-radius: 10px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.5);
+      z-index: 1;
+    }
+    .ic1 { width: 72px; height: 72px; top: 190px; left: 30px; transform: rotate(-18deg); }
+    .ic2 { width: 48px; height: 48px; top: 520px; left: 60px; transform: rotate(15deg); }
+    .ic3 { width: 56px; height: 56px; top: 560px; right: 40px; transform: rotate(-10deg); opacity: 0.8; }
+    .ic4 { width: 34px; height: 34px; top: 230px; right: 60px; transform: rotate(25deg); opacity: 0.7; }
+
+    /* right */
+    .right { padding-left: 30px; }
+    .offer-card {
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(31,127,120,0.12);
+      padding: 36px 34px;
+      border-radius: 4px;
+      box-shadow: 0 20px 60px rgba(16, 58, 56, 0.06);
+      max-width: 360px;
+    }
+    .offer-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #5a8f8b;
+      margin-bottom: 18px;
+    }
+    .product-name {
+      font-size: 24px;
+      font-weight: 800;
+      color: #123a38;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+    .product-name span {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      color: #5a8f8b;
+      margin-top: 6px;
+    }
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, #8fd84a, rgba(143,216,74,0.1));
+      margin: 22px 0;
+    }
+    .price-block { margin-bottom: 24px; }
+    .price {
+      font-size: 48px;
+      font-weight: 900;
+      color: #103a38;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .price-unit {
+      font-size: 14px;
+      color: #5f8482;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+    .pay-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: #4f7775;
+      line-height: 1.7;
+      margin-bottom: 26px;
+      background: #f4fbfa;
+      padding: 14px 16px;
+      border-radius: 4px;
+    }
+    .pay-note svg { flex-shrink: 0; margin-top: 2px; }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      background: #1a7a5a;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 20px 24px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      border-radius: 4px;
+      transition: transform 0.2s ease, background 0.2s ease;
+      box-shadow: 0 12px 30px rgba(26,122,90,0.25);
+    }
+    .btn:hover { transform: translateY(-2px); background: #166a4e; }
+    .btn-sub {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 12px;
+      color: #6a9190;
+    }
+
+    .bottom-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 20px 84px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(31,127,120,0.1);
+      background: rgba(255,255,255,0.35);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #5f8684;
+      z-index: 5;
+    }
+    .bottom-bar .right-note { color: #1f7f78; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="frost f1"></div>
+    <div class="frost f2"></div>
+    <div class="frost f3"></div>
+    <div class="frost f4"></div>
+
+    <nav class="nav">
+      <div class="brand">
+        <div class="wordmark">KILAT</div>
+        <small>Sparkling Soda</small>
+      </div>
+      <div class="nav-pill">Lime &amp; Lychee &bull; Batch Pertama</div>
+    </nav>
+
+    <main class="hero">
+      <div class="left">
+        <p class="kicker">Segar. Dingin. Langsung kena.</p>
+        <h1>
+          RASA
+          <span class="line2">YANG</span>
+          NGEGAS.
+          <span class="line3">Lime &amp; Lychee, extra dingin.</span>
+        </h1>
+        <p class="desc">Sparkling soda premium dengan sentuhan jeruk nipis yang tajam dan manis lembut leci. Satu teguk, langsung terasa bedanya.</p>
+        <div class="flavors">
+          <span class="flavor-tag lime">&#9679; Lime segar</span>
+          <span class="flavor-tag lychee">&#9679; Lychee manis</span>
+        </div>
+      </div>
+
+      <div class="center">
+        <div class="disc"></div>
+        <div class="ice-cube ic1"></div>
+        <div class="ice-cube ic2"></div>
+        <div class="ice-cube ic3"></div>
+        <div class="ice-cube ic4"></div>
+        <div class="cold-badge">
+          <span class="top">Served</span>
+          <span class="mid">ICE</span>
+          <span class="bot">Cold</span>
+        </div>
+
+        <div class="can-wrap">
+          <svg width="300" height="590" viewBox="0 0 300 590" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kaleng KILAT Lime dan Lychee">
+            <defs>
+              <linearGradient id="bBody" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#e8f0f0"/>
+                <stop offset="8%" style="stop-color:#f8fcfc"/>
+                <stop offset="22%" style="stop-color:#d7e5e5"/>
+                <stop offset="42%" style="stop-color:#ffffff"/>
+                <stop offset="58%" style="stop-color:#e6efef"/>
+                <stop offset="78%" style="stop-color:#f5fafa"/>
+                <stop offset="100%" style="stop-color:#ccdada"/>
+              </linearGradient>
+              <linearGradient id="bMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#b8c4c6"/>
+                <stop offset="25%" style="stop-color:#eef3f4"/>
+                <stop offset="50%" style="stop-color:#cfd8da"/>
+                <stop offset="75%" style="stop-color:#f5f8f8"/>
+                <stop offset="100%" style="stop-color:#a8b4b6"/>
+              </linearGradient>
+              <linearGradient id="bAccent" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#2a9a8e"/>
+                <stop offset="100%" style="stop-color:#1a6f68"/>
+              </linearGradient>
+              <linearGradient id="bLime" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#d4f06a"/>
+                <stop offset="100%" style="stop-color:#86c93a"/>
+              </linearGradient>
+              <linearGradient id="bLychee" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#ffdce6"/>
+                <stop offset="100%" style="stop-color:#f0a8be"/>
+              </linearGradient>
+              <clipPath id="bClip">
+                <rect x="40" y="80" width="220" height="420" rx="16"/>
+              </clipPath>
+              <filter id="bShadow" x="-10%" y="-2%" width="130%" height="120%">
+                <feDropShadow dx="0" dy="12" stdDeviation="8" flood-color="#1a4a48" flood-opacity="0.18"/>
+              </filter>
+            </defs>
+
+            <!-- top -->
+            <ellipse cx="150" cy="82" rx="110" ry="19" fill="url(#bMetal)"/>
+            <rect x="40" y="72" width="220" height="18" fill="url(#bMetal)"/>
+            <ellipse cx="150" cy="72" rx="110" ry="19" fill="#dce5e6"/>
+            <ellipse cx="150" cy="72" rx="92" ry="13" fill="#c8d3d5"/>
+            <ellipse cx="150" cy="72" rx="80" ry="9" fill="#b5c1c3"/>
+            <ellipse cx="150" cy="72" rx="20" ry="5.5" fill="none" stroke="#98a5a8" stroke-width="1.2"/>
+            <circle cx="170" cy="72" r="4.5" fill="none" stroke="#98a5a8" stroke-width="1"/>
+
+            <!-- body -->
+            <g filter="url(#bShadow)">
+              <rect x="40" y="80" width="220" height="420" rx="16" fill="url(#bBody)"/>
+            </g>
+            <g clip-path="url(#bClip)">
+              <!-- clean white base with color blocks -->
+              <rect x="40" y="80" width="220" height="420" fill="url(#bBody)"/>
+              <!-- top teal band -->
+              <rect x="40" y="80" width="220" height="90" fill="url(#bAccent)"/>
+              <text x="150" y="120" font-family="Arial Black, 'Helvetica Neue', sans-serif" font-size="16" fill="rgba(255,255,255,0.85)" text-anchor="middle" letter-spacing="10">KILAT</text>
+              <text x="150" y="150" font-family="'Avenir Next', Arial, sans-serif" font-size="9" fill="rgba(255,255,255,0.72)" text-anchor="middle" letter-spacing="4">PREMIUM SPARKLING SODA</text>
+
+              <!-- big central wordmark -->
+              <text x="150" y="270" font-family="Arial Black, 'Helvetica Neue', sans-serif" font-size="68" font-weight="900" fill="#163f3d" text-anchor="middle" letter-spacing="1">KILAT</text>
+              <!-- lime accent slash -->
+              <rect x="70" y="286" width="160" height="6" rx="3" fill="#b9e85a"/>
+
+              <text x="150" y="332" font-family="Georgia, 'Times New Roman', serif" font-size="30" fill="#1f7f78" text-anchor="middle" font-style="italic">Lime &amp; Lychee</text>
+              <text x="150" y="358" font-family="'Avenir Next', Arial, sans-serif" font-size="10" fill="#6a9391" text-anchor="middle" letter-spacing="5">SPARKLING SODA</text>
+
+              <!-- fruit icons row -->
+              <g transform="translate(108,415)">
+                <circle cx="0" cy="0" r="30" fill="url(#bLime)"/>
+                <circle cx="0" cy="0" r="24" fill="none" stroke="#f3ffd8" stroke-width="1.8"/>
+                <circle cx="0" cy="0" r="3" fill="#f3ffd8"/>
+                <g stroke="#f3ffd8" stroke-width="1.5">
+                  <line x1="0" y1="-22" x2="0" y2="22"/>
+                  <line x1="-22" y1="0" x2="22" y2="0"/>
+                  <line x1="-15.5" y1="-15.5" x2="15.5" y2="15.5"/>
+                  <line x1="15.5" y1="-15.5" x2="-15.5" y2="15.5"/>
+                </g>
+              </g>
+              <g transform="translate(192,415)">
+                <circle cx="0" cy="0" r="30" fill="url(#bLychee)"/>
+                <path d="M-14 -20 C-8 -30, 8 -30, 14 -20" fill="none" stroke="#8fbe5f" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M0 -25 L0 -34" stroke="#7aaa50" stroke-width="2.2" stroke-linecap="round"/>
+                <ellipse cx="-7" cy="-4" rx="4.5" ry="7" fill="rgba(255,255,255,0.4)"/>
+                <g stroke="rgba(210,120,150,0.4)" stroke-width="0.9">
+                  <path d="M-18 -5 L-8 0 L-18 5 M-8 -14 L2 -9 L-8 -4 M2 -18 L12 -13 L2 -8 M-8 4 L2 9 L-8 14 M2 9 L12 14 M12 -4 L18 4"/>
+                </g>
+              </g>
+              <text x="150" y="420" font-family="Georgia, serif" font-size="26" fill="#8ab5b1" text-anchor="middle">+</text>
+
+              <!-- bottom band -->
+              <rect x="40" y="458" width="220" height="42" fill="#f0f8f7"/>
+              <line x1="40" y1="458" x2="260" y2="458" stroke="#d5e8e6" stroke-width="1"/>
+              <text x="150" y="477" font-family="'Avenir Next', Arial, sans-serif" font-size="9.5" fill="#4f8481" text-anchor="middle" letter-spacing="4">330 ML  •  SERVE ICE COLD</text>
+              <text x="150" y="492" font-family="'Avenir Next', Arial, sans-serif" font-size="7.5" fill="#8aafad" text-anchor="middle" letter-spacing="2">NATURAL LIME &amp; LYCHEE FLAVOR</text>
+            </g>
+
+            <!-- bottom rim -->
+            <rect x="40" y="482" width="220" height="18" fill="url(#bMetal)"/>
+            <ellipse cx="150" cy="500" rx="110" ry="18" fill="#b0bcbe"/>
+            <ellipse cx="150" cy="502" rx="95" ry="12" fill="#96a3a6"/>
+
+            <!-- condensation -->
+            <g fill="rgba(255,255,255,0.75)">
+              <ellipse cx="56" cy="200" rx="3.5" ry="5"/>
+              <ellipse cx="56" cy="214" rx="2" ry="3"/>
+              <path d="M248 250 Q251 258 248 264 Q245 258 248 250Z"/>
+              <ellipse cx="52" cy="340" rx="3" ry="4.5"/>
+              <path d="M252 380 Q255 389 252 396 Q249 389 252 380Z" fill="rgba(255,255,255,0.6)"/>
+              <ellipse cx="60" cy="430" rx="2.5" ry="3.5"/>
+            </g>
+            <!-- highlight -->
+            <rect x="68" y="180" width="10" height="260" rx="5" fill="rgba(255,255,255,0.45)"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="offer-card">
+          <p class="offer-label">Pre-Order Sekarang</p>
+          <div class="product-name">
+            KILAT Sparkling Soda
+            <span>Lime &amp; Lychee</span>
+          </div>
+          <div class="divider"></div>
+          <div class="price-block">
+            <div class="price">Rp 99.000</div>
+            <div class="price-unit">per pack &bull; isi 6 kaleng 330ml</div>
+          </div>
+          <div class="pay-note">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.5" stroke="#1f7f78" stroke-width="1.4"/>
+              <path d="M8.5 12L10.8 14.3L15.5 9.5" stroke="#1f7f78" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span><strong>Bayar saat pengiriman (COD).</strong> Pesan lewat WhatsApp, kami konfirmasi langsung.</span>
+          </div>
+          <a class="btn" href="https://wa.me/6281200000000?text=Halo%20KILAT%2C%20saya%20mau%20pre-order!%0A%0AProduk%3A%20KILAT%20Sparkling%20Soda%20Lime%20%26%20Lychee%0APaket%3A%201%20pack%20(6%20kaleng)%0AHarga%3A%20Rp%2099.000%20(bayar%20saat%20pengiriman%20/%20COD)%0A%0ANama%3A%20%0AAlamat%3A%20%0AJumlah%20pack%3A%20" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20 11.5C20 16.1944 16.1944 20 11.5 20C10.0484 20 8.68309 19.6362 7.5 18.999L4 20L5.1 16.6C4.39756 15.3872 4 13.986 4 12.5C4 7.80558 7.80558 4 12.5 4C17.1944 4 21 7.30558 21 12" stroke="white" stroke-width="1.5"/>
+              <path d="M9.2 9.3C9.4 8.8 9.7 8.8 9.9 8.8H10.4C10.6 8.8 10.8 8.8 11 9.3C11.2 9.8 11.7 11 11.8 11.1C11.9 11.3 11.9 11.5 11.8 11.7C11.7 11.9 11.6 12 11.4 12.2C11.2 12.4 11.1 12.5 10.9 12.7C10.7 12.9 10.5 13.2 10.7 13.6C10.9 14 11.7 15.2 12.8 16.2C14.2 17.4 15.4 17.8 15.8 18C16.2 18.2 16.4 18.1 16.6 17.9C16.8 17.7 17.5 16.9 17.7 16.5C17.9 16.1 18.1 16.2 18.4 16.3C18.7 16.4 20.1 17.1 20.4 17.2" stroke="white" stroke-width="1.1" stroke-linecap="round"/>
+            </svg>
+            Pre-Order via WhatsApp
+          </a>
+          <p class="btn-sub">Chat langsung ke WhatsApp Nadia &bull; +62 812 0000 0000</p>
+        </div>
+      </div>
+    </main>
+
+    <div class="bottom-bar">
+      <span>KILAT &bull; Sparkling Soda Lime &amp; Lychee</span>
+      <span class="right-note">Dingin. Segar. Terbatas.</span>
+    </div>
+  </div>
+</body>
+</html>

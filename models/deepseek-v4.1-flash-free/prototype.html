@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KILAT — Pre-order · lime &amp; leci</title>
+<meta name="description" content="KILAT sparkling soda, lime &amp; leci. Pre-order 1 pack isi 6 kaleng — Rp 99.000. Bayar saat diterima.">
+<style>
+  :root{
+    --bg:#02070a;
+    --ink:#eaf6fb;
+    --muted:#7d97a1;
+    --ice:#bfeeff;
+    --lime:#c9ff3f;
+    --line:rgba(170,220,240,.15);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:
+      radial-gradient(58% 38% at 50% -6%, rgba(150,232,255,.13) 0%, rgba(90,180,210,.04) 42%, transparent 72%),
+      radial-gradient(74% 56% at 44% 54%, #0b2431 0%, #061520 44%, #02070a 76%),
+      var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .frame{max-width:1440px;margin:0 auto;position:relative}
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:absolute;top:0;left:0;right:0;z-index:6;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:30px 56px;
+  }
+  .logo{font-size:17px;font-weight:800;letter-spacing:.34em}
+  .logo i{font-style:normal;color:var(--lime)}
+  .nav p{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+  .nav p b{color:var(--ice);font-weight:600}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;height:min(100vh,900px);min-height:720px;
+    display:grid;place-items:center;overflow:hidden;
+  }
+  /* fridge light from above */
+  .hero::before{
+    content:"";position:absolute;left:44%;top:-30%;width:900px;height:900px;
+    transform:translateX(-50%);
+    background:radial-gradient(circle,rgba(170,240,255,.11) 0%,rgba(80,170,205,.04) 34%,transparent 64%);
+    pointer-events:none;
+  }
+  /* cold mist at the base */
+  .hero::after{
+    content:"";position:absolute;left:42%;bottom:4%;width:820px;height:210px;
+    transform:translateX(-50%);
+    background:radial-gradient(ellipse at 50% 60%,rgba(196,240,255,.15) 0%,rgba(150,215,240,.05) 45%,transparent 72%);
+    filter:blur(8px);pointer-events:none;
+  }
+
+  .ghost{
+    position:absolute;inset:0;display:grid;place-items:center;
+    pointer-events:none;user-select:none;
+  }
+  .ghost span{
+    font-size:min(23vw,332px);font-weight:800;letter-spacing:-.06em;line-height:.8;
+    color:transparent;-webkit-text-stroke:1.6px rgba(160,222,244,.22);
+    transform:translateY(-14px);
+  }
+
+  .stage{
+    position:relative;z-index:3;height:79%;
+    transform:translateX(-66px);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .stage svg{
+    height:100%;width:auto;display:block;
+    filter:drop-shadow(0 34px 58px rgba(0,0,0,.62));
+  }
+
+  .vertical{
+    position:absolute;left:6.2%;top:46%;transform:translateY(-50%) rotate(180deg);
+    writing-mode:vertical-rl;z-index:5;
+    font-size:9px;letter-spacing:.42em;text-transform:uppercase;color:rgba(150,200,215,.5);
+  }
+
+  /* ---------- ticket ---------- */
+  .ticket{
+    position:absolute;right:5.6%;top:45%;transform:translateY(-50%);z-index:5;
+    width:344px;padding:28px 26px 24px;
+    background:rgba(5,18,25,.74);
+    border:1px solid var(--line);
+    border-radius:16px;
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(210,245,255,.07);
+  }
+  .t-label{
+    display:flex;align-items:center;justify-content:space-between;
+    font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--lime);
+  }
+  .t-label em{font-style:normal;color:var(--muted);letter-spacing:.2em}
+  .t-price{
+    margin-top:16px;font-size:50px;font-weight:750;letter-spacing:-.038em;line-height:1;
+  }
+  .t-sub{margin-top:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .btn{
+    display:block;margin-top:24px;padding:17px 18px;border-radius:999px;
+    background:var(--lime);color:#04140a;text-decoration:none;text-align:center;
+    font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    transition:transform .18s ease, box-shadow .18s ease;
+    box-shadow:0 10px 30px rgba(201,255,63,.16);
+  }
+  .btn:hover{transform:translateY(-1px);box-shadow:0 14px 36px rgba(201,255,63,.26)}
+  .t-pay{
+    margin-top:16px;padding-top:14px;border-top:1px solid rgba(170,220,240,.15);
+    font-size:11px;line-height:1.55;color:#a3bcc6;text-align:center;
+  }
+  .t-pay b{color:var(--ink);font-weight:600}
+
+  /* ---------- corner meta ---------- */
+  .foot-left{position:absolute;left:6.2%;bottom:8%;z-index:5;max-width:260px}
+  .foot-left .k{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+  .foot-left .k b{color:var(--ice);font-weight:600}
+  .foot-left p{margin-top:12px;font-size:14px;line-height:1.55;color:#b9ced8}
+  .temp{
+    position:absolute;right:5.6%;bottom:8%;z-index:5;text-align:right;
+    font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(150,200,215,.55);
+  }
+  .temp b{
+    display:block;font-size:26px;font-weight:300;letter-spacing:-.02em;
+    color:var(--ice);margin-bottom:6px;
+  }
+
+  /* ---------- sections ---------- */
+  .contain{max-width:1440px;margin:0 auto;padding-left:56px;padding-right:56px}
+
+  .strip{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    border-top:1px solid var(--line);padding-top:40px;padding-bottom:64px;
+  }
+  .strip > div{padding-right:40px}
+  .strip h3{
+    font-size:10px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--lime);margin-bottom:12px;
+  }
+  .strip p{font-size:13.5px;line-height:1.68;color:#8fa8b3}
+
+  .faq{border-top:1px solid var(--line);padding-top:36px;padding-bottom:56px}
+  .faq h2{
+    font-size:10px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:26px;
+  }
+  .faq dl{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .faq dt{
+    font-size:12px;font-weight:650;letter-spacing:.01em;color:var(--ink);
+    padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid rgba(170,220,240,.13);
+  }
+  .faq dd{font-size:13px;line-height:1.65;color:#8fa8b3}
+
+  .band{
+    border:1px solid var(--line);border-radius:18px;
+    max-width:1328px;margin:0 auto 56px;padding:34px 38px;
+    display:flex;align-items:center;justify-content:space-between;gap:40px;
+    background:
+      radial-gradient(70% 120% at 12% 0%, rgba(150,232,255,.07), transparent 60%),
+      rgba(6,20,28,.5);
+  }
+  .band h2{font-size:26px;font-weight:650;letter-spacing:-.02em;line-height:1.2}
+  .band h2 span{color:var(--muted);display:block;font-size:13px;font-weight:400;letter-spacing:0;margin-top:8px}
+  .band .act{display:flex;align-items:center;gap:22px;flex:none}
+  .band .price{text-align:right}
+  .band .price b{display:block;font-size:24px;font-weight:750;letter-spacing:-.03em}
+  .band .price em{
+    font-style:normal;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+  }
+  .band .btn{margin-top:0;padding:16px 26px}
+
+  footer{
+    border-top:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:26px 56px 40px;
+    font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:#5f7783;
+  }
+  footer b{color:var(--ink);letter-spacing:.34em;font-weight:800}
+</style>
+</head>
+<body>
+<div class="frame">
+
+  <nav class="nav">
+    <div class="logo">KILAT<i>.</i></div>
+    <p>Batch 01 · <b>launching bulan depan</b></p>
+  </nav>
+
+  <main class="hero">
+    <div class="ghost"><span>KILAT</span></div>
+    <div class="vertical">Ice cold · served at 3°C</div>
+
+    <div class="stage">
+      <svg viewBox="0 40 300 480" role="img" aria-label="Kaleng KILAT dingin berembun">
+        <defs>
+          <linearGradient id="body" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#01070b"/>
+            <stop offset=".03" stop-color="#0a2029"/>
+            <stop offset=".075" stop-color="#4a93a8"/>
+            <stop offset=".13" stop-color="#13353f"/>
+            <stop offset=".30" stop-color="#041018"/>
+            <stop offset=".55" stop-color="#071d26"/>
+            <stop offset=".78" stop-color="#04121a"/>
+            <stop offset=".93" stop-color="#0a2430"/>
+            <stop offset="1" stop-color="#01070b"/>
+          </linearGradient>
+          <linearGradient id="silver" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#26343a"/>
+            <stop offset=".14" stop-color="#b5ccd6"/>
+            <stop offset=".33" stop-color="#f4fbff"/>
+            <stop offset=".52" stop-color="#7c97a3"/>
+            <stop offset=".74" stop-color="#d8e9f2"/>
+            <stop offset=".9" stop-color="#566a74"/>
+            <stop offset="1" stop-color="#222e34"/>
+          </linearGradient>
+          <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+            <stop offset=".14" stop-color="#fff" stop-opacity=".17"/>
+            <stop offset=".23" stop-color="#fff" stop-opacity="0"/>
+            <stop offset=".63" stop-color="#fff" stop-opacity="0"/>
+            <stop offset=".78" stop-color="#fff" stop-opacity=".09"/>
+            <stop offset=".9" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="rimlight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#d6f6ff" stop-opacity="0"/>
+            <stop offset=".18" stop-color="#d6f6ff" stop-opacity=".62"/>
+            <stop offset=".68" stop-color="#cdeeff" stop-opacity=".22"/>
+            <stop offset="1" stop-color="#cdeeff" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="frost" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#eafbff" stop-opacity=".2"/>
+            <stop offset=".3" stop-color="#dceff8" stop-opacity=".05"/>
+            <stop offset="1" stop-color="#dceff8" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="shadow">
+            <stop offset="0" stop-color="#000" stop-opacity=".66"/>
+            <stop offset=".55" stop-color="#000" stop-opacity=".28"/>
+            <stop offset="1" stop-color="#000" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="9"/>
+          </filter>
+          <filter id="softer" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="18"/>
+          </filter>
+          <clipPath id="canface">
+            <rect x="40" y="78" width="220" height="392"/>
+            <ellipse cx="150" cy="470" rx="110" ry="21"/>
+          </clipPath>
+        </defs>
+
+        <!-- cast shadow -->
+        <ellipse cx="150" cy="488" rx="134" ry="25" fill="url(#shadow)"/>
+
+        <!-- body -->
+        <rect x="40" y="78" width="220" height="392" fill="url(#body)"/>
+        <ellipse cx="150" cy="470" rx="110" ry="21" fill="url(#body)"/>
+
+        <g clip-path="url(#canface)">
+          <!-- lime mark -->
+          <circle cx="150" cy="200" r="42" fill="none" stroke="#c9ff3f" stroke-width="1.3" opacity=".5"/>
+          <circle cx="150" cy="200" r="31" fill="none" stroke="#c9ff3f" stroke-width=".7" opacity=".28"/>
+          <path d="M150 165v70M115 200h70M125 175l50 50M175 175l-50 50" stroke="#c9ff3f" stroke-width=".7" opacity=".26"/>
+
+          <text x="150" y="312" text-anchor="middle" fill="#f4fbff"
+                font-family="-apple-system,Helvetica Neue,Arial" font-size="42" font-weight="800" letter-spacing="2.5">KILAT</text>
+          <text x="150" y="336" text-anchor="middle" fill="#8fc4d6"
+                font-family="-apple-system,Helvetica Neue,Arial" font-size="8.5" letter-spacing="5">SPARKLING SODA</text>
+          <path d="M112 354h76" stroke="#c9ff3f" stroke-width="1.1" opacity=".6"/>
+          <text x="150" y="378" text-anchor="middle" fill="#dceef6"
+                font-family="-apple-system,Helvetica Neue,Arial" font-size="9" letter-spacing="3.6">LIME &amp; LECI</text>
+
+          <!-- cold light falling from above -->
+          <rect x="40" y="78" width="220" height="392" fill="url(#frost)"/>
+          <rect x="40" y="78" width="220" height="392" fill="url(#sheen)"/>
+
+          <!-- frost gathering at the shoulder -->
+          <g filter="url(#soft)" opacity=".3">
+            <ellipse cx="96" cy="104" rx="44" ry="15" fill="#eafaff" opacity=".5"/>
+            <ellipse cx="186" cy="98" rx="38" ry="13" fill="#eafaff" opacity=".42"/>
+            <ellipse cx="150" cy="92" rx="52" ry="12" fill="#ffffff" opacity=".3"/>
+          </g>
+
+          <!-- condensation -->
+          <g fill="#e8faff">
+            <ellipse cx="64" cy="148" rx="3.8" ry="5.2" opacity=".42"/>
+            <ellipse cx="78" cy="258" rx="2.6" ry="3.4" opacity=".34"/>
+            <ellipse cx="70" cy="352" rx="3.4" ry="4.6" opacity=".38"/>
+            <ellipse cx="86" cy="428" rx="2.8" ry="3.6" opacity=".3"/>
+            <ellipse cx="96" cy="196" rx="2.2" ry="3" opacity=".26"/>
+            <ellipse cx="112" cy="118" rx="2.4" ry="3" opacity=".24"/>
+            <ellipse cx="230" cy="172" rx="3" ry="4" opacity=".34"/>
+            <ellipse cx="216" cy="286" rx="3.6" ry="4.8" opacity=".4"/>
+            <ellipse cx="234" cy="368" rx="2.4" ry="3.2" opacity=".28"/>
+            <ellipse cx="206" cy="436" rx="3.2" ry="4.2" opacity=".32"/>
+            <ellipse cx="190" cy="122" rx="2.2" ry="2.8" opacity=".24"/>
+            <ellipse cx="168" cy="450" rx="3" ry="3.8" opacity=".24"/>
+          </g>
+          <g fill="#ffffff" opacity=".75">
+            <circle cx="63.4" cy="146" r="1.2"/>
+            <circle cx="69.2" cy="349.6" r="1.1"/>
+            <circle cx="215.2" cy="283.6" r="1.1"/>
+            <circle cx="229.4" cy="170" r=".9"/>
+          </g>
+          <!-- drips -->
+          <g stroke="#e8faff" stroke-linecap="round" fill="none" opacity=".3">
+            <path d="M62 154v28" stroke-width="1.8"/>
+            <path d="M214 292v36" stroke-width="1.6"/>
+            <path d="M72 358v18" stroke-width="1.3"/>
+            <path d="M204 442v22" stroke-width="1.2"/>
+          </g>
+
+          <!-- rim light -->
+          <path d="M47 114 V436" stroke="url(#rimlight)" stroke-width="2.4" opacity=".4"/>
+          <!-- far edge bounce -->
+          <path d="M254 132 V428" stroke="#bfe6f5" stroke-width="1.2" opacity=".12"/>
+        </g>
+
+        <!-- top -->
+        <ellipse cx="150" cy="78" rx="110" ry="21" fill="url(#silver)"/>
+        <ellipse cx="150" cy="78" rx="92" ry="16" fill="#c3d3dc"/>
+        <ellipse cx="150" cy="77" rx="70" ry="11" fill="#aebfc9"/>
+        <ellipse cx="150" cy="77" rx="66" ry="9.6" fill="none" stroke="#8799a4" stroke-width="1.2" opacity=".8"/>
+        <ellipse cx="150" cy="77" rx="50" ry="7" fill="#93a5af" opacity=".55"/>
+        <g transform="translate(136 82) rotate(-10)">
+          <ellipse cx="0" cy="0" rx="17" ry="5.2" fill="#dbe7ee" opacity=".95"/>
+          <ellipse cx="0" cy="0" rx="11" ry="3.4" fill="#6d818c"/>
+        </g>
+        <ellipse cx="150" cy="77" rx="24" ry="4" fill="none" stroke="#b9cdd7" stroke-width="1" opacity=".4"/>
+        <path d="M40 462 A110 21 0 0 0 260 462" fill="none" stroke="#6f858f" stroke-width="1.3" opacity=".5"/>
+      </svg>
+    </div>
+
+    <div class="temp"><b>3°C</b>suhu saji</div>
+
+    <aside class="ticket">
+      <p class="t-label"><span>Pre-order</span><em>Batch 01</em></p>
+      <p class="t-price">Rp 99.000</p>
+      <p class="t-sub">1 pack · 6 cans · 330 ml</p>
+      <a class="btn" href="https://wa.me/628120000000?text=Halo%20KILAT!%20Saya%20mau%20pre-order.%0APack%3A%201%20pack%20(6%20cans)%20-%20Rp%2099.000%0AJumlah%3A%201%0ANama%3A%20%0AAlamat%3A%20">Pesan via WhatsApp</a>
+      <p class="t-pay"><b>Bayar saat diterima.</b><br>Pesan lewat WhatsApp, kami antar setelah launch.</p>
+    </aside>
+
+    <div class="foot-left">
+      <p class="k">Lime &amp; leci · <b>6 × 330 ml</b></p>
+      <p>Soda dingin dengan busa halus. Diminum langsung dari lemari es.</p>
+    </div>
+  </main>
+
+  <section class="contain strip">
+    <div>
+      <h3>Kenapa pre-order</h3>
+      <p>Batch pertama dibuat terbatas. Pre-order mengunci pack kamu sebelum stok habis di minggu pertama.</p>
+    </div>
+    <div>
+      <h3>Cara pesan</h3>
+      <p>Tekan tombol, kirim pesan yang sudah terisi. Konfirmasi nama dan alamat. Tidak perlu transfer apa pun sekarang.</p>
+    </div>
+    <div>
+      <h3>Pengiriman</h3>
+      <p>Dikirim setelah launch. Ongkir dan area diatur langsung di chat WhatsApp.</p>
+    </div>
+  </section>
+
+  <section class="contain faq">
+    <h2>Tiga hal yang paling sering ditanya</h2>
+    <dl>
+      <div>
+        <dt>Kapan pesanannya dikirim?</dt>
+        <dd>Setelah launch, bulan depan. Tanggal pastinya kami kabari di chat sebelum kirim.</dd>
+      </div>
+      <div>
+        <dt>Bagaimana cara bayarnya?</dt>
+        <dd>Bayar saat diterima. Tidak ada transfer, tidak ada uang muka.</dd>
+      </div>
+      <div>
+        <dt>Ongkir dan area pengiriman?</dt>
+        <dd>Diatur di chat WhatsApp. Kirim alamat lengkap, kami cek ongkirnya.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="band">
+    <h2>Batch pertama terbatas.<span>Pesan sekarang, bayar waktu paketnya sampai.</span></h2>
+    <div class="act">
+      <div class="price"><b>Rp 99.000</b><em>per pack isi 6</em></div>
+      <a class="btn" href="https://wa.me/628120000000?text=Halo%20KILAT!%20Saya%20mau%20pre-order.%0APack%3A%201%20pack%20(6%20cans)%20-%20Rp%2099.000%0AJumlah%3A%201%0ANama%3A%20%0AAlamat%3A%20">Pesan via WhatsApp</a>
+    </div>
+  </section>
+
+  <footer>
+    <b>KILAT.</b>
+    <span>Sparkling soda · lime &amp; leci · batch 01</span>
+    <span>Bayar saat diterima</span>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>KILAT — Segar, dingin, beda</title>
+<style>
+  :root{
+    --lime:#d8f25e;
+    --forest:#0d3b28;
+    --cream:#fff7e6;
+    --pink:#f0b9d2;
+    --coral:#ff7a59;
+    --display:"Arial Black","Helvetica Neue",Impact,sans-serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:var(--lime);color:var(--forest)}
+  body{font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .page{max-width:1440px;margin:0 auto;padding:0 52px}
+
+  header{height:84px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--forest)}
+  .logo{font-family:var(--display);font-size:28px;letter-spacing:-.03em;display:flex;align-items:center;gap:10px}
+  .logo .spark{width:18px;height:18px}
+  nav{display:flex;align-items:center;gap:24px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .nav-pill{background:var(--forest);color:var(--lime);border-radius:999px;padding:12px 22px}
+  .nav-pill:hover{background:var(--cream);color:var(--forest)}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.06fr .94fr;gap:24px;align-items:center;min-height:calc(100vh - 84px);padding:24px 0 40px}
+  .hero-copy{position:relative;z-index:2}
+  .stickers{display:flex;gap:10px;margin-bottom:22px}
+  .sticker{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border:2px solid var(--forest);border-radius:999px;padding:8px 14px}
+  .sticker.fill{background:var(--cream);transform:rotate(-2deg)}
+  .sticker.pink{background:var(--pink);transform:rotate(1.5deg)}
+  h1{font-family:var(--display);font-size:142px;line-height:.84;letter-spacing:-.055em;text-transform:uppercase}
+  h1 .out{color:var(--cream);-webkit-text-stroke:3px var(--forest);text-shadow:6px 6px 0 var(--forest)}
+  h1 .dot{color:var(--coral)}
+  .sub{max-width:440px;margin-top:26px;font-size:15px;line-height:1.6}
+  .buy{display:flex;align-items:center;gap:22px;margin-top:30px;flex-wrap:wrap}
+  .price-tag{background:var(--cream);border:2px solid var(--forest);box-shadow:5px 5px 0 var(--forest);padding:12px 18px;transform:rotate(-1.5deg)}
+  .price-tag b{display:block;font-size:28px;letter-spacing:-.03em}
+  .price-tag span{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  .cta{display:inline-flex;align-items:center;gap:12px;background:var(--forest);color:var(--cream);border-radius:999px;padding:17px 26px;font-size:13px;font-weight:800;letter-spacing:.02em;box-shadow:4px 4px 0 rgba(13,59,40,.25);transition:transform .15s}
+  .cta:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 rgba(13,59,40,.25)}
+  .cta svg{width:15px;height:15px}
+  .pay{margin-top:14px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+
+  /* visual */
+  .visual{position:relative;height:640px;display:flex;align-items:center;justify-content:center}
+  .sun{position:absolute;width:520px;height:520px;border-radius:50%;background:var(--cream);border:2px solid var(--forest)}
+  .sun::after{content:"";position:absolute;inset:26px;border:1px dashed rgba(13,59,40,.35);border-radius:50%}
+  .can{width:330px;height:auto;transform:rotate(-7deg);position:relative;z-index:2;filter:drop-shadow(16px 18px 0 rgba(13,59,40,.28))}
+  .deco{position:absolute;z-index:3}
+  .deco.lime1{width:120px;left:8px;top:70px;transform:rotate(-18deg)}
+  .deco.lime2{width:80px;right:20px;bottom:86px;transform:rotate(24deg)}
+  .deco.lychee{width:96px;right:6px;top:96px;transform:rotate(10deg)}
+  .deco.spark1{width:34px;left:60px;bottom:120px}
+  .deco.spark2{width:20px;right:110px;top:40px}
+  .badge{position:absolute;z-index:4;background:var(--pink);border:2px solid var(--forest);border-radius:50%;width:104px;height:104px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;font-weight:800;line-height:1.25;letter-spacing:.08em;text-transform:uppercase;transform:rotate(9deg);left:20px;bottom:80px;box-shadow:4px 4px 0 var(--forest)}
+
+  /* ticker */
+  .ticker{background:var(--forest);color:var(--lime);padding:14px 0;overflow:hidden;white-space:nowrap;font-family:var(--display);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  .ticker span{margin:0 28px}
+  .ticker i{font-style:normal;color:var(--pink)}
+
+  /* flavors */
+  .flavors{padding:96px 0}
+  .sec-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px;gap:40px}
+  .sec-top h2{font-family:var(--display);font-size:72px;line-height:.9;letter-spacing:-.045em;text-transform:uppercase}
+  .sec-top p{max-width:300px;font-size:12px;font-weight:600;line-height:1.6;text-align:right}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .card{border:2px solid var(--forest);border-radius:20px;padding:34px;min-height:290px;position:relative;overflow:hidden}
+  .card.lime{background:var(--cream)}
+  .card.lychee{background:var(--pink)}
+  .card .tag{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;border:2px solid var(--forest);border-radius:999px;padding:6px 12px;display:inline-block}
+  .card h3{font-family:var(--display);font-size:84px;line-height:.9;letter-spacing:-.05em;text-transform:uppercase;margin-top:26px}
+  .card p{max-width:300px;margin-top:12px;font-size:13px;line-height:1.55}
+  .card svg{position:absolute;right:24px;bottom:20px;width:150px;opacity:.9}
+
+  /* how */
+  .how{background:var(--forest);color:var(--cream);padding:92px 0 104px}
+  .how .page{max-width:1440px}
+  .how .sec-top{align-items:flex-end}
+  .how .sec-top h2{color:var(--lime)}
+  .how .sec-top p{color:rgba(255,247,230,.6)}
+  .how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .how-card{border:2px solid rgba(255,247,230,.28);border-radius:18px;padding:26px;position:relative}
+  .how-num{width:44px;height:44px;border-radius:50%;background:var(--lime);color:var(--forest);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:15px;margin-bottom:44px}
+  .how-card h3{font-size:20px;margin-bottom:8px}
+  .how-card p{font-size:13px;line-height:1.6;color:rgba(255,247,230,.62)}
+
+  /* footer */
+  footer{background:var(--lime);padding:72px 0 26px;border-top:2px solid var(--forest)}
+  .foot-top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding-bottom:34px}
+  .foot-word{font-family:var(--display);font-size:180px;line-height:.75;letter-spacing:-.06em}
+  .foot-right{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+  .foot-right .cta{background:var(--forest);color:var(--lime);box-shadow:none}
+  .foot-right small{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .foot-bottom{display:flex;justify-content:space-between;border-top:2px solid var(--forest);padding-top:18px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <a class="logo" href="#">
+      <svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0 L14.6 9.4 L24 12 L14.6 14.6 L12 24 L9.4 14.6 L0 12 L9.4 9.4 Z"/></svg>
+      KILAT
+    </a>
+    <nav>
+      <a href="#rasa">Rasa</a>
+      <a href="#cara">Cara Pesan</a>
+      <a class="nav-pill" href="https://wa.me/6281200000000?text=Halo%20Nadia%2C%20saya%20mau%20pre-order%20KILAT%206%20kaleng%20(Rp%2099.000).%20Nama%20saya%3A%20">Pre-order</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="stickers">
+        <span class="sticker fill">Baru · Pre-order</span>
+        <span class="sticker pink">Lime &amp; Leci</span>
+      </div>
+      <h1>Segar<br><span class="out">Dingin</span><br>Beda<span class="dot">.</span></h1>
+      <p class="sub">Soda berkilau rasa lime dan leci. Enam kaleng dalam satu pack, Rp 99.000. Dipesan lewat WhatsApp, dibayar saat diterima.</p>
+      <div class="buy">
+        <div class="price-tag"><b>Rp 99.000</b><span>6 kaleng / pack</span></div>
+        <a class="cta" href="https://wa.me/6281200000000?text=Halo%20Nadia%2C%20saya%20mau%20pre-order%20KILAT%206%20kaleng%20(Rp%2099.000).%20Nama%20saya%3A%20">
+          Pre-order via WhatsApp
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+      </div>
+      <div class="pay">Bayar saat diterima · Ongkir dikonfirmasi di chat</div>
+    </div>
+
+    <div class="visual">
+      <div class="sun"></div>
+
+      <svg class="can" viewBox="0 0 320 640" role="img" aria-label="Kaleng KILAT rasa lime dan leci">
+        <defs>
+          <linearGradient id="cBody" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#c9c2ab"/>
+            <stop offset=".12" stop-color="#f6efdb"/>
+            <stop offset=".32" stop-color="#fffaf0"/>
+            <stop offset=".48" stop-color="#efe7d2"/>
+            <stop offset=".64" stop-color="#fffaf0"/>
+            <stop offset=".84" stop-color="#e5dcc5"/>
+            <stop offset="1" stop-color="#b9b29d"/>
+          </linearGradient>
+          <linearGradient id="cTop" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#0a2c1e"/>
+            <stop offset=".25" stop-color="#2f6b4d"/>
+            <stop offset=".55" stop-color="#123f2b"/>
+            <stop offset=".78" stop-color="#3f7d5c"/>
+            <stop offset="1" stop-color="#082418"/>
+          </linearGradient>
+          <linearGradient id="cLabel" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#0a2c1e"/>
+            <stop offset=".2" stop-color="#155238"/>
+            <stop offset=".55" stop-color="#186044"/>
+            <stop offset=".82" stop-color="#124a33"/>
+            <stop offset="1" stop-color="#082418"/>
+          </linearGradient>
+          <clipPath id="cClip">
+            <path d="M42 48 C42 32 160 32 160 32 C160 32 278 32 278 48 L268 558 C268 592 52 592 52 558 Z"/>
+          </clipPath>
+        </defs>
+
+        <ellipse cx="160" cy="50" rx="118" ry="26" fill="url(#cTop)"/>
+        <path d="M42 48 C42 32 160 32 160 32 C160 32 278 32 278 48 L268 558 C268 592 52 592 52 558 Z" fill="url(#cBody)"/>
+
+        <g clip-path="url(#cClip)">
+          <rect x="30" y="142" width="260" height="324" fill="url(#cLabel)"/>
+          <rect x="30" y="142" width="260" height="6" fill="#d8f25e"/>
+          <rect x="30" y="460" width="260" height="6" fill="#d8f25e"/>
+
+          <text x="160" y="190" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" letter-spacing="4" fill="#d8f25e">SPARKLING SODA</text>
+          <text x="160" y="282" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="56" letter-spacing="2" fill="#fff7e6">KILAT</text>
+          <rect x="80" y="304" width="160" height="1.5" fill="#d8f25e"/>
+          <text x="160" y="330" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" letter-spacing="3.5" fill="#d8f25e">LIME &amp; LECI</text>
+
+          <!-- lime slice -->
+          <g transform="translate(102 404)">
+            <circle r="26" fill="#d8f25e"/>
+            <circle r="19" fill="none" stroke="#0d3b28" stroke-width="1.6"/>
+            <path d="M0 -18 L0 18 M-18 0 L18 0 M-13 -13 L13 13 M-13 13 L13 -13" stroke="#0d3b28" stroke-width="1.4"/>
+          </g>
+          <!-- lychee -->
+          <g transform="translate(216 404)">
+            <circle r="22" fill="#f0b9d2"/>
+            <circle r="22" fill="none" stroke="#0d3b28" stroke-width="1.4"/>
+            <circle cx="-6" cy="-5" r="1.5" fill="#0d3b28"/>
+            <circle cx="5" cy="-8" r="1.2" fill="#0d3b28"/>
+            <circle cx="8" cy="4" r="1.5" fill="#0d3b28"/>
+            <circle cx="-3" cy="8" r="1.2" fill="#0d3b28"/>
+            <circle cx="-11" cy="2" r="1" fill="#0d3b28"/>
+          </g>
+          <text x="160" y="492" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" letter-spacing="3" fill="#fff7e6">6 CANS · PRE-ORDER</text>
+
+          <!-- condensation -->
+          <g fill="#fff">
+            <ellipse cx="72" cy="122" rx="2.6" ry="4.4" opacity=".5"/>
+            <ellipse cx="86" cy="180" rx="2" ry="3.4" opacity=".4"/>
+            <ellipse cx="66" cy="250" rx="3" ry="5" opacity=".45"/>
+            <ellipse cx="90" cy="318" rx="2" ry="3.4" opacity=".4"/>
+            <ellipse cx="74" cy="386" rx="2.8" ry="4.6" opacity=".45"/>
+            <ellipse cx="88" cy="450" rx="1.8" ry="3" opacity=".35"/>
+            <ellipse cx="68" cy="510" rx="2.6" ry="4.2" opacity=".4"/>
+            <ellipse cx="246" cy="138" rx="2.2" ry="3.8" opacity=".4"/>
+            <ellipse cx="254" cy="206" rx="2.8" ry="4.6" opacity=".35"/>
+            <ellipse cx="240" cy="276" rx="1.8" ry="3" opacity=".45"/>
+            <ellipse cx="252" cy="342" rx="3" ry="5" opacity=".35"/>
+            <ellipse cx="242" cy="410" rx="2" ry="3.4" opacity=".4"/>
+            <ellipse cx="256" cy="476" rx="2.6" ry="4.2" opacity=".35"/>
+            <ellipse cx="148" cy="106" rx="1.8" ry="3" opacity=".3"/>
+            <ellipse cx="204" cy="528" rx="2.4" ry="4" opacity=".35"/>
+          </g>
+        </g>
+
+        <ellipse cx="160" cy="50" rx="118" ry="26" fill="none" stroke="url(#cTop)" stroke-width="7"/>
+        <ellipse cx="160" cy="50" rx="97" ry="18" fill="#0d3323"/>
+        <ellipse cx="160" cy="50" rx="97" ry="18" fill="url(#cTop)" opacity=".75"/>
+        <ellipse cx="160" cy="50" rx="68" ry="10.5" fill="#0a2a1c"/>
+        <rect x="149" y="40" width="34" height="7" rx="3.5" fill="#1c4a34"/>
+        <circle cx="166" cy="43.5" r="4.5" fill="#15402c"/>
+        <ellipse cx="160" cy="560" rx="106" ry="21" fill="#0a2c1e" opacity=".55"/>
+      </svg>
+
+      <svg class="deco lime1" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="56" fill="#d8f25e" stroke="#0d3b28" stroke-width="3"/>
+        <circle cx="60" cy="60" r="44" fill="#fff7e6" stroke="#0d3b28" stroke-width="2"/>
+        <path d="M60 18 L60 102 M18 60 L102 60 M30 30 L90 90 M90 30 L30 90" stroke="#0d3b28" stroke-width="2"/>
+      </svg>
+      <svg class="deco lime2" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="56" fill="#d8f25e" stroke="#0d3b28" stroke-width="3"/>
+        <circle cx="60" cy="60" r="42" fill="#fff7e6" stroke="#0d3b28" stroke-width="2"/>
+        <path d="M60 20 L60 100 M20 60 L100 60 M32 32 L88 88 M88 32 L32 88" stroke="#0d3b28" stroke-width="2"/>
+      </svg>
+      <svg class="deco lychee" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="44" fill="#f0b9d2" stroke="#0d3b28" stroke-width="3"/>
+        <g fill="#0d3b28">
+          <circle cx="36" cy="38" r="2.4"/><circle cx="56" cy="30" r="2"/><circle cx="66" cy="46" r="2.4"/>
+          <circle cx="48" cy="56" r="2"/><circle cx="34" cy="60" r="2.2"/><circle cx="58" cy="68" r="2"/>
+        </g>
+        <path d="M50 6 C54 18 54 22 50 28 C46 22 46 18 50 6" fill="#0d3b28"/>
+      </svg>
+      <svg class="deco spark1" viewBox="0 0 40 40" fill="#0d3b28" aria-hidden="true"><path d="M20 0 L23 17 L40 20 L23 23 L20 40 L17 23 L0 20 L17 17 Z"/></svg>
+      <svg class="deco spark2" viewBox="0 0 40 40" fill="#0d3b28" aria-hidden="true"><path d="M20 0 L23 17 L40 20 L23 23 L20 40 L17 23 L0 20 L17 17 Z"/></svg>
+
+      <div class="badge">6 kaleng<br>dingin<br>Rp 99.000</div>
+    </div>
+  </section>
+
+  <div class="ticker">
+    <span>Segar</span><i>✦</i><span>Dingin</span><i>✦</i><span>Lime &amp; Leci</span><i>✦</i><span>6 Kaleng</span><i>✦</i><span>Rp 99.000</span><i>✦</i><span>Bayar Saat Diterima</span><i>✦</i><span>Pre-Order via WhatsApp</span><i>✦</i>
+  </div>
+
+  <section class="flavors" id="rasa">
+    <div class="sec-top">
+      <h2>Dua rasa.<br>Satu kaleng.</h2>
+      <p>Lime untuk segarnya. Leci untuk manisnya. Dingin untuk semuanya.</p>
+    </div>
+    <div class="cards">
+      <div class="card lime">
+        <span class="tag">01 / Lime</span>
+        <h3>Asam<br>segar.</h3>
+        <p>Jeruk nipis memberi tendangan di seruapan pertama.</p>
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="54" fill="#d8f25e" stroke="#0d3b28" stroke-width="3"/>
+          <circle cx="60" cy="60" r="42" fill="#fff7e6" stroke="#0d3b28" stroke-width="2"/>
+          <path d="M60 18 L60 102 M18 60 L102 60 M30 30 L90 90 M90 30 L30 90" stroke="#0d3b28" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="card lychee">
+        <span class="tag">02 / Leci</span>
+        <h3>Manis<br>lembut.</h3>
+        <p>Leci menutup dengan manis yang tidak berat.</p>
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="44" fill="#f0b9d2" stroke="#0d3b28" stroke-width="3"/>
+          <g fill="#0d3b28">
+            <circle cx="36" cy="38" r="2.4"/><circle cx="56" cy="30" r="2"/><circle cx="66" cy="46" r="2.4"/>
+            <circle cx="48" cy="56" r="2"/><circle cx="34" cy="60" r="2.2"/><circle cx="58" cy="68" r="2"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="cara">
+    <div class="page">
+      <div class="sec-top">
+        <h2>Pesan dalam<br>tiga langkah.</h2>
+        <p>Dikelola langsung oleh Nadia lewat WhatsApp.</p>
+      </div>
+      <div class="how-grid">
+        <div class="how-card">
+          <div class="how-num">1</div>
+          <h3>Klik WhatsApp</h3>
+          <p>Chat terbuka dengan pesan pre-order yang sudah disiapkan.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-num">2</div>
+          <h3>Konfirmasi</h3>
+          <p>Jumlah, alamat, dan ongkir diatur langsung di chat.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-num">3</div>
+          <h3>Bayar saat diterima</h3>
+          <p>Tidak ada pembayaran di halaman ini. Bayar setelah pesanan sampai.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="page">
+      <div class="foot-top">
+        <div class="foot-word">KILAT</div>
+        <div class="foot-right">
+          <a class="cta" href="https://wa.me/6281200000000?text=Halo%20Nadia%2C%20saya%20mau%20pre-order%20KILAT%206%20kaleng%20(Rp%2099.000).%20Nama%20saya%3A%20">
+            Pre-order sekarang
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+          <small>Rp 99.000 · 6 kaleng · Bayar saat diterima</small>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 KILAT Sparkling Soda</span>
+        <span>WhatsApp +62 812 0000 0000</span>
+        <span>Lime &amp; Leci</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>KILAT — Lime & Lychee (prototype)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1440px; height: 900px; overflow: hidden;
+    background: radial-gradient(ellipse at 28% 45%, #1f4c57 0%, #0a1b22 58%, #050d12 100%);
+    color: #eef9fb;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    position: relative;
+  }
+  .brand { position: absolute; top: 44px; left: 120px; font-weight: 900; letter-spacing: 0.4em; font-size: 18px; color: #d7f56a; }
+  .frost { position: absolute; left: 0; right: 0; bottom: 0; height: 140px;
+    background: linear-gradient(to top, rgba(170,235,255,0.10), rgba(170,235,255,0)); pointer-events: none; }
+  .can-stage { position: absolute; left: 90px; top: 90px; width: 640px; height: 720px; display: flex; justify-content: center; align-items: center; }
+  .can-stage::before {
+    content: ""; position: absolute; width: 640px; height: 640px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(190,240,255,0.35) 0%, rgba(190,240,255,0) 62%);
+  }
+  .can-stage svg { position: relative; height: 720px; width: auto; filter: drop-shadow(0 40px 50px rgba(0,0,0,0.55)); }
+  .copy { position: absolute; left: 800px; top: 190px; width: 540px; }
+  .copy h1 { font-size: 128px; line-height: 0.86; font-weight: 900; letter-spacing: -0.03em; text-transform: uppercase; color: #f4fdff; }
+  .copy h1 span { color: #d7f56a; }
+  .tagline { margin-top: 26px; font-size: 24px; line-height: 1.35; color: #bfe9f2; max-width: 500px; }
+  .price { margin-top: 40px; display: flex; align-items: baseline; gap: 16px; }
+  .price strong { font-size: 68px; font-weight: 900; color: #fff; }
+  .price small { font-size: 20px; color: #9fd6e2; }
+  .pay { margin-top: 10px; font-size: 18px; color: #9fd6e2; }
+  .btn {
+    display: inline-block; margin-top: 40px; padding: 24px 50px; border-radius: 999px;
+    background: #d7f56a; color: #0a1b22; font-size: 22px; font-weight: 800; text-decoration: none;
+    box-shadow: 0 14px 40px rgba(215,245,106,0.3); cursor: pointer; border: 0;
+  }
+  .btn:hover { background: #e4ff86; }
+  .demo { margin-top: 26px; font-size: 15px; color: #7fb3bf; }
+  .demo b { color: #d7f56a; font-weight: 700; }
+  .note { position: absolute; left: 120px; bottom: 36px; font-size: 13px; color: #5f8f9a; letter-spacing: 0.04em; }
+</style>
+</head>
+<body>
+  <div class="brand">KILAT</div>
+  <div class="frost"></div>
+
+  <div class="can-stage">
+    <svg viewBox="0 0 200 480" aria-label="Kaleng KILAT lime & lychee">
+      <defs>
+        <linearGradient id="body" x1="0" x2="1">
+          <stop offset="0" stop-color="#0c3340"/>
+          <stop offset="0.22" stop-color="#8fe7f5"/>
+          <stop offset="0.45" stop-color="#f3feff"/>
+          <stop offset="0.7" stop-color="#6fd0e3"/>
+          <stop offset="1" stop-color="#0c3340"/>
+        </linearGradient>
+        <linearGradient id="label" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#eafcff"/>
+          <stop offset="1" stop-color="#b8e9f4"/>
+        </linearGradient>
+        <linearGradient id="frost" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff" stop-opacity="0.7"/>
+          <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M30 40 L30 440 Q30 460 50 460 L150 460 Q170 460 170 440 L170 40 Z" fill="url(#body)"/>
+      <path d="M30 40 L30 120 L170 120 L170 40 Z" fill="url(#frost)"/>
+      <ellipse cx="100" cy="40" rx="70" ry="12" fill="#e2f8fc"/>
+      <ellipse cx="100" cy="40" rx="60" ry="8" fill="#8fdbe9"/>
+      <rect x="30" y="150" width="140" height="170" fill="url(#label)"/>
+      <rect x="30" y="150" width="140" height="6" fill="#d7f56a"/>
+      <rect x="30" y="314" width="140" height="6" fill="#d7f56a"/>
+      <text x="100" y="222" text-anchor="middle" font-family="Helvetica Neue, Arial" font-weight="900" font-size="36" fill="#0a1b22">KILAT</text>
+      <text x="100" y="250" text-anchor="middle" font-family="Helvetica Neue, Arial" font-size="13" fill="#0a1b22">LIME &amp; LYCHEE</text>
+      <g fill="#ffffff" opacity="0.85">
+        <ellipse cx="72" cy="110" rx="2.5" ry="4"/>
+        <ellipse cx="128" cy="92" rx="2" ry="3"/>
+        <ellipse cx="50" cy="210" rx="2" ry="3.5"/>
+        <ellipse cx="150" cy="260" rx="2.5" ry="4"/>
+        <ellipse cx="60" cy="370" rx="2.5" ry="4"/>
+        <ellipse cx="136" cy="400" rx="3" ry="4.5"/>
+        <ellipse cx="112" cy="430" rx="2" ry="3"/>
+        <ellipse cx="88" cy="330" rx="1.8" ry="2.8"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="copy">
+    <h1>Dingin.<br><span>Kilat.</span></h1>
+    <p class="tagline">Sparkling soda lime &amp; lychee. Dingin sampai tegukan terakhir.</p>
+    <div class="price"><strong>Rp 99.000</strong><small>per pack isi 6 kaleng</small></div>
+    <div class="pay">Bayar di tempat saat diantar</div>
+    <a class="btn" id="order" href="https://wa.me/6281200000000?text=KILAT%2C%20pack%20of%206%2C%20Rp%2099.000" target="_blank" rel="noopener">Pesan via WhatsApp</a>
+    <div class="demo">Pre-order contoh: <b id="count">128</b></div>
+  </div>
+
+  <div class="note">Prototipe · data contoh fiktif · tidak disimpan</div>
+
+  <script>
+    var count = document.getElementById('count');
+    var n = 128;
+    document.getElementById('order').addEventListener('click', function () {
+      n += 1;
+      count.textContent = n;
+    });
+  </script>
+</body>
+</html>

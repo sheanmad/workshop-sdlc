@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<!--
+  KILAT · Direction C — "SPLIT POP"
+  Idea: flavor face-off. Lime vs Lychee split down the middle, thick black
+  borders, sticker typography, cartoony condensation drops with outlines.
+  Cold told with pop energy: frost you can laugh at and still crave.
+  Fits the 5-second feel because flavor and price hit instantly — the cans
+  look like stickers you want to peel off and drink.
+-->
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KILAT — Sparkling Soda · Pre-Order Batch 01</title>
+<style>
+  :root{--ink:#0B0B0B; --lime:#C6F13E; --pink:#F7C9D6; --paper:#FFFDF7}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Arial,Helvetica,sans-serif;background:var(--ink);color:var(--ink);
+    -webkit-font-smoothing:antialiased}
+  .display{font-family:Impact,"Arial Black",sans-serif;font-weight:900;letter-spacing:1px}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:1280px;margin:0 auto}
+
+  /* ---------- TOP BAND ---------- */
+  .topbar{background:var(--ink);color:var(--paper);border-bottom:4px solid var(--ink)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;
+    border-bottom:2px solid rgba(255,253,247,.25)}
+  .logo{font-size:24px;letter-spacing:3px}
+  .logo span{color:var(--lime)}
+  .navlinks{display:flex;gap:30px;font-size:12px;font-weight:700;letter-spacing:2px}
+  .navlinks a:hover{color:var(--lime)}
+  .nav-cta{background:var(--paper);color:var(--ink);font-size:12px;font-weight:700;
+    letter-spacing:1px;padding:10px 20px;border-radius:999px;border:2px solid var(--paper)}
+  .nav-cta:hover{background:var(--lime);border-color:var(--lime)}
+  .headline{display:flex;align-items:center;justify-content:center;gap:30px;padding:44px 0 40px}
+  h1{font-size:104px;line-height:.9;text-transform:uppercase;text-align:center}
+  h1 .l1{color:var(--paper)} h1 .l2{color:var(--lime)}
+  .burst{width:150px;height:150px;flex:none;animation:spin 14s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .sub{text-align:center;color:rgba(255,253,247,.75);font-size:15px;font-weight:700;
+    letter-spacing:.5px;padding-bottom:40px}
+  .sub b{color:var(--paper)}
+
+  /* ---------- SPLIT PANELS ---------- */
+  .split{display:grid;grid-template-columns:1fr 1fr;position:relative}
+  .panel{padding:56px 60px 90px;position:relative;overflow:hidden}
+  .panel.lime{background:var(--lime)}
+  .panel.pink{background:var(--pink);border-left:4px solid var(--ink)}
+  .flavor-tag{display:inline-block;background:var(--ink);color:var(--paper);font-size:12px;
+    font-weight:700;letter-spacing:3px;padding:10px 18px;border-radius:999px}
+  .flavor-name{font-size:88px;line-height:.9;text-transform:uppercase;margin:22px 0 8px}
+  .flavor-desc{font-size:15px;font-weight:700;max-width:300px;line-height:1.5}
+  .panel .can{position:absolute;right:26px;bottom:-18px;width:230px;
+    filter:drop-shadow(6px 8px 0 rgba(11,11,11,.25))}
+  .panel.pink .can{right:46px}
+  .halftone{position:absolute;left:0;top:0;opacity:.25;pointer-events:none}
+
+  /* center seam */
+  .seam{position:absolute;left:50%;top:0;bottom:0;width:0;z-index:5}
+  .seam .word{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-90deg);
+    font-size:34px;letter-spacing:14px;color:var(--paper);
+    text-shadow:3px 3px 0 var(--ink)}
+
+  /* ---------- ORDER BAR ---------- */
+  .orderbar{background:var(--paper);border-top:4px solid var(--ink);
+    display:flex;align-items:center;justify-content:center;gap:36px;height:130px;position:relative}
+  .sticker{display:inline-flex;align-items:center;gap:14px;background:var(--lime);
+    border:3px solid var(--ink);border-radius:999px;padding:22px 40px;font-size:20px;
+    letter-spacing:1px;box-shadow:6px 6px 0 var(--ink);transition:.15s}
+  .sticker:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+  .price-sticker{background:var(--paper);border:3px solid var(--ink);border-radius:16px;
+    padding:14px 24px;box-shadow:6px 6px 0 var(--ink);transform:rotate(-2deg);text-align:center}
+  .price-sticker .num{font-size:30px}
+  .price-sticker .per{font-size:11px;font-weight:700;letter-spacing:2px;margin-top:2px}
+  .cod{font-size:12px;font-weight:700;letter-spacing:2px;border:3px dashed var(--ink);
+    border-radius:12px;padding:12px 18px;transform:rotate(1.5deg)}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="nav">
+      <div class="logo display">KILAT<span>!</span></div>
+      <div class="navlinks"><a href="#">RASA</a><a href="#">HARGA</a><a href="#">FAQ</a></div>
+      <a class="nav-cta" href="https://wa.me/6281200000000?text=Halo%20KILAT!%20Saya%20mau%20pre-order%20Batch%2001." target="_blank" rel="noopener">PRE-ORDER</a>
+    </div>
+    <div class="headline">
+      <h1 class="display"><span class="l1">SERIOUSLY</span><br><span class="l2">COLD.</span></h1>
+      <svg class="burst" viewBox="0 0 150 150" aria-hidden="true">
+        <g>
+          <path d="M75 4 L86 30 L114 16 L106 46 L136 42 L120 66 L146 76 L120 86 L136 110 L106 106 L114 136 L86 122 L75 148 L64 122 L36 136 L44 106 L14 110 L30 86 L4 76 L30 66 L14 42 L44 46 L36 16 L64 30 Z"
+            fill="#F7C9D6" stroke="#0B0B0B" stroke-width="3"/>
+          <text x="75" y="66" text-anchor="middle" font-family="Impact,'Arial Black',sans-serif" font-size="20" fill="#0B0B0B">BATCH</text>
+          <text x="75" y="92" text-anchor="middle" font-family="Impact,'Arial Black',sans-serif" font-size="28" fill="#0B0B0B">01</text>
+        </g>
+      </svg>
+    </div>
+    <p class="sub">Soda bersoda premium — <b>jeruk nipis &amp; leci</b>. Bayar saat pesanan tiba. Batch pertama terbatas.</p>
+  </div>
+</div>
+
+<div class="split wrap" style="width:100%;max-width:none">
+  <div class="seam"><div class="word display">KILAT</div></div>
+
+  <!-- LIME PANEL -->
+  <div class="panel lime">
+    <svg class="halftone" width="200" height="200" viewBox="0 0 200 200" aria-hidden="true">
+      <g fill="#0B0B0B">
+        <circle cx="20" cy="20" r="6"/><circle cx="60" cy="20" r="5"/><circle cx="100" cy="20" r="4"/><circle cx="140" cy="20" r="3"/><circle cx="180" cy="20" r="2"/>
+        <circle cx="20" cy="60" r="5"/><circle cx="60" cy="60" r="4"/><circle cx="100" cy="60" r="3"/><circle cx="140" cy="60" r="2"/>
+        <circle cx="20" cy="100" r="4"/><circle cx="60" cy="100" r="3"/><circle cx="100" cy="100" r="2"/>
+        <circle cx="20" cy="140" r="3"/><circle cx="60" cy="140" r="2"/><circle cx="20" cy="180" r="2"/>
+      </g>
+    </svg>
+    <span class="flavor-tag">RASA 01</span>
+    <h2 class="flavor-name display">LIME</h2>
+    <p class="flavor-desc">Jeruk nipis asam cerah, gelembung tajam. Dinginnya nampol.</p>
+    <svg class="can" viewBox="0 0 240 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kaleng KILAT rasa lime">
+      <defs>
+        <linearGradient id="c-bodyL" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#9ED12F"/><stop offset=".5" stop-color="#D6F95B"/><stop offset="1" stop-color="#85B51E"/>
+        </linearGradient>
+      </defs>
+      <rect x="54" y="30" width="132" height="284" rx="22" fill="url(#c-bodyL)" stroke="#0B0B0B" stroke-width="4"/>
+      <rect x="88" y="36" width="14" height="270" rx="7" fill="#FFFFFF" opacity=".4"/>
+      <ellipse cx="120" cy="32" rx="57" ry="11" fill="#E8F0F2" stroke="#0B0B0B" stroke-width="4"/>
+      <rect x="103" y="23" width="34" height="9" rx="4.5" fill="#829399" stroke="#0B0B0B" stroke-width="3"/>
+      <rect x="54" y="30" width="132" height="70" rx="22" fill="#FFFFFF" opacity=".55"/>
+      <g transform="translate(120 126)">
+        <circle r="30" fill="#F2FFB8" stroke="#0B0B0B" stroke-width="3"/>
+        <circle r="20" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+        <g stroke="#FFFFFF" stroke-width="4" stroke-linecap="round">
+          <line x1="0" y1="-20" x2="0" y2="20"/><line x1="-17" y1="-10" x2="17" y2="10"/><line x1="-17" y1="10" x2="17" y2="-10"/>
+        </g>
+      </g>
+      <text x="120" y="206" text-anchor="middle" font-family="Impact,'Arial Black',sans-serif" font-size="40" letter-spacing="3" fill="#0B0B0B">KILAT</text>
+      <text x="120" y="228" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" letter-spacing="6" fill="#0B0B0B">LIME</text>
+      <g fill="#FFFFFF" stroke="#0B0B0B" stroke-width="2.4">
+        <ellipse cx="82" cy="250" rx="4" ry="6"/><ellipse cx="108" cy="278" rx="3" ry="4.6"/>
+        <ellipse cx="150" cy="256" rx="3.6" ry="5.4"/><ellipse cx="130" cy="298" rx="3.2" ry="4.8"/>
+        <ellipse cx="94" cy="112" rx="3" ry="4.6"/><ellipse cx="154" cy="108" rx="3.4" ry="5"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- LYCHEE PANEL -->
+  <div class="panel pink">
+    <span class="flavor-tag">RASA 02</span>
+    <h2 class="flavor-name display">LYCHEE</h2>
+    <p class="flavor-desc">Leci matang, manis lembut, aroma floral. Dinginnya bikin nagih.</p>
+    <svg class="can" viewBox="0 0 240 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kaleng KILAT rasa leci">
+      <defs>
+        <linearGradient id="c-bodyP" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#E8A8BD"/><stop offset=".5" stop-color="#FBD9E2"/><stop offset="1" stop-color="#D18CA3"/>
+        </linearGradient>
+      </defs>
+      <rect x="54" y="30" width="132" height="284" rx="22" fill="url(#c-bodyP)" stroke="#0B0B0B" stroke-width="4"/>
+      <rect x="88" y="36" width="14" height="270" rx="7" fill="#FFFFFF" opacity=".45"/>
+      <ellipse cx="120" cy="32" rx="57" ry="11" fill="#E8F0F2" stroke="#0B0B0B" stroke-width="4"/>
+      <rect x="103" y="23" width="34" height="9" rx="4.5" fill="#829399" stroke="#0B0B0B" stroke-width="3"/>
+      <rect x="54" y="30" width="132" height="70" rx="22" fill="#FFFFFF" opacity=".55"/>
+      <g transform="translate(120 126)">
+        <circle r="30" fill="#FDF3F5" stroke="#0B0B0B" stroke-width="3"/>
+        <circle r="30" fill="none" stroke="#D96B8C" stroke-width="5" stroke-dasharray="4 7"/>
+        <circle r="17" fill="#FBE7EC"/><circle cx="-4" cy="-4" r="6" fill="#FFFFFF"/>
+      </g>
+      <text x="120" y="206" text-anchor="middle" font-family="Impact,'Arial Black',sans-serif" font-size="40" letter-spacing="3" fill="#0B0B0B">KILAT</text>
+      <text x="120" y="228" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" letter-spacing="5" fill="#0B0B0B">LYCHEE</text>
+      <g fill="#FFFFFF" stroke="#0B0B0B" stroke-width="2.4">
+        <ellipse cx="84" cy="254" rx="3.8" ry="5.6"/><ellipse cx="150" cy="266" rx="3" ry="4.6"/>
+        <ellipse cx="118" cy="296" rx="3.2" ry="4.8"/><ellipse cx="96" cy="110" rx="3" ry="4.6"/>
+        <ellipse cx="156" cy="122" rx="3" ry="4.6"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<div class="orderbar">
+  <div class="price-sticker">
+    <div class="num display">Rp 99.000</div>
+    <div class="per">/ PACK ISI 6 KALENG</div>
+  </div>
+  <a class="sticker display" href="https://wa.me/6281200000000?text=Halo%20KILAT!%20Saya%20mau%20pre-order%201%20pack%20(isi%206).%20Rasa%3A%20" target="_blank" rel="noopener">PRE-ORDER VIA WHATSAPP →</a>
+  <div class="cod">BAYAR DI TEMPAT (COD)</div>
+</div>
+
+</body>
+</html>

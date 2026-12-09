@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KILAT — Pre-Order · Design A: Ice Shelf</title>
+<style>
+  :root{
+    --bg:#06120C;          /* near-black green */
+    --panel:#0B1B13;
+    --lime:#C4FF4A;
+    --frost:#E9F5EC;
+    --muted:#8FA898;
+    --lychee:#FF8DA1;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--frost);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:1440px;margin:0 auto;padding:0 64px}
+
+  /* ---------- header ---------- */
+  header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:28px 64px;position:relative;z-index:5;
+  }
+  .logo{
+    font-weight:800;font-size:26px;letter-spacing:6px;color:var(--frost);
+    text-decoration:none;
+  }
+  .logo b{color:var(--lime)}
+  .price-chip{
+    font-size:14px;letter-spacing:2px;font-weight:700;text-transform:uppercase;
+    color:var(--bg);background:var(--lime);padding:10px 18px;border-radius:100px;
+  }
+
+  /* ---------- hero: the ice shelf ---------- */
+  .hero{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:40px;
+    align-items:center;min-height:720px;padding:24px 64px 48px;
+    position:relative;
+  }
+  .hero::before{ /* cold breath behind the can */
+    content:"";position:absolute;right:-6%;top:6%;width:640px;height:640px;
+    background:radial-gradient(circle,rgba(196,255,74,.16) 0%,rgba(196,255,74,.05) 42%,transparent 70%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-size:13px;letter-spacing:5px;text-transform:uppercase;color:var(--lime);
+    font-weight:700;margin-bottom:26px;
+  }
+  h1{
+    font-size:96px;line-height:.94;letter-spacing:-3px;font-weight:800;
+    text-transform:uppercase;
+  }
+  h1 em{font-style:normal;color:var(--lime)}
+  h1 .thin{display:block;color:var(--muted);font-weight:300;letter-spacing:-1px}
+  .sub{
+    margin-top:26px;font-size:19px;line-height:1.55;color:var(--muted);
+    max-width:460px;
+  }
+  .sub b{color:var(--frost);font-weight:600}
+  .price-line{
+    margin-top:30px;font-size:34px;font-weight:800;letter-spacing:-1px;
+    color:var(--frost);
+  }
+  .price-line span{color:var(--lime)}
+  .pay-note{
+    margin-top:8px;font-size:14px;letter-spacing:1px;color:var(--muted);
+    text-transform:uppercase;
+  }
+  /* one action */
+  .cta-row{margin-top:36px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .cta{
+    display:inline-flex;align-items:center;gap:12px;
+    background:var(--lime);color:#06120C;text-decoration:none;
+    font-weight:800;font-size:18px;letter-spacing:.5px;
+    padding:20px 38px;border-radius:100px;min-height:56px;
+    transition:transform .15s ease, box-shadow .15s ease;
+    box-shadow:0 0 0 rgba(196,255,74,0);
+  }
+  .cta:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(196,255,74,.28)}
+  .cta svg{width:22px;height:22px}
+  .flavours{display:flex;gap:10px}
+  .flavour{
+    background:transparent;border:1.5px solid #244032;color:var(--muted);
+    font-family:inherit;font-size:14px;font-weight:600;letter-spacing:1px;
+    padding:14px 20px;border-radius:100px;cursor:pointer;min-height:44px;
+    text-transform:uppercase;transition:all .15s ease;
+  }
+  .flavour[aria-pressed="true"]{border-color:var(--lime);color:var(--lime)}
+  .flavour:hover{border-color:var(--lime);color:var(--lime)}
+
+  /* ---------- can ---------- */
+  .can-stage{display:flex;justify-content:center;position:relative;z-index:2}
+  .can-stage svg{width:400px;height:auto;filter:drop-shadow(0 40px 60px rgba(0,0,0,.55))}
+
+  /* ---------- fact strip ---------- */
+  .facts{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    border-top:1px solid #16261D;border-bottom:1px solid #16261D;
+    margin-top:8px;
+  }
+  .fact{padding:34px 40px;border-right:1px solid #16261D}
+  .fact:last-child{border-right:none}
+  .fact .k{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+  .fact .v{font-size:26px;font-weight:800;margin-top:8px;letter-spacing:-.5px}
+  .fact .v span{color:var(--lime)}
+
+  /* ---------- story ---------- */
+  .story{
+    display:grid;grid-template-columns:1fr 1fr;gap:64px;
+    padding:96px 64px;align-items:center;max-width:1440px;margin:0 auto;
+  }
+  .story h2{
+    font-size:44px;font-weight:800;letter-spacing:-1.5px;line-height:1.08;
+    text-transform:uppercase;
+  }
+  .story h2 em{font-style:normal;color:var(--lime)}
+  .story p{margin-top:20px;font-size:17px;line-height:1.7;color:var(--muted)}
+  .story p b{color:var(--frost)}
+  .flavour-cards{display:flex;gap:20px}
+  .fcard{
+    flex:1;background:var(--panel);border:1px solid #16261D;border-radius:20px;
+    padding:30px 26px;
+  }
+  .fcard svg{width:64px;height:64px}
+  .fcard h3{margin-top:18px;font-size:19px;letter-spacing:2px;text-transform:uppercase}
+  .fcard p{margin-top:8px;font-size:14px;line-height:1.6;color:var(--muted)}
+
+  /* ---------- social proof ---------- */
+  .proof{
+    text-align:center;padding:64px 64px 80px;border-top:1px solid #16261D;
+  }
+  .proof .handle{
+    font-size:30px;font-weight:800;letter-spacing:-.5px;color:var(--frost);
+  }
+  .proof .handle span{color:var(--lime)}
+  .proof .note{margin-top:12px;font-size:14px;color:var(--muted);letter-spacing:1px}
+
+  /* ---------- footer ---------- */
+  footer{
+    background:var(--panel);padding:44px 64px;
+    display:flex;justify-content:space-between;align-items:center;gap:24px;
+    flex-wrap:wrap;font-size:14px;color:var(--muted);letter-spacing:.5px;
+  }
+  footer b{color:var(--frost)}
+
+  @media (max-width:1279px){
+    .hero{grid-template-columns:1fr;min-height:0;padding-top:8px}
+    h1{font-size:72px}
+    .hero::before{right:-30%}
+    .can-stage svg{width:320px}
+    .story{grid-template-columns:1fr;gap:40px;padding:64px}
+    .facts{grid-template-columns:1fr}
+    .fact{border-right:none;border-bottom:1px solid #16261D}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#">KI<b>LAT</b></a>
+  <div class="price-chip">Rp 99.000 / 6 kaleng</div>
+</header>
+
+<!-- ============ HERO — the ice shelf ============ -->
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">Pre-order dibuka · batch pertama</div>
+    <h1>Dingin.<br><em>Manis.</em><span class="thin">Bikin kilat.</span></h1>
+    <p class="sub">Sparkling soda <b>lime &amp; lychee</b> yang baru-baru ini semua orang di Instagram tanyakan. Kaleng dingin, rasa segar, langsung dari fridge kami ke pintu kamu.</p>
+    <div class="price-line">Rp 99.000 <span>/ 6 kaleng</span></div>
+    <div class="pay-note">Bayar saat barang sampai · kirim se-Jabodetabek</div>
+    <div class="cta-row">
+      <a class="cta" id="cta" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.2.2-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4 0-.5.1-.7l.5-.6c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.4 3.5a11 11 0 0 0 4.2 4.6c1.4.8 2.4.9 3.1.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg>
+        Pre-order sekarang
+      </a>
+      <div class="flavours" role="group" aria-label="Pilih rasa">
+        <button class="flavour" data-flavour="Lime" aria-pressed="true">Lime</button>
+        <button class="flavour" data-flavour="Lychee" aria-pressed="false">Lychee</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- the product shot: one ice-cold can, drawn in SVG -->
+  <div class="can-stage">
+    <svg viewBox="0 0 340 680" role="img" aria-label="Kaleng KILAT Lime dingin berembun">
+      <defs>
+        <linearGradient id="bodyA" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%"  stop-color="#0E241A"/>
+          <stop offset="18%" stop-color="#1C4130"/>
+          <stop offset="46%" stop-color="#2E6B4C"/>
+          <stop offset="72%" stop-color="#173A2B"/>
+          <stop offset="100%" stop-color="#081510"/>
+        </linearGradient>
+        <linearGradient id="lidA" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#9FB4AA"/><stop offset="50%" stop-color="#E7F1EC"/><stop offset="100%" stop-color="#8CA39A"/>
+        </linearGradient>
+        <linearGradient id="shineA" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".45"/>
+          <stop offset="60%" stop-color="#FFFFFF" stop-opacity=".08"/>
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="glowA" cx="50%" cy="42%" r="55%">
+          <stop offset="0%" stop-color="#C4FF4A" stop-opacity=".35"/>
+          <stop offset="100%" stop-color="#C4FF4A" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <ellipse cx="170" cy="330" rx="165" ry="300" fill="url(#glowA)"/>
+      <!-- floor reflection -->
+      <ellipse cx="170" cy="640" rx="120" ry="18" fill="#C4FF4A" opacity=".14"/>
+
+      <!-- can body -->
+      <rect x="70" y="118" width="200" height="488" rx="34" fill="url(#bodyA)"/>
+      <!-- bottom rim -->
+      <ellipse cx="170" cy="600" rx="100" ry="22" fill="#0A1A13"/>
+      <ellipse cx="170" cy="596" rx="100" ry="20" fill="#143024"/>
+      <!-- top rim + lid -->
+      <ellipse cx="170" cy="122" rx="100" ry="26" fill="url(#lidA)"/>
+      <ellipse cx="170" cy="126" rx="86" ry="20" fill="#B9C9C1"/>
+      <ellipse cx="170" cy="128" rx="70" ry="15" fill="#93A79D"/>
+      <!-- pull tab -->
+      <path d="M148 128 h44 a8 8 0 0 1 0 16 h-44 a8 8 0 0 1 0-16 z" fill="#DCE8E2"/>
+      <ellipse cx="170" cy="136" rx="10" ry="5" fill="#8FA39A"/>
+      <!-- highlight -->
+      <rect x="96" y="140" width="30" height="440" rx="15" fill="url(#shineA)"/>
+      <rect x="236" y="150" width="10" height="420" rx="5" fill="#000" opacity=".28"/>
+
+      <!-- label -->
+      <rect x="70" y="272" width="200" height="180" fill="#06120C" opacity=".92"/>
+      <rect x="70" y="272" width="200" height="4" fill="#C4FF4A"/>
+      <rect x="70" y="448" width="200" height="4" fill="#C4FF4A"/>
+      <text x="170" y="352" text-anchor="middle" font-family="Helvetica,Arial,sans-serif"
+            font-size="52" font-weight="800" letter-spacing="4" fill="#E9F5EC">KILAT</text>
+      <text x="170" y="386" text-anchor="middle" font-family="Helvetica,Arial,sans-serif"
+            font-size="14" font-weight="700" letter-spacing="6" fill="#C4FF4A">LIME × LYCHEE</text>
+      <text x="170" y="424" text-anchor="middle" font-family="Helvetica,Arial,sans-serif"
+            font-size="11" font-weight="600" letter-spacing="4" fill="#8FA898">SPARKLING SODA · 330 ML</text>
+
+      <!-- condensation -->
+      <g fill="#EAFBF1" opacity=".8">
+        <ellipse cx="118" cy="200" rx="5" ry="7"/><ellipse cx="132" cy="238" rx="3.5" ry="5"/>
+        <ellipse cx="108" cy="300" rx="4" ry="6"/><ellipse cx="124" cy="490" rx="5" ry="7"/>
+        <ellipse cx="140" cy="540" rx="3" ry="4.5"/><ellipse cx="212" cy="214" rx="4" ry="6"/>
+        <ellipse cx="226" cy="330" rx="5" ry="7"/><ellipse cx="206" cy="470" rx="3.5" ry="5"/>
+        <ellipse cx="222" cy="530" rx="4.5" ry="6.5"/><ellipse cx="160" cy="176" rx="3" ry="4"/>
+        <ellipse cx="188" cy="556" rx="4" ry="5.5"/><ellipse cx="96" cy="410" rx="3" ry="4.5"/>
+      </g>
+      <!-- drip -->
+      <path d="M206 250 q6 18 0 30 q-6-12 0-30" fill="#EAFBF1" opacity=".9"/>
+      <circle cx="206" cy="288" r="5" fill="#EAFBF1" opacity=".9"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ============ FACTS ============ -->
+<section class="facts wrap" style="padding-left:0;padding-right:0">
+  <div class="fact"><div class="k">Harga</div><div class="v">Rp 99.000 <span>/ pack</span></div></div>
+  <div class="fact"><div class="k">Isi</div><div class="v">6 kaleng <span>330 ml</span></div></div>
+  <div class="fact"><div class="k">Bayar</div><div class="v">Saat barang <span>sampai</span></div></div>
+</section>
+
+<!-- ============ STORY ============ -->
+<section class="story">
+  <div>
+    <h2>Kenapa pre-order <em>sekarang?</em></h2>
+    <p>KILAT lahir dari pertanyaan yang sama berulang kali di kolom komentar: <b>"ini beli di mana?"</b> Batch pertama kami dibuat terbatas, dingin dari pabrik, dan hanya dikirim untuk yang pesan duluan.</p>
+    <p>Satu pack berisi <b>6 kaleng</b> — campuran lime yang tajam dan lychee yang wangi. Pesan sekarang, bayar nanti saat kalengnya sampai di depan pintu kamu.</p>
+  </div>
+  <div class="flavour-cards">
+    <div class="fcard">
+      <!-- lime slice -->
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="28" fill="#1C4130" stroke="#C4FF4A" stroke-width="3"/>
+        <circle cx="32" cy="32" r="21" fill="#0E241A"/>
+        <g stroke="#C4FF4A" stroke-width="2.5">
+          <line x1="32" y1="11" x2="32" y2="53"/><line x1="11" y1="32" x2="53" y2="32"/>
+          <line x1="17" y1="17" x2="47" y2="47"/><line x1="47" y1="17" x2="17" y2="47"/>
+        </g>
+        <circle cx="32" cy="32" r="4" fill="#C4FF4A"/>
+      </svg>
+      <h3>Lime</h3>
+      <p>Tajam, seger, bikin mata melek. Dingin paling enak.</p>
+    </div>
+    <div class="fcard">
+      <!-- lychee -->
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="34" r="26" fill="#2A1420" stroke="#FF8DA1" stroke-width="3"/>
+        <circle cx="32" cy="34" r="17" fill="#FFE3EA"/>
+        <circle cx="32" cy="34" r="7" fill="#FF8DA1" opacity=".55"/>
+        <path d="M32 8 q4-6 10-6" stroke="#FF8DA1" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+      <h3>Lychee</h3>
+      <p>Wangi, lembut, manis pas. Favorit yang paling ditanyain.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOCIAL PROOF ============ -->
+<section class="proof">
+  <div class="handle">@kilat.soda <span>· Instagram</span></div>
+  <div class="note">[placeholder — angka followers/DM asli menyusul dari Nadia]</div>
+</section>
+
+<footer>
+  <div><b>KILAT</b> · Sparkling soda lime &amp; lychee</div>
+  <div>Pre-order via WhatsApp <b>+62 812 0000 0000</b> · Bayar saat barang sampai</div>
+  <div>Rp 99.000 / 6 kaleng · © 2026 KILAT</div>
+</footer>
+
+<script>
+  /* ---- constants: the only place facts live (SOLUTIONING T-3) ---- */
+  const KILAT = {
+    wa: "6281200000000",
+    price: "Rp 99.000",
+    pack: 6,
+    flavour: "Lime",
+    msg(){
+      return "Halo KILAT! Saya mau pre-order.\n"
+        + "Paket : " + this.pack + " kaleng (" + this.price + ")\n"
+        + "Rasa  : " + this.flavour + "\n"
+        + "Nama  : \n"
+        + "Alamat: \n"
+        + "(bayar saat barang sampai, ya!)";
+    },
+    link(){ return "https://wa.me/" + this.wa + "?text=" + encodeURIComponent(this.msg()); }
+  };
+  function render(){ document.getElementById("cta").href = KILAT.link(); }
+  document.querySelectorAll(".flavour").forEach(function(b){
+    b.addEventListener("click", function(){
+      KILAT.flavour = b.dataset.flavour;
+      document.querySelectorAll(".flavour").forEach(function(x){
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      render();
+    });
+  });
+  render();
+</script>
+
+<!--
+DESIGN A — "Ice Shelf": editorial split hero, oversized condensed headline on the left,
+an ice-cold can standing in a lime glow on the right; dark green + electric lime.
+Why it fits the feel: the eye lands on the glowing can first, reads the price chip
+in the same glance, and "dingin" is carried by the light, not the copy.
+-->
+</body>
+</html>

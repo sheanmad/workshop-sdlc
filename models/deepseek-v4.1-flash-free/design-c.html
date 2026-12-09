@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KILAT — Pre-order · C</title>
+<style>
+  :root{
+    --paper:#f1f1ea;
+    --ink:#111310;
+    --soft:#4a4f45;
+    --line:rgba(17,19,16,.16);
+    --green:#1a5c40;
+    --lime:#b9ea3a;
+    --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  .frame{max-width:1440px;margin:0 auto;position:relative}
+  .frame::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:120px 100%;opacity:.35;
+  }
+
+  .mono{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase}
+
+  /* header */
+  .head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    padding:26px 48px;border-bottom:1px solid var(--ink);
+    position:relative;z-index:5;
+  }
+  .head .brand{font-size:15px;font-weight:700;letter-spacing:.34em}
+  .head .brand i{font-style:normal;color:var(--green)}
+  .head .row{display:flex;gap:36px;color:var(--soft)}
+
+  /* hero */
+  .hero{
+    position:relative;z-index:4;
+    height:min(100vh,820px);min-height:660px;
+    display:grid;grid-template-columns:0.86fr 1.14fr;
+    border-bottom:1px solid var(--ink);
+  }
+
+  .left{
+    padding:44px 40px 40px 48px;
+    display:flex;flex-direction:column;justify-content:center;
+    border-right:1px solid var(--ink);
+  }
+  .kicker{display:flex;align-items:center;gap:10px;color:var(--green)}
+  .kicker .dot{width:6px;height:6px;background:var(--lime);border-radius:50%;box-shadow:0 0 0 3px rgba(185,234,58,.18)}
+
+  h1{
+    margin-top:26px;
+    font-size:clamp(58px,6.4vw,92px);font-weight:600;
+    letter-spacing:-.05em;line-height:.95;
+  }
+  h1 em{font-style:normal;display:block;font-size:.44em;font-weight:500;letter-spacing:-.02em;color:var(--green);margin-top:10px}
+
+  .lede{
+    margin-top:24px;max-width:330px;
+    font-size:13.5px;line-height:1.68;color:#3c4238;
+  }
+
+  .priceblock{
+    margin-top:34px;padding-top:20px;border-top:1px solid var(--ink);
+    display:flex;align-items:flex-end;justify-content:space-between;gap:20px;max-width:400px;
+  }
+  .priceblock .amount{font-size:40px;font-weight:600;letter-spacing:-.04em;line-height:1}
+  .priceblock .spec{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);text-align:right;line-height:1.9}
+
+  .cta{
+    margin-top:26px;display:inline-flex;align-items:center;justify-content:space-between;
+    gap:26px;max-width:400px;padding:17px 20px;
+    background:var(--ink);color:var(--paper);text-decoration:none;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+  }
+  .cta span{opacity:.9}
+  .cta svg{width:16px;height:16px;flex:none}
+
+  .payline{
+    margin-top:14px;display:flex;align-items:center;gap:9px;
+    font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);
+  }
+  .payline .tick{
+    width:13px;height:13px;border:1px solid var(--green);border-radius:50%;
+    display:grid;place-items:center;color:var(--green);font-size:8px;
+  }
+
+  /* right / plate */
+  .right{position:relative;overflow:hidden}
+  .plate{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:560px;height:600px;
+  }
+  .plate::after{
+    content:"";position:absolute;left:0;right:0;bottom:66px;height:1px;
+    background:var(--ink);opacity:.45;
+  }
+  .plinth{
+    position:absolute;left:50%;bottom:34px;transform:translateX(-50%);
+    width:290px;height:48px;
+    background:radial-gradient(ellipse at 50% 0%,rgba(17,19,16,.2),transparent 70%);
+  }
+  .can{
+    position:absolute;left:50%;bottom:66px;transform:translateX(-50%);
+    height:508px;
+  }
+  .can svg{height:100%;width:auto;display:block;filter:drop-shadow(0 16px 26px rgba(17,19,16,.18))}
+
+  .fig{
+    position:absolute;left:0;bottom:22px;
+    font-family:var(--mono);font-size:8.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);
+  }
+
+  /* annotations with fixed leader lines */
+  .anno{
+    position:absolute;z-index:5;font-family:var(--mono);font-size:8.5px;
+    letter-spacing:.2em;text-transform:uppercase;color:var(--soft);white-space:nowrap;line-height:1.75;
+  }
+  .anno b{display:block;color:var(--ink);font-weight:600;letter-spacing:.14em;margin-bottom:2px}
+  .anno::before{content:"";position:absolute;top:11px;height:1px;background:rgba(17,19,16,.3)}
+  .a1{left:414px;top:104px}
+  .a1::before{left:-16px;width:16px}
+  .a2{left:10px;top:250px;width:120px;text-align:right}
+  .a2::before{left:152px;width:32px}
+  .a3{left:414px;top:404px}
+  .a3::before{left:-16px;width:16px}
+
+  /* bottom spec row */
+  .specs{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border-bottom:1px solid var(--ink);position:relative;z-index:4;
+  }
+  .specs div{padding:26px 32px;border-right:1px solid var(--ink)}
+  .specs div:last-child{border-right:0}
+  .specs h3{margin-bottom:10px;color:var(--green)}
+  .specs p{font-size:12px;line-height:1.65;color:#3c4238}
+
+  .note{padding:22px 48px 70px;font-size:12px;line-height:1.7;color:#42483c;max-width:860px;position:relative;z-index:4}
+  .note b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="frame">
+
+  <header class="head">
+    <div class="brand">KILAT<i>.</i></div>
+    <div class="row mono">
+      <span>Sparkling soda</span>
+      <span>Lime &amp; leci</span>
+      <span>Pre-order · batch 01</span>
+    </div>
+  </header>
+
+  <main class="hero">
+    <div class="left">
+      <div class="kicker mono"><span class="dot"></span> Dijual mulai bulan depan</div>
+
+      <h1>Kilat<em>dingin dalam satu kaleng.</em></h1>
+
+      <p class="lede">Soda berkarbonasi dengan lime dan leci. Busanya halus, rasanya tajam, disajikan paling enak langsung dari lemari es.</p>
+
+      <div class="priceblock">
+        <div class="amount">Rp 99.000</div>
+        <div class="spec">1 pack · 6 kaleng<br>330 ml / kaleng</div>
+      </div>
+
+      <a class="cta" href="https://wa.me/628120000000?text=Halo%20KILAT!%20Saya%20mau%20pre-order.%0APaket%3A%201%20pack%20(6%20cans)%20-%20Rp%2099.000%0ANama%3A%20%0AAlamat%3A%20">
+        <span>Pesan via WhatsApp</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      </a>
+
+      <div class="payline"><span class="tick">✓</span> Bayar saat diterima — tanpa transfer di muka</div>
+    </div>
+
+    <div class="right">
+      <div class="plate">
+        <div class="plinth"></div>
+        <div class="anno a1"><b>06 × 330 ML</b>satu pack</div>
+        <div class="anno a2"><b>LIME + LECI</b>dua rasa, satu kaleng</div>
+        <div class="anno a3"><b>3°C</b>suhu saji</div>
+
+        <div class="can">
+        <svg viewBox="0 0 260 560" role="img" aria-label="Kaleng KILAT, tampak teknis">
+          <defs>
+            <linearGradient id="c-body" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#8e9d94"/>
+              <stop offset=".09" stop-color="#d5dfd8"/>
+              <stop offset=".23" stop-color="#eef4ef"/>
+              <stop offset=".45" stop-color="#c2cfc7"/>
+              <stop offset=".66" stop-color="#e4ebe6"/>
+              <stop offset=".85" stop-color="#a3b2a9"/>
+              <stop offset="1" stop-color="#78877e"/>
+            </linearGradient>
+            <linearGradient id="c-band" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#0c3122"/>
+              <stop offset=".18" stop-color="#1a5c40"/>
+              <stop offset=".36" stop-color="#2a7b57"/>
+              <stop offset=".55" stop-color="#155039"/>
+              <stop offset=".78" stop-color="#256e4e"/>
+              <stop offset="1" stop-color="#0a2a1d"/>
+            </linearGradient>
+            <linearGradient id="c-metal" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#6d7a73"/>
+              <stop offset=".14" stop-color="#dde8e0"/>
+              <stop offset=".34" stop-color="#ffffff"/>
+              <stop offset=".55" stop-color="#adbdb3"/>
+              <stop offset=".78" stop-color="#eaf2ec"/>
+              <stop offset="1" stop-color="#5f6c65"/>
+            </linearGradient>
+            <clipPath id="c-face">
+              <rect x="40" y="46" width="180" height="446"/>
+              <ellipse cx="130" cy="492" rx="90" ry="16"/>
+            </clipPath>
+          </defs>
+
+          <rect x="40" y="46" width="180" height="446" fill="url(#c-body)"/>
+          <ellipse cx="130" cy="492" rx="90" ry="16" fill="url(#c-body)"/>
+
+          <g clip-path="url(#c-face)">
+            <rect x="40" y="168" width="180" height="196" fill="url(#c-band)"/>
+            <rect x="40" y="168" width="180" height="2" fill="#ffffff" opacity=".55"/>
+            <rect x="40" y="362" width="180" height="2" fill="#ffffff" opacity=".55"/>
+
+            <text x="130" y="252" text-anchor="middle" fill="#ffffff"
+                  font-family="-apple-system,Helvetica Neue,Arial" font-size="27" font-weight="600" letter-spacing="7">KILAT</text>
+            <path d="M92 266h76" stroke="#b9ea3a" stroke-width="1.4" opacity=".8"/>
+            <text x="130" y="288" text-anchor="middle" fill="#cfe8d8"
+                  font-family="-apple-system,Helvetica Neue,Arial" font-size="7" letter-spacing="3.6">LIME &amp; LECI</text>
+            <text x="130" y="340" text-anchor="middle" fill="#9fc4ae"
+                  font-family="-apple-system,Helvetica Neue,Arial" font-size="6" letter-spacing="2.4">SPARKLING SODA · 330 ML</text>
+
+            <g fill="#ffffff">
+              <ellipse cx="62" cy="120" rx="2.6" ry="3.6" opacity=".5"/>
+              <ellipse cx="74" cy="228" rx="2" ry="2.8" opacity=".4"/>
+              <ellipse cx="68" cy="404" rx="2.4" ry="3.2" opacity=".45"/>
+              <ellipse cx="194" cy="140" rx="2.2" ry="3" opacity=".4"/>
+              <ellipse cx="188" cy="316" rx="2.6" ry="3.4" opacity=".35"/>
+              <ellipse cx="198" cy="440" rx="2" ry="2.6" opacity=".4"/>
+            </g>
+          </g>
+
+          <ellipse cx="130" cy="46" rx="90" ry="18" fill="url(#c-metal)"/>
+          <ellipse cx="130" cy="46" rx="72" ry="12.5" fill="#a6b7ad"/>
+          <ellipse cx="130" cy="44.5" rx="66" ry="9.5" fill="#7d8d85"/>
+          <ellipse cx="130" cy="45" rx="26" ry="4.6" fill="none" stroke="#d6e3da" stroke-width="2" opacity=".8"/>
+        </svg>
+        </div>
+
+        <div class="fig">Fig. 01 — KILAT, pack isi enam</div>
+      </div>
+    </div>
+  </main>
+
+  <section class="specs">
+    <div><h3 class="mono">01 — Kenapa pre-order</h3><p>Batch pertama terbatas. Pre-order mengunci pack kamu sebelum stok habis di minggu pertama.</p></div>
+    <div><h3 class="mono">02 — Cara pesan</h3><p>Tekan tombol, kirim pesan yang sudah terisi. Konfirmasi nama dan alamat, selesai.</p></div>
+    <div><h3 class="mono">03 — Pembayaran</h3><p>Bayar saat diterima. Tidak ada transfer, tidak ada uang muka.</p></div>
+    <div><h3 class="mono">04 — Pengiriman</h3><p>Dikirim setelah launch. Ongkir dan area diatur di chat WhatsApp.</p></div>
+  </section>
+
+  <div class="note">
+    <b>Design C — “Lembar spesifikasi.”</b> Kertas terang, garis rambut, huruf monospace, satu kaleng dengan anotasi teknis seperti produk yang diukur. Premium lewat presisi dan ruang kosong — tanpa foto, tanpa efek.
+  </div>
+
+</div>
+</body>
+</html>

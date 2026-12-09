@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KILAT — Design C</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #07131A; }
+  .hero {
+    width: 1440px; max-width: 100%; height: 900px; margin: 0 auto; background: #07131A;
+    position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  .glow { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 1000px; height: 1000px; border-radius: 50%; background: radial-gradient(circle, rgba(154, 205, 50, 0.55) 0%, rgba(154, 205, 50, 0) 62%); }
+  .can { position: relative; width: 430px; }
+  h1 { position: absolute; left: 90px; bottom: 130px; margin: 0; font-size: 104px; font-weight: 300; letter-spacing: 8px; text-transform: uppercase; color: #EAF6EF; }
+  .cta { position: absolute; left: 90px; bottom: 44px; display: inline-block; background: transparent; border: 2px solid #9ACD32; color: #9ACD32; font-size: 17px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; padding: 16px 42px; border-radius: 999px; }
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="glow"></div>
+  <div class="can">
+    <svg width="460" height="800" viewBox="0 0 460 800" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="kb3" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#BDE04F"/>
+          <stop offset="1" stop-color="#8FBF2F"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="230" cy="86" rx="160" ry="30" fill="#C4E9F8"/>
+      <rect x="98" y="56" width="264" height="706" rx="50" fill="url(#kb3)"/>
+      <rect x="98" y="56" width="264" height="168" fill="#6FA32A"/>
+      <rect x="98" y="424" width="264" height="198" fill="#6FA32A"/>
+      <text x="230" y="252" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="800" font-size="92" fill="#0B3B2E">KILAT</text>
+      <text x="230" y="334" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="30" fill="#0B3B2E" letter-spacing="6">LIME &amp; LYCHEE</text>
+      <circle cx="58" cy="180" r="12" fill="#ffffff" opacity="0.8"/>
+      <circle cx="402" cy="258" r="9" fill="#ffffff" opacity="0.7"/>
+      <circle cx="70" cy="520" r="11" fill="#ffffff" opacity="0.75"/>
+      <circle cx="402" cy="618" r="10" fill="#ffffff" opacity="0.8"/>
+      <circle cx="230" cy="758" r="12" fill="#ffffff" opacity="0.7"/>
+    </svg>
+  </div>
+  <h1>TASTE THE COLD.</h1>
+  <a class="cta" href="https://wa.me/6281200000000">Pre-order on WhatsApp</a>
+</section>
+</body>
+</html>

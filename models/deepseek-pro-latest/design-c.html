@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>KILAT — Direction C: Quiet Luxe</title>
+<style>
+  :root{
+    --cream:#f6f1e7;
+    --paper:#fbf8f1;
+    --ink:#191a16;
+    --mint:#a9d6c2;
+    --blush:#f2c8d4;
+    --gold:#b98a3e;
+  }
+  *{margin:0;box-sizing:border-box}
+  html,body{width:100%}
+  body{
+    min-width:1440px;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:Georgia,"Times New Roman",serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1360px;margin:0 auto;padding:0 44px}
+
+  header{display:flex;align-items:center;justify-content:space-between;padding:30px 0;border-bottom:1px solid #dcd3c2;height:90px}
+  .logo{font-family:Georgia,serif;font-size:24px;letter-spacing:.5em;font-weight:normal}
+  .tag{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:#8d8268}
+
+  .hero{display:grid;grid-template-columns:.94fr 1.06fr;align-items:center;gap:20px;min-height:calc(100vh - 90px);padding-bottom:56px}
+  .copy{position:relative;z-index:2}
+  .kicker{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:#8d8268;margin-bottom:24px}
+  h1{font-weight:normal;font-size:72px;line-height:1.05;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--gold)}
+  .rule{width:56px;height:1px;background:var(--gold);margin:30px 0 26px}
+  .lede{max-width:440px;font-size:18px;line-height:1.7;color:#5c5747;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-weight:400}
+  .offer{margin-top:30px;display:flex;align-items:baseline;gap:18px}
+  .price{font-size:40px;color:var(--ink)}
+  .note{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8d8268}
+  .btn{
+    display:inline-flex;align-items:center;gap:12px;margin-top:34px;background:var(--ink);color:var(--paper);
+    text-decoration:none;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-weight:600;font-size:14px;
+    letter-spacing:.12em;text-transform:uppercase;padding:18px 28px;
+    transition:background .12s ease;
+  }
+  .btn:hover{background:var(--gold)}
+
+  .visual{position:relative;display:flex;align-items:center;justify-content:center;height:640px}
+  .halo{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle, rgba(169,214,194,.55), rgba(242,200,212,.25) 45%, transparent 70%);filter:blur(2px)}
+  .can{filter:drop-shadow(0 30px 40px rgba(60,55,40,.25));animation:settle 6s ease-in-out infinite}
+  @keyframes settle{0%,100%{transform:rotate(0)}50%{transform:rotate(1.5deg)}}
+
+  footer{padding:0 0 42px;border-top:1px solid #dcd3c2;padding-top:22px}
+  .foot{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.26em;color:#8d8268;text-transform:uppercase}
+</style>
+</head>
+<body>
+  <header class="wrap">
+    <div class="logo">K I L A T</div>
+    <div class="tag">Lime &amp; Lychee — Sparkling</div>
+  </header>
+
+  <main class="wrap hero">
+    <div class="copy">
+      <div class="kicker">Pre-order · Pay on delivery</div>
+      <h1>The taste of<br><em>ice cold.</em><br>Nothing else.</h1>
+      <div class="rule"></div>
+      <p class="lede">KILAT is sparkling soda, made sharp with lime and soft with lychee. Cold, crisp, and quietly confident.</p>
+      <div class="offer">
+        <span class="price">Rp 99.000</span>
+        <span class="note">per 6-pack<br>lime &amp; lychee</span>
+      </div>
+      <div>
+        <a class="btn" href="https://wa.me/6281200000000?text=Halo%20KILAT%2C%20saya%20mau%20pre-order%20%F0%9F%8D%8B%F0%9F%8D%88" target="_blank" rel="noopener">Order on WhatsApp →</a>
+      </div>
+    </div>
+
+    <div class="visual">
+      <div class="halo"></div>
+      <svg class="can" width="300" height="560" viewBox="0 0 400 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A slim, elegant KILAT can in soft mint with frost and condensation">
+        <defs>
+          <linearGradient id="cBody" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#8fbfa6"/>
+            <stop offset=".22" stop-color="#d8ecdd"/>
+            <stop offset=".5" stop-color="#a5d0b8"/>
+            <stop offset=".8" stop-color="#d6eadd"/>
+            <stop offset="1" stop-color="#8bb79f"/>
+          </linearGradient>
+          <linearGradient id="cMetal" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#b9c2bd"/>
+            <stop offset=".4" stop-color="#f1f4f1"/>
+            <stop offset="1" stop-color="#a7b0aa"/>
+          </linearGradient>
+          <linearGradient id="cGloss" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity=".4"/>
+            <stop offset=".45" stop-color="#fff" stop-opacity=".03"/>
+            <stop offset="1" stop-color="#fff" stop-opacity=".16"/>
+          </linearGradient>
+        </defs>
+
+        <!-- frost twigs / leaves -->
+        <g stroke="#b98a3e" stroke-width="2" fill="none" opacity=".7">
+          <path d="M18 250 C40 236 60 230 82 226"/>
+          <path d="M82 226 C86 218 90 212 96 208"/>
+          <path d="M360 380 C338 366 318 362 296 358"/>
+          <path d="M296 358 C290 350 284 346 276 342"/>
+        </g>
+
+        <!-- body -->
+        <rect x="128" y="118" width="144" height="452" rx="18" fill="url(#cBody)"/>
+        <rect x="128" y="118" width="144" height="452" rx="18" fill="url(#cGloss)"/>
+
+        <!-- lid -->
+        <ellipse cx="200" cy="118" rx="72" ry="22" fill="url(#cMetal)"/>
+        <rect x="246" y="110" width="24" height="8" rx="4" fill="#d5dbd6"/>
+        <circle cx="258" cy="109" r="5" fill="#d5dbd6"/>
+
+        <!-- label -->
+        <rect x="128" y="212" width="144" height="130" fill="rgba(255,255,255,.18)"/>
+        <text x="200" y="252" text-anchor="middle" font-family="Georgia,serif" font-size="52" fill="#1a2b20" letter-spacing="6">KILAT</text>
+        <text x="200" y="282" text-anchor="middle" font-family="Georgia,serif" font-size="13" letter-spacing="4" fill="#1a2b20" opacity=".8">SPARKLING</text>
+        <text x="200" y="324" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="15" fill="#1a2b20" opacity=".85">lime &amp; lychee</text>
+
+        <!-- condensation -->
+        <g fill="#fff" opacity=".55">
+          <circle cx="140" cy="160" r="4"/><circle cx="148" cy="200" r="3"/><circle cx="262" cy="172" r="5"/>
+          <circle cx="256" cy="238" r="3"/><circle cx="146" cy="358" r="4"/><circle cx="258" cy="410" r="5"/>
+          <circle cx="146" cy="462" r="5"/><circle cx="258" cy="500" r="3"/>
+        </g>
+      </svg>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <div class="foot">
+      <span>KILAT — Lime &amp; Lychee</span>
+      <span>Rp 99.000 / 6 cans · Pay on delivery</span>
+      <span>Pre-order on WhatsApp</span>
+    </div>
+  </footer>
+</body>
+</html>

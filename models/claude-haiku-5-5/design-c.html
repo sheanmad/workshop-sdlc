@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>KILAT — Lime & Lychee</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1440px; height: 900px; overflow: hidden;
+    background: #eef6f7; color: #1d3b45;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+  }
+  .frame { position: absolute; inset: 40px; border: 1px solid #1d3b45; }
+  .outline {
+    position: absolute; left: 90px; top: 110px;
+    font-size: 260px; font-weight: 900; letter-spacing: -0.02em; line-height: 0.9;
+    color: transparent; -webkit-text-stroke: 2px #1d3b45;
+  }
+  .meta { position: absolute; left: 100px; top: 72px; font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; }
+  .meta.r { left: auto; right: 100px; }
+  .copy { position: absolute; left: 100px; bottom: 150px; width: 560px; }
+  .copy h2 { font-size: 46px; line-height: 1.1; font-weight: 700; color: #1d3b45; }
+  .copy h2 em { font-style: normal; color: #e8708d; }
+  .row { margin-top: 36px; display: flex; gap: 60px; align-items: flex-end; }
+  .price strong { font-size: 60px; font-weight: 900; display: block; line-height: 1; }
+  .price small { font-size: 16px; color: #557680; }
+  .pay { font-size: 16px; color: #557680; max-width: 180px; line-height: 1.4; }
+  .btn {
+    display: inline-block; margin-top: 44px; padding: 22px 40px; background: #1d3b45; color: #eef6f7;
+    font-size: 18px; font-weight: 700; text-decoration: none; border-radius: 2px;
+  }
+  .stage { position: absolute; right: 150px; top: 130px; width: 470px; height: 640px; }
+  .stage svg { width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+  <div class="frame"></div>
+  <div class="meta">Lime · Lychee · Sparkling</div>
+  <div class="meta r">Pre-order</div>
+
+  <div class="outline">KILAT</div>
+
+  <div class="stage">
+    <svg viewBox="0 0 470 640" aria-label="Kaleng KILAT di atas es">
+      <ellipse cx="235" cy="590" rx="210" ry="30" fill="#d4e9ec"/>
+      <path d="M120 540 L140 600 L330 600 L350 540 Z" fill="#cfe6ea" stroke="#1d3b45" stroke-width="1.5"/>
+      <path d="M120 540 L235 500 L350 540 L235 575 Z" fill="#f2fbfc" stroke="#1d3b45" stroke-width="1.5"/>
+      <g transform="translate(120 40) scale(1.4)">
+        <defs>
+          <linearGradient id="bodyC" x1="0" x2="1">
+            <stop offset="0" stop-color="#9fb8be"/>
+            <stop offset="0.35" stop-color="#ffffff"/>
+            <stop offset="0.6" stop-color="#dfeef1"/>
+            <stop offset="1" stop-color="#8aa6ad"/>
+          </linearGradient>
+        </defs>
+        <path d="M30 40 L30 440 Q30 460 50 460 L150 460 Q170 460 170 440 L170 40 Z" fill="url(#bodyC)" stroke="#1d3b45" stroke-width="1"/>
+        <ellipse cx="100" cy="40" rx="70" ry="12" fill="#e8f4f6" stroke="#1d3b45" stroke-width="1"/>
+        <rect x="30" y="150" width="140" height="170" fill="#e8708d"/>
+        <text x="100" y="222" text-anchor="middle" font-family="Helvetica Neue, Arial" font-weight="900" font-size="34" fill="#fff">KILAT</text>
+        <text x="100" y="250" text-anchor="middle" font-family="Helvetica Neue, Arial" font-size="13" fill="#fff">LIME &amp; LYCHEE</text>
+        <circle cx="70" cy="120" r="3" fill="#1d3b45" opacity="0.4"/>
+        <circle cx="130" cy="400" r="2.5" fill="#1d3b45" opacity="0.3"/>
+      </g>
+      <circle cx="60" cy="120" r="5" fill="#fff" stroke="#1d3b45" stroke-width="1"/>
+      <circle cx="410" cy="200" r="4" fill="#fff" stroke="#1d3b45" stroke-width="1"/>
+      <circle cx="390" cy="420" r="6" fill="#fff" stroke="#1d3b45" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <div class="copy">
+    <h2>Dingin, segar, <em>lime &amp; lychee</em> dalam satu kaleng.</h2>
+    <div class="row">
+      <div class="price"><strong>Rp 99.000</strong><small>per pack isi 6 kaleng</small></div>
+      <div class="pay">Bayar di tempat saat diantar.</div>
+    </div>
+    <a class="btn" href="https://wa.me/6281200000000?text=KILAT%2C%20pack%20of%206%2C%20Rp%2099.000">Pesan via WhatsApp</a>
+  </div>
+</body>
+</html>

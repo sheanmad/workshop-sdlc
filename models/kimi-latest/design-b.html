@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<!--
+  KILAT · Direction B — "GLACIER EDITORIAL"
+  Idea: pale glacier-white page, giant italic serif headline, cans standing on
+  a frost shelf like a magazine still-life. Cold told through whitespace,
+  hairlines and mist.
+  Fits the 5-second feel because it reads like a premium editorial ad for
+  something freezing: quiet, confident, and the cans look freshly pulled
+  from ice.
+-->
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KILAT — Sparkling Soda · Pre-Order Batch 01</title>
+<style>
+  :root{
+    --bg:#EDF5F6; --bg2:#E0EEF0; --ink:#0C2A33; --mut:#5C7A82;
+    --lime:#6FA01F; --pink:#C24D72; --line:#C6DADC; --card:#F7FBFB;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Verdana,Geneva,sans-serif;background:
+    radial-gradient(1200px 500px at 70% -10%,#FFFFFF 0%,var(--bg) 55%,var(--bg2) 100%);
+    color:var(--ink);-webkit-font-smoothing:antialiased}
+  .serif{font-family:Georgia,"Times New Roman",serif}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:1280px;margin:0 auto}
+
+  /* ---------- NAV ---------- */
+  nav{border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo{font-size:22px;letter-spacing:6px;font-weight:700}
+  .logo i{font-style:italic;color:var(--lime)}
+  .navlinks{display:flex;gap:34px;font-size:11px;letter-spacing:3px;color:var(--mut)}
+  .navlinks a:hover{color:var(--ink)}
+  .nav-cta{font-size:11px;letter-spacing:2px;border:1px solid var(--ink);padding:12px 24px;
+    border-radius:999px;transition:.2s}
+  .nav-cta:hover{background:var(--ink);color:#fff}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:64px 0 0;position:relative;overflow:hidden}
+  .no{font-size:11px;letter-spacing:4px;color:var(--mut);text-align:center}
+  .no b{color:var(--pink);font-weight:400}
+  h1{text-align:center;font-size:88px;line-height:1.02;font-weight:400;
+    letter-spacing:-1px;margin:22px auto 8px;max-width:1100px}
+  h1 em{font-style:italic;color:var(--lime)}
+  h1 .pk{color:var(--pink);font-style:italic}
+  .sub{text-align:center;max-width:560px;margin:18px auto 0;font-size:14px;
+    line-height:1.8;color:var(--mut)}
+  .sub b{color:var(--ink)}
+
+  .hero-grid{display:grid;grid-template-columns:280px 1fr 320px;gap:40px;
+    align-items:end;margin-top:44px;padding-bottom:0}
+
+  /* left: flavor index */
+  .flavors{border-top:1px solid var(--line)}
+  .flavor{padding:20px 0;border-bottom:1px solid var(--line)}
+  .flavor .n{font-size:10px;letter-spacing:3px;color:var(--mut)}
+  .flavor h3{font-size:26px;font-style:italic;font-weight:400;margin:6px 0 4px}
+  .flavor.f1 h3{color:var(--lime)} .flavor.f2 h3{color:var(--pink)}
+  .flavor p{font-size:12px;line-height:1.7;color:var(--mut)}
+
+  /* center: cans */
+  .stage{position:relative;text-align:center}
+  .mist{position:absolute;left:50%;bottom:-40px;transform:translateX(-50%);
+    width:640px;height:220px;border-radius:50%;
+    background:radial-gradient(ellipse,rgba(255,255,255,.95),rgba(255,255,255,0) 70%)}
+  .cans{position:relative;display:inline-flex;align-items:flex-end;gap:26px;z-index:2}
+  .can{filter:drop-shadow(0 24px 24px rgba(12,42,51,.18))}
+  .can-lime{width:216px;transform:rotate(-3deg)}
+  .can-lychee{width:216px;transform:rotate(3deg)}
+  .specks{position:absolute;inset:0;z-index:1}
+  .caption{margin:26px auto 0;font-size:10px;letter-spacing:4px;color:var(--mut);
+    border-top:1px solid var(--line);display:inline-block;padding-top:14px}
+
+  /* right: order card */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:30px 28px;box-shadow:0 20px 50px rgba(12,42,51,.08)}
+  .card .tag{font-size:10px;letter-spacing:3px;color:var(--pink)}
+  .card .num{font-size:40px;font-style:italic;margin:10px 0 2px}
+  .card .per{font-size:11px;letter-spacing:2px;color:var(--mut);margin-bottom:20px}
+  .card ul{list-style:none;margin-bottom:24px}
+  .card li{font-size:12px;line-height:1.6;color:var(--mut);padding:9px 0;
+    border-top:1px solid var(--line)}
+  .card li b{color:var(--ink)}
+  .cta{display:block;text-align:center;background:var(--ink);color:#fff;font-size:13px;
+    letter-spacing:2px;padding:19px 0;border-radius:999px;transition:.2s}
+  .cta:hover{background:var(--lime);color:#fff}
+  .cod{text-align:center;font-size:10px;letter-spacing:2px;color:var(--mut);margin-top:14px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo serif">KILAT<i>.</i></div>
+    <div class="navlinks"><a href="#">RASA</a><a href="#">HARGA</a><a href="#">FAQ</a></div>
+    <a class="nav-cta" href="https://wa.me/6281200000000?text=Halo%20KILAT!%20Saya%20mau%20pre-order%20Batch%2001." target="_blank" rel="noopener">PRE-ORDER</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="no">NO. 01 — SPARKLING SODA · <b>JAKARTA</b> · BATCH 01</div>
+    <h1 class="serif">Ice-cold <em>lime</em>,<br>soft <span class="pk">lychee</span>, gone fast.</h1>
+    <p class="sub">Soda bersoda premium dalam dua rasa — jeruk nipis yang asam cerah dan
+      leci yang manis lembut. <b>Bayar saat pesanan tiba di pintumu.</b></p>
+
+    <div class="hero-grid">
+      <!-- LEFT: flavors -->
+      <div class="flavors">
+        <div class="flavor f1">
+          <div class="n">RASA 01</div><h3 class="serif">Lime</h3>
+          <p>Jeruk nipis, asam cerah, gelembung tajam. Yang pertama bikin mata terbuka.</p>
+        </div>
+        <div class="flavor f2">
+          <div class="n">RASA 02</div><h3 class="serif">Lychee</h3>
+          <p>Leci matang, manis lembut, aroma floral. Dingin, tenang, nagih.</p>
+        </div>
+      </div>
+
+      <!-- CENTER: cans -->
+      <div class="stage">
+        <div class="mist"></div>
+        <svg class="specks" viewBox="0 0 640 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <g fill="#FFFFFF">
+            <circle cx="60" cy="120" r="3" opacity=".9"/><circle cx="110" cy="70" r="2" opacity=".7"/>
+            <circle cx="560" cy="96" r="3" opacity=".9"/><circle cx="600" cy="180" r="2.4" opacity=".7"/>
+            <circle cx="520" cy="40" r="2" opacity=".6"/><circle cx="40" cy="220" r="2.4" opacity=".7"/>
+            <circle cx="180" cy="36" r="2.6" opacity=".8"/><circle cx="440" cy="26" r="2.6" opacity=".8"/>
+          </g>
+        </svg>
+        <div class="cans">
+          <!-- LIME CAN -->
+          <svg class="can can-lime" viewBox="0 0 240 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kaleng KILAT rasa lime">
+            <defs>
+              <linearGradient id="b-bodyL" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#93C42C"/><stop offset=".45" stop-color="#CDEF55"/>
+                <stop offset="1" stop-color="#74A316"/>
+              </linearGradient>
+              <linearGradient id="b-frostL" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <rect x="54" y="30" width="132" height="284" rx="22" fill="url(#b-bodyL)"/>
+            <rect x="162" y="30" width="24" height="284" rx="12" fill="#0B1408" opacity=".15"/>
+            <rect x="88" y="34" width="14" height="276" rx="7" fill="#FFFFFF" opacity=".3"/>
+            <ellipse cx="120" cy="32" rx="57" ry="11" fill="#E8F0F2"/>
+            <ellipse cx="120" cy="30" rx="48" ry="8" fill="#B4C2C7"/>
+            <rect x="103" y="23" width="34" height="9" rx="4.5" fill="#829399"/>
+            <rect x="54" y="30" width="132" height="86" rx="22" fill="url(#b-frostL)"/>
+            <g transform="translate(120 130)">
+              <circle r="30" fill="#F2FFB8"/><circle r="21" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+              <g stroke="#FFFFFF" stroke-width="3" stroke-linecap="round">
+                <line x1="0" y1="-21" x2="0" y2="21"/><line x1="-18" y1="-10" x2="18" y2="10"/>
+                <line x1="-18" y1="10" x2="18" y2="-10"/>
+              </g><circle r="4" fill="#CDEF55"/>
+            </g>
+            <text x="120" y="204" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="36" letter-spacing="3" fill="#0B1408">Kilat</text>
+            <text x="120" y="226" text-anchor="middle" font-family="Verdana,sans-serif" font-size="10" letter-spacing="6" fill="#0B1408" opacity=".65">LIME</text>
+            <g fill="#FFFFFF">
+              <ellipse cx="82" cy="248" rx="3.2" ry="5.2" opacity=".9"/><ellipse cx="106" cy="276" rx="2.5" ry="4" opacity=".75"/>
+              <ellipse cx="148" cy="254" rx="2.9" ry="4.6" opacity=".85"/><ellipse cx="162" cy="288" rx="2.3" ry="3.6" opacity=".7"/>
+              <ellipse cx="76" cy="294" rx="2.1" ry="3.3" opacity=".65"/><ellipse cx="130" cy="298" rx="2.7" ry="4.2" opacity=".8"/>
+              <ellipse cx="94" cy="112" rx="2.3" ry="3.8" opacity=".75"/><ellipse cx="150" cy="106" rx="2.6" ry="4.2" opacity=".8"/>
+              <path d="M120 236 q3 10 0 20" stroke="#FFFFFF" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"/>
+            </g>
+          </svg>
+
+          <!-- LYCHEE CAN -->
+          <svg class="can can-lychee" viewBox="0 0 240 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kaleng KILAT rasa leci">
+            <defs>
+              <linearGradient id="b-bodyP" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#E2A5B9"/><stop offset=".45" stop-color="#FAD6E0"/>
+                <stop offset="1" stop-color="#C98AA1"/>
+              </linearGradient>
+              <linearGradient id="b-frostP" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <rect x="54" y="30" width="132" height="284" rx="22" fill="url(#b-bodyP)"/>
+            <rect x="162" y="30" width="24" height="284" rx="12" fill="#40101F" opacity=".12"/>
+            <rect x="88" y="34" width="14" height="276" rx="7" fill="#FFFFFF" opacity=".34"/>
+            <ellipse cx="120" cy="32" rx="57" ry="11" fill="#E8F0F2"/>
+            <ellipse cx="120" cy="30" rx="48" ry="8" fill="#B4C2C7"/>
+            <rect x="103" y="23" width="34" height="9" rx="4.5" fill="#829399"/>
+            <rect x="54" y="30" width="132" height="86" rx="22" fill="url(#b-frostP)"/>
+            <g transform="translate(120 130)">
+              <circle r="30" fill="#FDF3F5"/>
+              <circle r="30" fill="none" stroke="#D96B8C" stroke-width="5" stroke-dasharray="4 7" opacity=".85"/>
+              <circle r="17" fill="#FBE7EC"/><circle cx="-4" cy="-4" r="6" fill="#FFFFFF" opacity=".9"/>
+            </g>
+            <text x="120" y="204" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="36" letter-spacing="3" fill="#40101F">Kilat</text>
+            <text x="120" y="226" text-anchor="middle" font-family="Verdana,sans-serif" font-size="10" letter-spacing="5" fill="#40101F" opacity=".65">LYCHEE</text>
+            <g fill="#FFFFFF">
+              <ellipse cx="84" cy="252" rx="3" ry="4.8" opacity=".9"/><ellipse cx="150" cy="264" rx="2.5" ry="4" opacity=".75"/>
+              <ellipse cx="118" cy="294" rx="2.7" ry="4.2" opacity=".8"/><ellipse cx="96" cy="110" rx="2.3" ry="3.8" opacity=".75"/>
+              <ellipse cx="156" cy="120" rx="2.5" ry="4" opacity=".75"/>
+              <path d="M136 240 q3 10 0 18" stroke="#FFFFFF" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+        <div class="caption">DISEDINGKAN · BATCH 01 · 2027</div>
+      </div>
+
+      <!-- RIGHT: order card -->
+      <div class="card">
+        <div class="tag">PRE-ORDER DIBUKA</div>
+        <div class="num serif">Rp 99.000</div>
+        <div class="per">/ PACK ISI 6 KALENG</div>
+        <ul>
+          <li><b>Dua rasa</b> — Lime &amp; Lychee, bebas campur 3+3</li>
+          <li><b>Bayar di tempat</b> — tanpa kartu, tanpa transfer dulu</li>
+          <li><b>Batch 01 terbatas</b> — dikirim mulai bulan peluncuran</li>
+        </ul>
+        <a class="cta" href="https://wa.me/6281200000000?text=Halo%20KILAT!%20Saya%20mau%20pre-order%201%20pack%20(isi%206).%20Rasa%3A%20" target="_blank" rel="noopener">PRE-ORDER VIA WHATSAPP →</a>
+        <div class="cod">COD · WHATSAPP +62 812 0000 0000</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+</body>
+</html>

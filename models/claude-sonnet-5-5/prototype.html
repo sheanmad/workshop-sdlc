@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KILAT · Pre-order · Prototype</title>
+<style>
+:root{
+  --navy:#0b2f45;
+  --ice:#8fe3ff;
+  --pink:#d9446c;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--sans);color:var(--navy);background:#e4f2f8;overflow-x:hidden}
+
+.hero{
+  position:relative;height:100vh;min-height:640px;max-height:960px;overflow:hidden;
+  display:grid;grid-template-columns:1fr 700px;
+  background:
+    radial-gradient(circle at 8% 0%,rgba(255,255,255,.95) 0,rgba(255,255,255,0) 38%),
+    linear-gradient(165deg,#f5fbfd 0%,#e3f2f8 55%,#cfe7f1 100%);
+}
+.rimeL{position:absolute;left:-90px;bottom:-110px;width:320px;opacity:.09;pointer-events:none}
+
+/* left */
+.left{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:0 40px 0 96px}
+.nav{position:absolute;top:0;left:0;right:0;padding:30px 40px 0 96px;display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;letter-spacing:.16em}
+.logo svg{width:20px;height:26px}
+.tag{display:flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#1b86b5}
+.tag i{width:8px;height:8px;border-radius:50%;background:#1b86b5;box-shadow:0 0 0 5px rgba(27,134,181,.18)}
+
+.kicker{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:22px;display:flex;gap:14px;align-items:center}
+.kicker::after{content:"";height:1px;width:60px;background:var(--navy);opacity:.5}
+h1{font-family:var(--serif);font-weight:400;font-size:112px;line-height:.92;letter-spacing:-.035em}
+h1 i{color:var(--pink);font-style:italic;padding-right:6px}
+.sub{margin-top:24px;font-size:19px;line-height:1.45;max-width:440px;opacity:.82}
+
+.row{margin-top:34px;padding-top:26px;border-top:1px solid rgba(11,47,69,.28);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.6;margin-bottom:6px}
+.amt{font-family:var(--serif);font-size:54px;line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.amt small{font-size:22px;margin-right:6px;letter-spacing:0;opacity:.7}
+.btn{display:inline-block;white-space:nowrap;text-decoration:none;background:var(--navy);color:#fff;font-weight:700;font-size:17px;padding:22px 28px;border-radius:4px;box-shadow:6px 6px 0 var(--ice);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ice)}
+.btn:focus-visible{outline:3px solid var(--pink);outline-offset:4px}
+.notes{margin-top:24px;font-size:14px;display:grid;gap:8px;opacity:.82}
+.notes span{display:flex;gap:10px;align-items:center}
+.notes span::before{content:"";width:7px;height:7px;background:#2aa6d4;transform:rotate(45deg);flex:none}
+
+/* right: the frozen can */
+.right{
+  position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 46%,rgba(130,230,255,.5) 0%,rgba(130,230,255,0) 70%),
+    radial-gradient(ellipse 90% 14% at 50% 100%,rgba(255,255,255,.4) 0%,rgba(255,255,255,0) 100%),
+    linear-gradient(170deg,#1d86b8 0%,#0d4e77 45%,#061b2e 100%);
+  clip-path:polygon(30px 0,8px 6%,26px 11%,4px 19%,22px 26%,10px 33%,32px 40%,6px 48%,24px 55%,2px 63%,28px 70%,10px 78%,30px 85%,6px 92%,22px 100%,100% 100%,100% 0);
+}
+.right::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.1) 32%,rgba(255,255,255,0) 44%,rgba(255,255,255,.07) 62%,rgba(255,255,255,0) 72%)}
+.snow{position:absolute;inset:0;width:100%;height:100%}
+.flake{position:absolute;opacity:.5}
+.f1{width:76px;left:70px;top:96px}
+.f2{width:42px;right:46px;top:200px}
+.f3{width:58px;right:56px;bottom:120px}
+.f4{width:34px;left:52px;bottom:160px}
+.ice{position:relative;height:min(92vh,830px);width:auto}
+</style>
+</head>
+<body>
+<main class="hero">
+
+  <svg class="rimeL" viewBox="-20 -20 40 40" aria-hidden="true"><g stroke="#0b2f45" stroke-width=".8" stroke-linecap="round"><path id="arm0" d="M0 0V-18M0-11-5-16M0-11 5-16M0-6-3-9M0-6 3-9"/><use href="#arm0" transform="rotate(60)"/><use href="#arm0" transform="rotate(120)"/><use href="#arm0" transform="rotate(180)"/><use href="#arm0" transform="rotate(240)"/><use href="#arm0" transform="rotate(300)"/></g></svg>
+
+  <section class="left">
+    <nav class="nav">
+      <div class="logo">
+        <svg viewBox="0 0 20 26" aria-hidden="true"><path d="M12 0 1 15h7l-2 11L19 9h-7z" fill="#d9446c"/></svg>
+        KILAT
+      </div>
+      <div class="tag"><i></i>Pre-order dibuka</div>
+    </nav>
+
+    <div class="kicker">Soda sparkling lime &amp; lychee</div>
+    <h1>Dingin itu<br><i>nagih.</i></h1>
+    <p class="sub">Dibekukan dulu, baru dibuka. Pesan sekarang, bayar pas sampai.</p>
+
+    <div class="row">
+      <div>
+        <div class="lbl">1 pack · isi 6 kaleng</div>
+        <div class="amt"><small>Rp</small>99.000</div>
+      </div>
+      <a class="btn" href="https://wa.me/6281200000000?text=Halo%20Nadia%2C%20aku%20mau%20pre-order%20KILAT%20lime%20%26%20lychee%3A%201%20pack%20isi%206%20kaleng%2C%20Rp%2099.000%2C%20bayar%20di%20tempat.%20Terima%20kasih!">Pre-order via WhatsApp &rarr;</a>
+    </div>
+    <div class="notes">
+      <span>Bayar di tempat saat pesanan sampai</span>
+      <span>Pesan WhatsApp sudah terisi, tinggal kirim</span>
+      <span>Area pengiriman: segera diumumkan</span>
+    </div>
+  </section>
+
+  <section class="right">
+    <svg class="snow" id="snow" aria-hidden="true"></svg>
+    <svg class="flake f1" viewBox="-20 -20 40 40" aria-hidden="true"><g stroke="#fff" stroke-width="1.2" stroke-linecap="round"><use href="#arm0"/><use href="#arm0" transform="rotate(60)"/><use href="#arm0" transform="rotate(120)"/><use href="#arm0" transform="rotate(180)"/><use href="#arm0" transform="rotate(240)"/><use href="#arm0" transform="rotate(300)"/></g></svg>
+    <svg class="flake f2" viewBox="-20 -20 40 40" aria-hidden="true"><g stroke="#fff" stroke-width="1.4" stroke-linecap="round"><use href="#arm0"/><use href="#arm0" transform="rotate(60)"/><use href="#arm0" transform="rotate(120)"/><use href="#arm0" transform="rotate(180)"/><use href="#arm0" transform="rotate(240)"/><use href="#arm0" transform="rotate(300)"/></g></svg>
+    <svg class="flake f3" viewBox="-20 -20 40 40" aria-hidden="true"><g stroke="#fff" stroke-width="1.3" stroke-linecap="round"><use href="#arm0"/><use href="#arm0" transform="rotate(60)"/><use href="#arm0" transform="rotate(120)"/><use href="#arm0" transform="rotate(180)"/><use href="#arm0" transform="rotate(240)"/><use href="#arm0" transform="rotate(300)"/></g></svg>
+    <svg class="flake f4" viewBox="-20 -20 40 40" aria-hidden="true"><g stroke="#fff" stroke-width="1.5" stroke-linecap="round"><use href="#arm0"/><use href="#arm0" transform="rotate(60)"/><use href="#arm0" transform="rotate(120)"/><use href="#arm0" transform="rotate(180)"/><use href="#arm0" transform="rotate(240)"/><use href="#arm0" transform="rotate(300)"/></g></svg>
+
+    <svg class="ice" viewBox="0 0 480 780" role="img" aria-label="Kaleng KILAT rasa lime dan lychee, membeku di dalam balok es">
+      <defs>
+        <linearGradient id="gm" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#4f8a14"/><stop offset=".14" stop-color="#8fcc26"/><stop offset=".34" stop-color="#d6f55c"/><stop offset=".55" stop-color="#b4e939"/><stop offset=".86" stop-color="#6fa91c"/><stop offset="1" stop-color="#437510"/>
+        </linearGradient>
+        <linearGradient id="gs" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#8a9aa2"/><stop offset=".2" stop-color="#e9f0f3"/><stop offset=".45" stop-color="#fff"/><stop offset=".7" stop-color="#c3ced4"/><stop offset="1" stop-color="#7d8d95"/>
+        </linearGradient>
+        <linearGradient id="gp" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#e8708f"/><stop offset=".3" stop-color="#ffc2d1"/><stop offset=".55" stop-color="#ffa3bb"/><stop offset=".9" stop-color="#e0678a"/><stop offset="1" stop-color="#c9507a"/>
+        </linearGradient>
+        <linearGradient id="gh" x1="0" y1="0" x2="1" y2="0">
+          <stop offset=".16" stop-color="#fff" stop-opacity="0"/><stop offset=".22" stop-color="#fff" stop-opacity=".7"/><stop offset=".27" stop-color="#fff" stop-opacity="0"/>
+          <stop offset=".74" stop-color="#fff" stop-opacity="0"/><stop offset=".78" stop-color="#fff" stop-opacity=".28"/><stop offset=".82" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="gf" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".2" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/>
+        </linearGradient>
+        <radialGradient id="gd" cx=".35" cy=".3" r=".8">
+          <stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset=".8" stop-color="#e9fbff" stop-opacity=".12"/><stop offset="1" stop-color="#0a3a4a" stop-opacity=".35"/>
+        </radialGradient>
+        <clipPath id="cb"><path d="M48 24H152C152 24 170 40 170 66V340C170 356 160 366 152 372H48C40 366 30 356 30 340V66C30 40 48 24 48 24Z"/></clipPath>
+        <clipPath id="blk"><rect x="20" y="20" width="440" height="720" rx="30"/></clipPath>
+        <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset=".4" stop-color="#bfeaff" stop-opacity=".12"/><stop offset="1" stop-color="#4fb4de" stop-opacity=".34"/>
+        </linearGradient>
+        <linearGradient id="crown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient>
+        <radialGradient id="fog" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      </defs>
+
+      <ellipse cx="240" cy="752" rx="226" ry="14" fill="#000" opacity=".3"/>
+
+      <g clip-path="url(#blk)">
+        <rect x="20" y="20" width="440" height="720" fill="#bfeaff" fill-opacity=".2"/>
+
+        <g transform="translate(80 66) scale(1.6)">
+          <g clip-path="url(#cb)">
+            <rect width="200" height="400" fill="url(#gm)"/>
+            <rect width="200" height="66" fill="url(#gs)"/>
+            <rect y="352" width="200" height="30" fill="url(#gs)"/>
+            <polygon points="0,176 200,128 200,262 0,310" fill="url(#gp)"/>
+            <polygon points="0,170 200,122 200,128 0,176" fill="#fff" opacity=".85"/>
+            <polygon points="0,310 200,262 200,268 0,316" fill="#fff" opacity=".85"/>
+            <text x="100" y="116" font-family="Arial Black,Helvetica Neue,Arial,sans-serif" font-weight="900" font-size="32" fill="#0e3d20" text-anchor="middle" textLength="118" lengthAdjust="spacingAndGlyphs">KILAT</text>
+            <text x="100" y="136" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="7.5" fill="#0e3d20" text-anchor="middle" textLength="84" lengthAdjust="spacing">SPARKLING SODA</text>
+            <path d="M112 168 80 228H98L88 276 124 210H105Z" fill="#0e3d20"/>
+            <text x="100" y="334" font-family="Helvetica Neue,Arial,sans-serif" font-weight="800" font-size="12" fill="#0e3d20" text-anchor="middle" textLength="112" lengthAdjust="spacingAndGlyphs">LIME &amp; LYCHEE</text>
+            <rect width="200" height="400" fill="url(#gh)"/>
+            <rect width="200" height="400" fill="url(#gf)"/>
+            <g id="drops"></g>
+          </g>
+          <ellipse cx="100" cy="24" rx="52" ry="6" fill="url(#gs)"/>
+          <ellipse cx="100" cy="24" rx="45" ry="3.8" fill="#9fb0b8"/>
+          <ellipse cx="100" cy="24.6" rx="40" ry="2.2" fill="#6e7f87"/>
+          <path d="M86 22q14-5 28 0-2 5-14 5-12 0-14-5z" fill="#e3eaed" stroke="#7d8d95" stroke-width=".8"/>
+        </g>
+
+        <g transform="translate(96 700) rotate(-12)">
+          <circle r="34" fill="#5fae1f"/><circle r="30" fill="#e9fb9a"/><circle r="27" fill="#cdf26a"/>
+          <path d="M0 0V-27M0 0 19-19M0 0H27M0 0 19 19M0 0V27M0 0-19 19M0 0H-27M0 0-19-19" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+          <circle r="4" fill="#fff"/>
+        </g>
+        <g transform="translate(386 704) rotate(16)">
+          <circle r="31" fill="#e0526f"/><circle r="26" fill="#fff7f3"/>
+          <ellipse cx="0" cy="2" rx="9" ry="12" fill="#5a2d1c"/><ellipse cx="-3" cy="-4" rx="2" ry="3.4" fill="#fff" opacity=".35"/>
+        </g>
+
+        <rect x="20" y="20" width="440" height="720" fill="url(#ice)"/>
+        <polygon points="46,20 170,20 64,420 20,420" fill="#fff" opacity=".22"/>
+        <polygon points="196,20 220,20 112,420 88,420" fill="#fff" opacity=".12"/>
+        <polygon points="460,420 460,730 420,740 420,460" fill="#fff" opacity=".12"/>
+        <g fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">
+          <polyline points="22,250 66,266 56,304 104,322"/>
+          <polyline points="458,130 414,166 430,212 392,240"/>
+          <polyline points="330,738 348,696 322,660 340,632"/>
+          <polyline points="60,520 34,556 58,586"/>
+          <polyline points="420,360 446,388 424,420"/>
+        </g>
+        <g fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".7" stroke-width="1">
+          <circle cx="52" cy="80" r="5"/><circle cx="78" cy="106" r="2.5"/><circle cx="410" cy="76" r="3.5"/><circle cx="436" cy="106" r="6"/>
+          <circle cx="240" cy="64" r="2"/><circle cx="340" cy="102" r="4"/><circle cx="46" cy="440" r="3"/><circle cx="440" cy="560" r="3.5"/>
+          <circle cx="240" cy="726" r="3"/><circle cx="200" cy="712" r="5"/><circle cx="276" cy="716" r="2"/>
+        </g>
+        <polygon id="crownP" fill="url(#crown)"/>
+        <g id="rime"></g>
+        <ellipse cx="240" cy="736" rx="250" ry="46" fill="url(#fog)"/>
+      </g>
+      <rect x="20" y="20" width="440" height="720" rx="30" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="2.2"/>
+      <rect x="31" y="31" width="418" height="698" rx="21" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.2"/>
+    </svg>
+  </section>
+</main>
+
+<script>
+(function(){
+  var s=53;
+  function r(){s=s*16807%2147483647;return (s-1)/2147483646}
+  var i,x,y,d,o='';
+
+  // condensation and frost on the can
+  for(i=0;i<150;i++){
+    x=32+r()*136;y=34+316*Math.pow(r(),.8);d=.7+Math.pow(r(),2.2)*3.4;
+    if(d>2.2)o+='<path d="M'+x.toFixed(1)+' '+(y+d).toFixed(1)+'v'+(10+r()*34).toFixed(0)+'" stroke="#fff" stroke-opacity=".3" stroke-width="'+(d*.55).toFixed(1)+'" stroke-linecap="round" fill="none"/>';
+    o+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+d.toFixed(2)+'" fill="url(#gd)"/><circle cx="'+(x-d*.3).toFixed(1)+'" cy="'+(y-d*.35).toFixed(1)+'" r="'+(d*.25).toFixed(2)+'" fill="#fff" fill-opacity=".9"/>';
+  }
+  for(i=0;i<260;i++){
+    x=32+r()*136;y=r()<.5?28+r()*40:290+r()*66;
+    o+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(.3+r()*.7).toFixed(2)+'" fill="#fff" fill-opacity="'+(.5+r()*.45).toFixed(2)+'"/>';
+  }
+  document.getElementById('drops').innerHTML=o;
+
+  // frost crown along the top of the ice block
+  var pts='20,20 ';
+  for(x=20;x<=460;x+=11){pts+=x+','+(20+(((x/11)|0)%2?6+r()*34:3))+' '}
+  pts+='460,20';
+  document.getElementById('crownP').setAttribute('points',pts);
+
+  // rime on the block edges
+  o='';
+  for(i=0;i<420;i++){
+    x=20+r()*440;y=20+r()*720;
+    var e=Math.min(x-20,460-x,y-20,740-y);
+    if(e>r()*26)continue;
+    o+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(.5+r()*1.4).toFixed(2)+'" fill="#fff" fill-opacity="'+(.45+r()*.5).toFixed(2)+'"/>';
+  }
+  document.getElementById('rime').innerHTML=o;
+
+  // drifting ice dust on the blue panel
+  o='';
+  for(i=0;i<70;i++){
+    o+='<circle cx="'+(r()*100).toFixed(1)+'%" cy="'+(r()*100).toFixed(1)+'%" r="'+(.8+r()*2.2).toFixed(1)+'" fill="#fff" fill-opacity="'+(.15+r()*.4).toFixed(2)+'"/>';
+  }
+  document.getElementById('snow').innerHTML=o;
+})();
+</script>
+</body>
+</html>

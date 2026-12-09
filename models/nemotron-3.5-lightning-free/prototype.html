@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KILAT – Pre‑order</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #e0f4ff; /* very cold blue‑white background */
+      color: #0a0e17;
+      min-height: 100vh;
+    }
+    .container { max-width: 1440px; margin: 0 auto; padding: 20px; }
+    h1 { font-size: 3.6rem; font-weight: 900; letter-spacing: -0.03em; text-align: center; margin: 1.5rem 0; }
+    .tagline { text-align: center; font-size: 1.2rem; opacity: 0.8; margin-bottom: 2rem; }
+    .price { text-align: center; font-size: 1.8rem; font-weight: 700; margin-bottom: 3rem; display: block; }
+    .cta-wrapper { text-align: center; margin-top: 4rem; }
+    .cta-link {
+      display: inline-block; padding: 16px 36px; background: #00d4aa; color: #0a0e17; text-decoration: none; font-weight: 700; border-radius: 5px; font-size: 1.1rem; transition: background 0.2s;
+    }
+    .cta-link:hover { background: #00a085; }
+    /* Hero area – ensures CTA is visible without scrolling on 1440×900 */
+    .hero { min-height: 620px; display: flex; align-items: center; justify-content: center; position: relative; }
+    .can-svg {
+      width: 380px; /* larger can */
+      height: auto;
+      filter: drop-shadow(0 20px 50px rgba(0,0,0,0.4));
+    }
+    /* extra ice feel */
+    .ice-overlay {
+      position: absolute;
+      top: -40px; left: 50%; transform: translateX(-50%);
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(255,255,255,0.6) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .flavours { margin-top: 1rem; text-align: center; font-size: 0.9rem; opacity: 0.6; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <!-- Cold ice overlay -->
+      <div class="ice-overlay"></div>
+      <!-- Large KILAT can SVG (all inline, no external files) -->
+      <svg class="can-svg" viewBox="0 0 200 520">
+        <!-- Can body -->
+        <rect x="20" y "40" width="160" height="460" rx="20" fill="#00d4aa"/>
+        <!-- Lid top -->
+        <polygon points="70,40 130,40 120,20 80,20" fill="#00a085"/>
+        <!-- Lid bottom -->
+        <polygon points="70,420 130,420 120,500 80,500" fill="#00a085"/>
+        <!-- Ice mist lines -->
+        <line x1="20" y1="40" x2="180" y2="500" stroke="#00a0ff" stroke-width="1" opacity="0.4"/>
+        <line x1="20" y1="500" x2="180" y2="40" stroke="#00a0ff" stroke-width="1" opacity="0.4"/>
+        <!-- Ice droplets -->
+        <g fill="white" opacity="0.9">
+          <circle cx="50" cy="80" r="5"/><circle cx="150" cy="80" r="5"/>
+          <circle cx="40" cy="150" r="4"/><circle cx="160" cy="150" r="4"/>
+          <circle cx="50" cy="250" r="5"/><circle cx="150" cy="250" r="5"/>
+          <circle cx="50" cy="350" r="4"/><circle cx="150" cy="350" r="4"/>
+          <circle cx="50" cy="460" r="3"/><circle cx="150" cy="460" r="3"/>
+        </g>
+        <!-- Lime slice -->
+        <ellipse cx="100" cy="250" rx="40" ry="30" fill="#a3e44d" opacity="0.5"/>
+        <!-- Lychee flesh -->
+        <ellipse cx="100" cy="400" rx="35" ry="25" fill="#e86e5c" opacity="0.4"/>
+        <!-- Label -->
+        <text x="100" y="120" fill="#0a0e17" font-size="1.2rem" dominant-baseline="middle" text-anchor="middle">KILAT</text>
+        <text x="100" y="150" fill="#0a0e17" font-size="0.9rem" dominant-baseline="middle" text-anchor="middle">LIME &amp; LYCHEE</text>
+      </svg>
+      <!-- CTA visible without scrolling -->
+      <div class="cta-wrapper">
+        <a class="cta-link" href="whatsapp://send?phone=+6281200000000" target="_blank">Pre‑order now →</a>
+      </div>
+    </div>
+    <p class="flavours">Lime • Lychee – Rp 99.000 per pack of 6 cans</p>
+  </div>
+</body>
+</html>

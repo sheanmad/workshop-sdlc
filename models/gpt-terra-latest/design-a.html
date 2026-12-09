@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KILAT — Dinginnya langsung terasa</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f7e9; color: #102f2b; font-family: Arial, Helvetica, sans-serif; }
+    a { color: inherit; }
+    .topbar { height: 34px; background: #133b34; color: #e6f3cc; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .shell { max-width: 1440px; margin: auto; padding: 0 64px; }
+    header { height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #ced9c5; }
+    .logo { font-size: 35px; font-weight: 900; letter-spacing: -.095em; font-style: italic; }
+    .logo span { color: #86b82c; }
+    .nav { display: flex; align-items: center; gap: 38px; font-size: 12px; font-weight: 700; }
+    .nav a { text-decoration: none; }
+    .nav .nav-cta { border: 1px solid #163d35; padding: 12px 18px; border-radius: 30px; }
+    .hero { min-height: 615px; display: grid; grid-template-columns: 45% 55%; align-items: center; }
+    .copy { padding: 28px 0 32px; position: relative; z-index: 1; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+    .eyebrow:before { content: ''; width: 30px; height: 2px; background: #82ad3a; }
+    h1 { margin: 26px 0 20px; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(58px, 5.8vw, 86px); font-weight: 400; line-height: .96; letter-spacing: -.065em; }
+    h1 em { color: #659435; font-weight: 400; }
+    .description { max-width: 390px; color: #4c6259; font-size: 16px; line-height: 1.6; }
+    .offer { display: flex; gap: 24px; align-items: center; margin: 28px 0 22px; }
+    .price { font-size: 24px; font-weight: 800; letter-spacing: -.04em; }
+    .unit { font-size: 12px; line-height: 1.5; color: #52675d; border-left: 1px solid #c7d3be; padding-left: 20px; }
+    .button { display: inline-flex; min-width: 235px; justify-content: space-between; gap: 32px; align-items: center; background: #123d34; color: white; text-decoration: none; padding: 18px 22px; border-radius: 4px; font-size: 13px; font-weight: 700; }
+    .button:hover { background: #255b46; }
+    .note { color: #6d7d6d; font-size: 11px; margin-top: 12px; }
+    .art { position: relative; height: 570px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .art:before { content: ''; position: absolute; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, #d8ec9d 0%, #e4f0c7 48%, transparent 72%); }
+    .art svg { position: relative; width: 100%; height: 100%; }
+    .art-label { position: absolute; top: 75px; right: 25px; text-align: right; font-size: 10px; font-weight: 700; letter-spacing: .16em; line-height: 1.6; color: #688260; }
+    .bottom { border-top: 1px solid #ced9c5; min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 11px; color: #627568; }
+    .bottom strong { color: #163e34; letter-spacing: .1em; }
+    a:focus-visible { outline: 3px solid #f29a74; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <div class="topbar">Sparkling soda · lime + lychee · pre-order dibuka</div>
+  <div class="shell">
+    <header>
+      <div class="logo" aria-label="KILAT">KILAT<span>.</span></div>
+      <nav class="nav" aria-label="Navigasi utama"><a href="#rasa">KENALAN DULU</a><a class="nav-cta" href="https://wa.me/6281200000000?text=Halo%20Nadia%2C%20saya%20ingin%20pre-order%20KILAT%20%281%20pack%20isi%206%20kaleng%29.">PRE-ORDER ↗</a></nav>
+    </header>
+    <main class="hero" id="rasa">
+      <section class="copy">
+        <div class="eyebrow">Lime + lychee sparkling soda</div>
+        <h1>Dinginnya<br>langsung <em>terasa.</em></h1>
+        <p class="description">Segarnya lime, manisnya lychee, dan gelembung yang bikin ingin satu lagi. Kenalan dengan KILAT.</p>
+        <div class="offer"><div class="price">Rp 99.000</div><div class="unit">1 pack · 6 kaleng<br>Bayar saat barang tiba</div></div>
+        <a class="button" href="https://wa.me/6281200000000?text=Halo%20Nadia%2C%20saya%20ingin%20pre-order%20KILAT%20%281%20pack%20isi%206%20kaleng%29."><span>Pre-order via WhatsApp</span><span aria-hidden="true">↗</span></a>
+        <div class="note">Detail pengiriman dibicarakan lewat WhatsApp.</div>
+      </section>
+      <div class="art">
+        <div class="art-label">A LITTLE<br>SPARK OF COLD ✳</div>
+        <svg viewBox="0 0 700 570" role="img" aria-label="Ilustrasi konsep kaleng KILAT dingin dengan irisan lime">
+          <defs>
+            <linearGradient id="a-can" x1="0" x2="1"><stop stop-color="#91b969"/><stop offset=".17" stop-color="#d5eb9b"/><stop offset=".5" stop-color="#ecf6c3"/><stop offset=".82" stop-color="#c2e281"/><stop offset="1" stop-color="#6e9b58"/></linearGradient>
+            <linearGradient id="a-metal" x1="0" x2="0" y2="1"><stop stop-color="#f7faf2"/><stop offset=".45" stop-color="#9baea1"/><stop offset="1" stop-color="#e5ede0"/></linearGradient>
+            <radialGradient id="a-drop"><stop stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></radialGradient>
+          </defs>
+          <ellipse cx="358" cy="518" rx="200" ry="25" fill="#668b57" opacity=".16"/>
+          <g transform="translate(145 355) rotate(-18)"><circle r="91" fill="#66962d"/><circle r="81" fill="#e4efbd"/><circle r="70" fill="#c8e886"/><g fill="none" stroke="#eff8d6" stroke-width="5"><circle r="69"/><path d="M0 0V-68M0 0L48-48M0 0L68 0M0 0L48 48M0 0V68M0 0L-48 48M0 0H-68M0 0L-48-48"/></g><circle r="7" fill="#edf5c7"/></g>
+          <g transform="translate(250 33) rotate(7 115 225)">
+            <path d="M28 40 Q28 18 50 17 H180 Q202 18 202 40 L213 66 V438 Q210 460 192 466 H38 Q18 460 17 438 V66Z" fill="url(#a-can)" stroke="#86a979" stroke-width="2"/>
+            <path d="M28 40 Q115 57 202 40 L213 66 Q115 80 17 66Z" fill="url(#a-metal)"/>
+            <ellipse cx="115" cy="39" rx="87" ry="14" fill="url(#a-metal)" stroke="#8c9d8e" stroke-width="2"/><ellipse cx="115" cy="38" rx="70" ry="8" fill="#c0d0bf"/><path d="M95 37 q20-9 40 0 q-20 9-40 0" fill="#8ca395"/>
+            <path d="M17 421 Q115 435 213 421 V438 Q210 460 192 466 H38 Q18 460 17 438Z" fill="url(#a-metal)"/>
+            <path d="M38 93 Q115 104 192 93" fill="none" stroke="#fff" stroke-opacity=".5"/>
+            <text x="115" y="178" text-anchor="middle" fill="#173e32" font-family="Arial, sans-serif" font-weight="900" font-style="italic" font-size="57" letter-spacing="-6">KILAT</text>
+            <text x="115" y="211" text-anchor="middle" fill="#45684a" font-family="Arial, sans-serif" font-weight="700" font-size="10" letter-spacing="3">SPARKLING SODA</text>
+            <path d="M54 272 Q115 240 176 272 Q151 320 115 343 Q79 320 54 272Z" fill="#f3f6d3" opacity=".75"/>
+            <circle cx="100" cy="284" r="30" fill="#b3d770" stroke="#f5fad8" stroke-width="5"/><path d="M100 255V313M71 284H129M80 264L120 304M80 304L120 264" stroke="#f5fad8" stroke-width="3"/>
+            <circle cx="139" cy="295" r="26" fill="#f3d6cd" stroke="#fff4e4" stroke-width="4"/><circle cx="139" cy="295" r="15" fill="#fff2e4"/>
+            <text x="115" y="385" text-anchor="middle" fill="#204e39" font-family="Arial, sans-serif" font-weight="700" font-size="13" letter-spacing="2">LIME + LYCHEE</text>
+            <g fill="url(#a-drop)" stroke="#fff" stroke-opacity=".5"><circle cx="53" cy="123" r="5"/><circle cx="173" cy="143" r="4"/><circle cx="44" cy="226" r="4"/><circle cx="182" cy="239" r="6"/><circle cx="62" cy="355" r="5"/><circle cx="164" cy="361" r="4"/></g>
+          </g>
+          <g fill="#fff" opacity=".7"><circle cx="530" cy="130" r="5"/><circle cx="577" cy="224" r="8"/><circle cx="165" cy="166" r="4"/><circle cx="548" cy="392" r="5"/></g>
+          <g fill="none" stroke="#9ac271" stroke-width="1.5" opacity=".6"><circle cx="557" cy="306" r="15"/><circle cx="165" cy="240" r="10"/><circle cx="515" cy="75" r="8"/></g>
+        </svg>
+      </div>
+    </main>
+    <footer class="bottom"><strong>KILAT / SPARKLING SODA</strong><span>Lime + lychee. Satu pack, enam kaleng.</span><span>Ilustrasi konsep · kemasan menunggu persetujuan</span></footer>
+  </div>
+</body>
+</html>

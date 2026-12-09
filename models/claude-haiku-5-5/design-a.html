@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>KILAT — Lime & Lychee</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1440px; min-height: 900px; overflow-x: hidden;
+    background: radial-gradient(ellipse at 30% 40%, #1d4a52 0%, #0b1f24 60%, #061318 100%);
+    color: #eaf7f5;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+  }
+  .wrap { display: grid; grid-template-columns: 1fr 1fr; align-items: center; height: 900px; padding: 0 120px; position: relative; }
+  .brand { position: absolute; top: 48px; left: 120px; font-weight: 900; letter-spacing: 0.4em; font-size: 18px; color: #c9f74a; }
+  .can-stage { position: relative; display: flex; justify-content: center; align-items: center; }
+  .can-stage::before {
+    content: ""; position: absolute; width: 520px; height: 520px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,247,74,0.35) 0%, rgba(201,247,74,0) 65%);
+    filter: blur(8px);
+  }
+  .can-stage svg { position: relative; width: 380px; height: auto; filter: drop-shadow(0 30px 40px rgba(0,0,0,0.5)); }
+  .copy h1 {
+    font-size: 150px; line-height: 0.85; font-weight: 900; letter-spacing: -0.03em;
+    color: #f4fbf8; text-transform: uppercase;
+  }
+  .copy h1 span { color: #c9f74a; }
+  .tagline { margin-top: 28px; font-size: 26px; color: #b9e6e0; max-width: 520px; line-height: 1.35; }
+  .price { margin-top: 44px; display: flex; align-items: baseline; gap: 18px; }
+  .price strong { font-size: 72px; font-weight: 900; color: #fff; }
+  .price small { font-size: 22px; color: #9fd6ce; }
+  .pay { margin-top: 10px; font-size: 18px; color: #9fd6ce; }
+  .btn {
+    display: inline-block; margin-top: 40px; padding: 26px 52px; border-radius: 999px;
+    background: #c9f74a; color: #0b1f24; font-size: 22px; font-weight: 800; text-decoration: none;
+    box-shadow: 0 14px 40px rgba(201,247,74,0.35);
+  }
+  .drops { position: absolute; bottom: 36px; right: 120px; font-size: 14px; color: #6fa9a2; letter-spacing: 0.15em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand">KILAT</div>
+
+  <div class="can-stage">
+    <svg viewBox="0 0 200 480" aria-label="Kaleng KILAT lime & lychee">
+      <defs>
+        <linearGradient id="bodyA" x1="0" x2="1">
+          <stop offset="0" stop-color="#0d3b44"/>
+          <stop offset="0.25" stop-color="#7fe0d2"/>
+          <stop offset="0.5" stop-color="#e9fff9"/>
+          <stop offset="0.75" stop-color="#5fc7b8"/>
+          <stop offset="1" stop-color="#0d3b44"/>
+        </linearGradient>
+        <linearGradient id="labelA" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#c9f74a"/>
+          <stop offset="1" stop-color="#8fc21c"/>
+        </linearGradient>
+      </defs>
+      <path d="M30 40 L30 440 Q30 460 50 460 L150 460 Q170 460 170 440 L170 40 Z" fill="url(#bodyA)"/>
+      <ellipse cx="100" cy="40" rx="70" ry="12" fill="#cfeee8"/>
+      <ellipse cx="100" cy="40" rx="60" ry="8" fill="#9ad8cd"/>
+      <rect x="30" y="150" width="140" height="170" fill="url(#labelA)"/>
+      <text x="100" y="220" text-anchor="middle" font-family="Helvetica Neue, Arial" font-weight="900" font-size="34" fill="#0b1f24">KILAT</text>
+      <text x="100" y="250" text-anchor="middle" font-family="Helvetica Neue, Arial" font-size="13" fill="#0b1f24">LIME &amp; LYCHEE</text>
+      <circle cx="75" cy="110" r="3" fill="#fff" opacity="0.8"/>
+      <circle cx="120" cy="190" r="2.5" fill="#fff" opacity="0.7"/>
+      <circle cx="60" cy="300" r="2" fill="#fff" opacity="0.6"/>
+      <circle cx="140" cy="380" r="3" fill="#fff" opacity="0.5"/>
+    </svg>
+  </div>
+
+  <div class="copy">
+    <h1>Dingin.<br><span>Kilat.</span></h1>
+    <p class="tagline">Sparkling soda lime &amp; lychee. Dingin sampai tegukan terakhir.</p>
+    <div class="price"><strong>Rp 99.000</strong><small>per pack isi 6 kaleng</small></div>
+    <div class="pay">Bayar di tempat saat diantar</div>
+    <a class="btn" href="https://wa.me/6281200000000?text=KILAT%2C%20pack%20of%206%2C%20Rp%2099.000">Pesan via WhatsApp</a>
+  </div>
+</main>
+</body>
+</html>

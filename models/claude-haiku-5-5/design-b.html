@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>KILAT — Lime & Lychee</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1440px; height: 900px; overflow: hidden;
+    background: #d6f53a; color: #0e2b12;
+    font-family: Georgia, "Times New Roman", serif;
+    position: relative;
+  }
+  .giant {
+    position: absolute; left: 60px; top: 40px;
+    font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700;
+    font-size: 330px; line-height: 0.8; letter-spacing: -0.04em; color: #0e2b12;
+  }
+  .stripe {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: #0e2b12;
+  }
+  .stripe p { color: #d6f53a; font-family: Helvetica Neue, Arial, sans-serif; font-size: 16px; letter-spacing: 0.3em; text-transform: uppercase; padding: 46px 120px; }
+  .can-wrap { position: absolute; right: 150px; top: 70px; transform: rotate(-8deg); }
+  .can-wrap svg { width: 340px; height: auto; }
+  .ice { position: absolute; right: 60px; bottom: 170px; }
+  .info { position: absolute; left: 120px; bottom: 180px; width: 640px; }
+  .info .lead { font-size: 40px; line-height: 1.15; font-style: italic; }
+  .info .price { margin-top: 26px; font-family: Helvetica Neue, Arial, sans-serif; font-weight: 900; font-size: 64px; }
+  .info .price small { font-size: 22px; font-weight: 400; margin-left: 12px; }
+  .info .pay { font-family: Helvetica Neue, Arial, sans-serif; font-size: 18px; margin-top: 6px; }
+  .btn {
+    position: absolute; right: 120px; bottom: 185px;
+    font-family: Helvetica Neue, Arial, sans-serif; font-weight: 900; font-size: 22px;
+    background: #ffd1dc; color: #0e2b12; padding: 26px 48px; border-radius: 4px; text-decoration: none;
+    box-shadow: 8px 8px 0 #0e2b12;
+  }
+</style>
+</head>
+<body>
+  <div class="giant">Kilat</div>
+
+  <div class="can-wrap">
+    <svg viewBox="0 0 200 480" aria-label="Kaleng KILAT">
+      <path d="M30 40 L30 440 Q30 460 50 460 L150 460 Q170 460 170 440 L170 40 Z" fill="#0e2b12"/>
+      <ellipse cx="100" cy="40" rx="70" ry="12" fill="#2f5a33"/>
+      <rect x="30" y="130" width="140" height="210" fill="#ffd1dc"/>
+      <text x="100" y="205" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="40" fill="#0e2b12">Kilat</text>
+      <line x1="45" y1="225" x2="155" y2="225" stroke="#0e2b12" stroke-width="2"/>
+      <text x="100" y="260" text-anchor="middle" font-family="Helvetica Neue, Arial" font-size="13" letter-spacing="2" fill="#0e2b12">LIME &amp; LYCHEE</text>
+      <path d="M60 290 Q100 270 140 290" stroke="#0e2b12" stroke-width="2" fill="none"/>
+      <circle cx="100" cy="310" r="6" fill="#d6f53a" stroke="#0e2b12" stroke-width="2"/>
+    </svg>
+  </div>
+
+  <svg class="ice" width="260" height="200" viewBox="0 0 260 200" aria-hidden="true">
+    <rect x="20" y="30" width="70" height="70" rx="8" transform="rotate(12 55 65)" fill="#eafff2" stroke="#0e2b12" stroke-width="3"/>
+    <rect x="110" y="70" width="60" height="60" rx="8" transform="rotate(-10 140 100)" fill="#eafff2" stroke="#0e2b12" stroke-width="3"/>
+    <rect x="170" y="20" width="50" height="50" rx="7" transform="rotate(20 195 45)" fill="#eafff2" stroke="#0e2b12" stroke-width="3"/>
+  </svg>
+
+  <div class="info">
+    <p class="lead">Soda lime &amp; lychee yang dingin sampai tegukan terakhir.</p>
+    <div class="price">Rp 99.000<small>per pack isi 6</small></div>
+    <div class="pay">Bayar di tempat saat diantar.</div>
+  </div>
+
+  <a class="btn" href="https://wa.me/6281200000000?text=KILAT%2C%20pack%20of%206%2C%20Rp%2099.000">Pesan via WhatsApp →</a>
+
+  <div class="stripe"><p>Pre-order · KILAT · Lime &amp; Lychee</p></div>
+</body>
+</html>

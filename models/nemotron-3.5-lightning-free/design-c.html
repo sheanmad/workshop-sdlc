@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KILAT – Pre-order Now</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #ffffff;
+      color: #1a1a1a;
+      min-height: 100vh;
+    }
+    .container { max-width: 1440px; margin: 0 auto; padding: 60px 30px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; height: 600px; }
+    .text { padding-top: 120px; }
+    h1 { font-size: 4rem; font-weight: 900; letter-spacing: -0.03em; margin-bottom: 1.2rem; }
+    .tagline { font-size: 1.1rem; opacity: 0.6; margin-bottom: 2rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .price { font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem; display: block; }
+    .cta { margin-top: 3rem; }
+    .cta-link {
+      display: inline-block; padding: 14px 28px; background: #1a1a1a; color: #fff; text-decoration: none; font-weight: 700; border-radius: 4px; font-size: 0.9rem; transition: opacity 0.2s;
+    }
+    .cta-link:hover { opacity: 0.8; }
+    .can-wrapper { position: relative; width: 320px; height: auto; }
+    .can-svg { width: 100%; height: auto; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.3)); }
+    .can-label { position: absolute; bottom: -30px; left: 50%; transform: translateX(-50%); font-size: 0.7rem; opacity: 0.5; text-transform: uppercase; letter-spacing: 0.2em; }
+    .can-label span { display: block; font-size: 1.2rem; font-weight: bold; opacity: 0.8; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="grid">
+      <div class="text">
+        <h1>KILAT</h1>
+        <p class="tagline">PREMIUM SPARKLING SODA</p>
+        <p class="price">Rp 99.000<br/><span>per pack of 6 cans</span></p>
+        <a class="cta-link" href="whatsapp://send?phone=+6281200000000" target="_blank">Pre‑order now →</a>
+      </div>
+      <div class="can-wrapper">
+        <svg class="can-svg" viewBox="0 0 200 380">
+          <rect x="20" y "40" width="160" height="300" rx="20" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+          <!-- Main can body -->
+          <rect x="20" y="40" width="160" height="300" rx="20" fill="#00d4aa"/>
+          <!-- Lid top -->
+          <polygon points="70,40 130,40 120,20 80,20" fill="#1a1a1a"/>
+          <!-- Lid bottom -->
+          <polygon points="70,280 130,280 120,300 80,300" fill="#1a1a1a"/>
+          <!-- Label ribbon -->
+          <rect x="60" y="100" width="80" height="40" fill="none" stroke="#1a1a1a" stroke-width="1"/>
+          <text x="100" y="125" fill="#1a1a1a" font-size="0.65" dominant-baseline="middle" text-anchor="middle">KILAT</text>
+          <text x="100" y="140" fill="#1a1a1a" font-size="0.55" dominant-baseline="middle" text-anchor="middle">LIME &amp; LYCHEE</text>
+          <!-- Ice effect -->
+          <g fill="white" opacity="0.5">
+            <circle cx="50" cy="100" r="2"/><circle cx="150" cy="100" r="2"/>
+            <circle cx="40" cy="150" r="2"/><circle cx="160" cy="150" r="2"/>
+            <circle cx="50" cy="200" r="2"/><circle cx="150" cy="200" r="2"/>
+          </g>
+          <!-- Lime slice -->
+          <ellipse cx="100" cy="220" rx="25" ry="18" fill="#a3e44d" opacity="0.4"/>
+          <!-- Lychee -->
+          <circle cx="100" cy="280" r="15" fill="#e86e5c" opacity="0.3"/>
+        </svg>
+        <p class="can-label"><span>Lime</span><span>·</span><span>Lychee</span></p>
+      </div>
+    </div>
+  </div>
+  <!-- Design C: "Modern Minimalist" – hero splits text and can in a clean grid; strong black‑on‑white typography and a cyan‑accented can signal premium quality, the minimalist aesthetic letting the product and "ice‑cold" promise speak in under 5 seconds. -->
+</body>
+</html>

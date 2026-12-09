@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>KILAT — Pre-order</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #a8d40f; font-family: Arial, Helvetica, sans-serif; color: #101c05; }
+  .page { width: 1440px; max-width: 1440px; height: 900px; margin: 0 auto; position: relative; overflow: hidden; background: #ffeef4; display: flex; flex-direction: column; }
+  .split-lime { position: absolute; inset: 0; background: linear-gradient(150deg, #d4f542 0%, #9fd90b 58%, #74b800 100%); clip-path: polygon(0 0, 56% 0, 44% 100%, 0 100%); }
+  .split-lychee { position: absolute; inset: 0; background: linear-gradient(200deg, #ffb3c8 0%, #ff7ba3 55%, #f2507e 100%); clip-path: polygon(56% 0, 100% 0, 100% 100%, 44% 100%); }
+  .dots { position: absolute; inset: 0; opacity: .15; background-image: radial-gradient(#ffffff 2.5px, transparent 3px); background-size: 34px 34px; }
+  .icypatch { position: absolute; inset: 0; background: radial-gradient(ellipse 760px 560px at 50% 42%, rgba(255,255,255,.42) 0%, rgba(255,255,255,.12) 45%, rgba(255,255,255,0) 72%); }
+  header { position: relative; z-index: 6; height: 68px; flex: none; padding: 0 52px; display: flex; align-items: center; justify-content: space-between; }
+  .flav-pill { font-family: Impact, "Arial Narrow Bold", Arial, sans-serif; font-size: 20px; letter-spacing: 4px; background: #101c05; color: #d9f99d; padding: 10px 24px; border: 0; border-radius: 999px; transform: rotate(-2deg); cursor: pointer; }
+  .flav-pill.pink { background: #5c0a24; color: #ffd6e3; transform: rotate(2deg); }
+  .flav-pill.selected { outline: 4px solid #ffffff; box-shadow: 0 0 0 7px #101c05; }
+  .flav-pill:focus-visible { outline: 4px solid #ffffff; outline-offset: 3px; }
+  .head-mid { background: rgba(255,255,255,.94); font-weight: bold; letter-spacing: 3px; font-size: 13px; padding: 11px 22px; border-radius: 999px; text-transform: uppercase; }
+  .mega { position: absolute; z-index: 1; top: 78px; left: 0; width: 100%; text-align: center; font-family: Impact, "Arial Narrow Bold", Arial, sans-serif; font-size: 292px; line-height: 1; letter-spacing: 6px; color: transparent; -webkit-text-stroke: 4px rgba(255,255,255,.6); }
+  .stage { position: relative; z-index: 3; flex: 1; display: flex; align-items: center; justify-content: center; }
+  .stage svg { width: 960px; max-width: 960px; height: auto; filter: drop-shadow(0 26px 28px rgba(60,20,0,.28)); }
+  .callout { position: absolute; z-index: 5; font-family: Impact, "Arial Narrow Bold", Arial, sans-serif; letter-spacing: 2px; }
+  .callout.lime { left: 80px; top: 372px; transform: rotate(-90deg); transform-origin: left center; font-size: 30px; color: #243a02; }
+  .callout.lychee { right: 64px; top: 340px; transform: rotate(90deg); transform-origin: right center; font-size: 30px; color: #5c0a24; }
+  .badge { position: absolute; z-index: 6; right: 176px; top: 202px; width: 158px; height: 158px; background: #ffe600; border: 4px solid #101c05; border-radius: 50%; transform: rotate(-10deg); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: 8px 8px 0 #101c05; }
+  .badge strong { font-family: Impact, "Arial Narrow Bold", Arial, sans-serif; font-size: 44px; line-height: 1; }
+  .badge span { font-size: 13px; font-weight: bold; letter-spacing: 2px; margin-top: 5px; }
+  .orderbar { position: relative; z-index: 7; flex: none; margin: 0 auto 26px; width: 1090px; max-width: 1090px; background: #ffffff; border: 3px solid #101c05; border-radius: 999px; box-shadow: 10px 12px 0 #101c05; display: flex; align-items: center; padding: 16px 18px 16px 40px; gap: 30px; }
+  .price strong { display: block; font-family: Impact, "Arial Narrow Bold", Arial, sans-serif; font-size: 44px; letter-spacing: 1px; line-height: 1; }
+  .price span { display: block; font-size: 13px; font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 5px; color: #4c5a2e; }
+  .divider { width: 2px; height: 58px; background: #101c05; opacity: .18; flex: none; }
+  .orderbar p { font-size: 18px; font-weight: bold; line-height: 1.35; }
+  .orderbar p small { display: block; font-weight: normal; font-size: 14px; color: #5a6b3a; margin-top: 3px; }
+  .btn { margin-left: auto; background: #101c05; color: #d4f542; text-decoration: none; font-family: Impact, "Arial Narrow Bold", Arial, sans-serif; font-size: 23px; letter-spacing: 2px; padding: 20px 38px; border-radius: 999px; white-space: nowrap; }
+  .btn:focus-visible { outline: 4px solid #f59e0b; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="split-lime"></div>
+  <div class="split-lychee"></div>
+  <div class="dots"></div>
+  <div class="icypatch"></div>
+  <div class="mega" aria-hidden="true">KILAT</div>
+
+  <header>
+    <button type="button" class="flav-pill" data-flavour="Lime" aria-pressed="false">Rasa Lime</button>
+    <span class="head-mid">Sparkling Soda &bull; Pre-order dibuka</span>
+    <button type="button" class="flav-pill pink" data-flavour="Lychee" aria-pressed="false">Rasa Lychee</button>
+  </header>
+
+  <span class="callout lime">LIME &mdash; DINGIN</span>
+  <span class="callout lychee">LYCHEE &mdash; DINGIN</span>
+
+  <div class="badge"><strong>6</strong><span>KALENG<br>1 PACK</span></div>
+
+  <section class="stage">
+    <svg viewBox="0 0 940 650" role="img" aria-label="Dua kaleng KILAT sangat besar, lime dan lychee, tertutup embun dan es, di atas balok es">
+      <defs>
+        <linearGradient id="limeCanP" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#6db00a"/><stop offset="34%" stop-color="#d8f95e"/>
+          <stop offset="52%" stop-color="#b9e62e"/><stop offset="72%" stop-color="#8fd00f"/><stop offset="100%" stop-color="#407a00"/>
+        </linearGradient>
+        <linearGradient id="lycheeCanP" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#e74d78"/><stop offset="34%" stop-color="#ffc2d4"/>
+          <stop offset="52%" stop-color="#ffa4bd"/><stop offset="72%" stop-color="#fb7ba0"/><stop offset="100%" stop-color="#c92a52"/>
+        </linearGradient>
+        <linearGradient id="silverP" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#8fa5af"/><stop offset="45%" stop-color="#f2f8fa"/><stop offset="100%" stop-color="#718892"/>
+        </linearGradient>
+        <radialGradient id="iceGlow" cx="50%" cy="42%" r="60%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity=".85"/>
+          <stop offset="55%" stop-color="#bfeaff" stop-opacity=".35"/>
+          <stop offset="100%" stop-color="#bfeaff" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="mistP" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity=".55"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <circle cx="470" cy="318" r="292" fill="url(#iceGlow)"/>
+      <circle cx="470" cy="318" r="252" fill="none" stroke="#ffffff" stroke-width="5" stroke-dasharray="3 18" opacity=".75"/>
+      <circle cx="470" cy="318" r="208" fill="none" stroke="#ffffff" stroke-width="3" opacity=".5"/>
+
+      <!-- bubbles and sparkles -->
+      <g fill="#ffffff">
+        <circle cx="112" cy="132" r="9"/><circle cx="820" cy="122" r="10"/><circle cx="858" cy="238" r="7"/>
+        <circle cx="84" cy="286" r="7"/><circle cx="884" cy="386" r="8"/><circle cx="66" cy="410" r="8"/>
+        <circle cx="150" cy="96" r="5"/><circle cx="790" cy="84" r="5"/><circle cx="866" cy="318" r="5"/>
+      </g>
+      <g fill="none" stroke="#ffffff" stroke-width="4" opacity=".9">
+        <circle cx="172" cy="84" r="15"/><circle cx="796" cy="330" r="16"/><circle cx="96" cy="220" r="11"/>
+      </g>
+      <path d="M176 176 l5 15 15 5 -15 5 -5 15 -5 -15 -15 -5 15 -5 z" fill="#ffffff" opacity=".95"/>
+      <path d="M792 206 l5 15 15 5 -15 5 -5 15 -5 -15 -15 -5 15 -5 z" fill="#ffffff" opacity=".9"/>
+      <path d="M838 470 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4 z" fill="#ffffff" opacity=".85"/>
+
+      <!-- lychee back can -->
+      <g transform="translate(500,34) rotate(8 107 270)">
+        <rect x="0" y="28" width="214" height="540" rx="28" fill="url(#lycheeCanP)"/>
+        <ellipse cx="107" cy="30" rx="107" ry="23" fill="url(#silverP)"/>
+        <ellipse cx="107" cy="30" rx="76" ry="14" fill="#93a9b3"/>
+        <rect x="24" y="70" width="28" height="462" rx="14" fill="#ffffff" opacity=".48"/>
+        <rect x="176" y="82" width="12" height="440" rx="6" fill="#ffffff" opacity=".35"/>
+        <g fill="#ffffff" opacity=".88">
+          <ellipse cx="44" cy="70" rx="36" ry="13"/><ellipse cx="152" cy="68" rx="44" ry="14"/><ellipse cx="98" cy="84" rx="52" ry="15"/>
+        </g>
+        <rect x="0" y="212" width="214" height="138" fill="#ffffff" opacity=".94"/>
+        <text x="107" y="282" text-anchor="middle" font-family="Impact, 'Arial Narrow Bold', Arial, sans-serif" font-size="52" letter-spacing="2" fill="#9d174d">KILAT</text>
+        <text x="107" y="322" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="22" letter-spacing="8" fill="#be185d">LYCHEE</text>
+        <g fill="#ffffff" opacity=".92">
+          <circle cx="46" cy="122" r="7.5"/><circle cx="68" cy="182" r="5"/><circle cx="162" cy="142" r="6.5"/>
+          <circle cx="180" cy="202" r="4.5"/><circle cx="40" cy="404" r="6"/><circle cx="172" cy="428" r="7.5"/>
+          <circle cx="62" cy="496" r="5"/><circle cx="144" cy="512" r="4.5"/><circle cx="96" cy="452" r="5.5"/>
+        </g>
+        <path d="M68 182 q5 26 0 48" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9"/>
+        <path d="M162 142 q5 24 1 46" stroke="#ffffff" stroke-width="5.5" fill="none" stroke-linecap="round" opacity=".88"/>
+        <path d="M172 428 q5 26 0 46" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".85"/>
+      </g>
+
+      <!-- lime front can -->
+      <g transform="translate(235,74) rotate(-6 107 270)">
+        <rect x="0" y="28" width="214" height="540" rx="28" fill="url(#limeCanP)"/>
+        <ellipse cx="107" cy="30" rx="107" ry="23" fill="url(#silverP)"/>
+        <ellipse cx="107" cy="30" rx="76" ry="14" fill="#93a9b3"/>
+        <rect x="24" y="70" width="28" height="462" rx="14" fill="#ffffff" opacity=".55"/>
+        <rect x="176" y="82" width="12" height="440" rx="6" fill="#ffffff" opacity=".4"/>
+        <g fill="#ffffff" opacity=".92">
+          <ellipse cx="42" cy="68" rx="38" ry="14"/><ellipse cx="156" cy="66" rx="46" ry="15"/><ellipse cx="98" cy="84" rx="56" ry="16"/>
+          <circle cx="58" cy="96" r="6"/><circle cx="138" cy="100" r="5"/>
+        </g>
+        <rect x="0" y="212" width="214" height="138" fill="#ffffff" opacity=".96"/>
+        <text x="107" y="282" text-anchor="middle" font-family="Impact, 'Arial Narrow Bold', Arial, sans-serif" font-size="52" letter-spacing="2" fill="#2f6103">KILAT</text>
+        <text x="107" y="322" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="24" letter-spacing="13" fill="#4d8502">LIME</text>
+        <g fill="#ffffff" opacity=".95">
+          <circle cx="44" cy="122" r="8"/><circle cx="164" cy="138" r="7"/><circle cx="68" cy="182" r="5.5"/>
+          <circle cx="184" cy="206" r="5"/><circle cx="38" cy="410" r="6.5"/><circle cx="176" cy="434" r="8"/>
+          <circle cx="58" cy="500" r="6"/><circle cx="146" cy="516" r="5"/><circle cx="92" cy="464" r="6"/>
+          <circle cx="124" cy="402" r="4.5"/>
+        </g>
+        <path d="M68 182 q5 28 0 52" stroke="#ffffff" stroke-width="6.5" fill="none" stroke-linecap="round" opacity=".92"/>
+        <path d="M164 138 q5 26 1 50" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9"/>
+        <path d="M176 434 q5 28 0 50" stroke="#ffffff" stroke-width="6.5" fill="none" stroke-linecap="round" opacity=".88"/>
+        <path d="M44 122 q5 20 1 36" stroke="#ffffff" stroke-width="5.5" fill="none" stroke-linecap="round" opacity=".88"/>
+      </g>
+
+      <!-- lime slice -->
+      <g transform="translate(164,548)">
+        <circle r="62" fill="#f7fee0" stroke="#65a30d" stroke-width="16"/>
+        <circle r="41" fill="#d9f99d"/>
+        <g stroke="#f7fee0" stroke-width="6">
+          <line x1="0" y1="0" x2="0" y2="-41"/><line x1="0" y1="0" x2="36" y2="-20"/>
+          <line x1="0" y1="0" x2="36" y2="20"/><line x1="0" y1="0" x2="0" y2="41"/>
+          <line x1="0" y1="0" x2="-36" y2="20"/><line x1="0" y1="0" x2="-36" y2="-20"/>
+        </g>
+        <circle r="7" fill="#f7fee0"/>
+      </g>
+
+      <!-- lychee fruit -->
+      <g transform="translate(798,552)">
+        <circle r="56" fill="#fff1f2" stroke="#fb7ba0" stroke-width="7"/>
+        <circle r="38" fill="#ffe4e6"/>
+        <ellipse cx="-14" cy="-16" rx="15" ry="10" fill="#ffffff" opacity=".9" transform="rotate(-25 -14 -16)"/>
+      </g>
+
+      <!-- faceted ice cubes, in front of the can bases -->
+      <g stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" opacity=".98">
+        <!-- back cube -->
+        <polygon points="358,548 408,524 458,548 408,572" fill="#e6f7ff"/>
+        <polygon points="358,548 408,572 408,614 358,590" fill="#7cc4ee"/>
+        <polygon points="408,572 458,548 458,590 408,614" fill="#a9dcf8"/>
+        <!-- front-left cube -->
+        <polygon points="268,562 330,532 392,562 330,592" fill="#eefaff"/>
+        <polygon points="268,562 330,592 330,646 268,616" fill="#8fd0f2"/>
+        <polygon points="330,592 392,562 392,616 330,646" fill="#bfe9ff"/>
+        <!-- front-middle cube -->
+        <polygon points="410,578 478,545 546,578 478,611" fill="#e6f7ff"/>
+        <polygon points="410,578 478,611 478,649 410,616" fill="#7cc4ee"/>
+        <polygon points="478,611 546,578 546,616 478,649" fill="#a9dcf8"/>
+        <!-- front-right cube -->
+        <polygon points="560,566 620,537 680,566 620,595" fill="#eefaff"/>
+        <polygon points="560,566 620,595 620,649 560,620" fill="#8fd0f2"/>
+        <polygon points="620,595 680,566 680,620 620,649" fill="#bfe9ff"/>
+      </g>
+      <g fill="#ffffff" opacity=".85">
+        <circle cx="305" cy="570" r="5"/><circle cx="455" cy="585" r="5"/><circle cx="600" cy="575" r="5"/>
+        <circle cx="395" cy="552" r="4"/>
+      </g>
+
+      <!-- cold mist over the base -->
+      <ellipse cx="470" cy="606" rx="370" ry="56" fill="url(#mistP)"/>
+      <ellipse cx="470" cy="628" rx="300" ry="34" fill="url(#mistP)" opacity=".8"/>
+    </svg>
+  </section>
+
+  <div class="orderbar">
+    <div class="price"><strong>Rp 99.000</strong><span>Pack isi 6 kaleng</span></div>
+    <div class="divider"></div>
+    <p>Bayar saat pesanan tiba<small id="flavour-note">Pilih rasa lime atau lychee di atas, atau langsung di WhatsApp</small></p>
+    <a class="btn" id="cta" href="https://wa.me/6281200000000?text=Halo%20KILAT%2C%20saya%20mau%20pre-order%201%20pack%20isi%206%20kaleng.">Pre-Order di WA</a>
+  </div>
+</main>
+
+<script>
+  var cta = document.getElementById('cta');
+  var flavourNote = document.getElementById('flavour-note');
+  var pills = document.querySelectorAll('.flav-pill');
+  var defaultText = 'Halo KILAT, saya mau pre-order 1 pack isi 6 kaleng. Bayar saat pesanan tiba.';
+  var defaultNote = 'Pilih rasa lime atau lychee di atas, atau langsung di WhatsApp';
+
+  function setFlavour(flavour) {
+    var chosen = null;
+    pills.forEach(function (pill) {
+      var active = pill.dataset.flavour === flavour;
+      pill.classList.toggle('selected', active);
+      pill.setAttribute('aria-pressed', active ? 'true' : 'false');
+      if (active) { chosen = flavour; }
+    });
+    if (chosen) {
+      var msg = 'Halo KILAT, saya mau pre-order 1 pack isi 6 kaleng rasa ' + chosen + '. Bayar saat pesanan tiba.';
+      cta.href = 'https://wa.me/6281200000000?text=' + encodeURIComponent(msg);
+      flavourNote.textContent = 'Rasa ' + chosen + ' dipilih — lanjut di WhatsApp';
+    } else {
+      cta.href = 'https://wa.me/6281200000000?text=' + encodeURIComponent(defaultText);
+      flavourNote.textContent = defaultNote;
+    }
+    return chosen;
+  }
+
+  pills.forEach(function (pill) {
+    pill.addEventListener('click', function () {
+      var wasActive = pill.classList.contains('selected');
+      setFlavour(wasActive ? null : pill.dataset.flavour);
+    });
+  });
+</script>
+</body>
+</html>
