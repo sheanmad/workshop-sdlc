@@ -182,26 +182,24 @@ body.idle #op{opacity:0;pointer-events:none}
 #s-who .who-ph img{position:absolute;left:0;right:0;bottom:-6px;width:100%;height:auto;filter:saturate(.92) contrast(1.03)}
 #s-who .who-pol figcaption{font:700 40px/1 var(--hand);color:var(--ink);padding:26px 4px 34px}
 #s-who .who-tape{position:absolute;left:170px;top:-22px;width:150px;height:46px;background:rgba(205,216,234,.82);transform:rotate(3deg);z-index:2}
-#s-who .who-id{left:780px;top:236px}
-#s-who .who-nm{font:780 176px/.88 var(--disp);letter-spacing:-.05em;margin:20px 0 0;color:var(--ink)}
+#s-who .who-id{left:760px;top:330px}
+#s-who .who-nm{font:780 124px/.9 var(--disp);letter-spacing:-.05em;margin:20px 0 0;color:var(--ink)}
 #s-who .who-role{font:500 42px var(--text);color:var(--ink);margin:30px 0 0}
 #s-who .who-role span{color:var(--ink3)}
-#s-who .who-sticky{left:1480px;top:170px;width:330px;padding:28px 26px;background:#F6EDB0;font:400 36px/1.2 var(--note);color:var(--ink);transform:rotate(4deg);box-shadow:0 2px 3px rgb(17 45 105/.12),0 14px 22px -12px rgb(17 45 105/.3)}
+#s-who .who-sticky{left:200px;top:806px;width:330px;padding:28px 26px;background:#F6EDB0;font:400 36px/1.2 var(--note);color:var(--ink);transform:rotate(4deg);box-shadow:0 2px 3px rgb(17 45 105/.12),0 14px 22px -12px rgb(17 45 105/.3)}
 #s-who .who-ink{inset:0;width:1920px;height:1080px;overflow:visible;pointer-events:none}
 #s-who .who-ink .d{fill:none;stroke:var(--pen);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1}
 #s-who .who-ink .ink{stroke:var(--ink);stroke-width:3.5}
-#s-who .who-tl span{position:absolute;transform:translate(-50%,22px);font:600 31px/1.05 var(--hand);color:var(--ink2);white-space:nowrap;text-align:center;opacity:0}
-#s-who .who-tl span.up{transform:translate(-50%,calc(-100% - 22px))}
-#s-who .who-tl b{display:block;font:600 19px var(--mono);letter-spacing:.06em;color:var(--ink3);margin-bottom:4px}
-#s-who .who-tl span.up b{margin:4px 0 0;order:2}
-#s-who .who-tl span.up{display:flex;flex-direction:column-reverse}
-#s-who .who-tl i{position:absolute;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--ink);top:-30px}
-#s-who .who-tl span.up i{top:auto;bottom:-30px}
+#s-who .who-tl span{position:absolute;left:1274px;transform:translateY(-50%);display:flex;align-items:baseline;gap:14px;font:600 32px/1 var(--hand);color:var(--ink2);white-space:nowrap;text-align:left;opacity:0}
+#s-who .who-tl b{display:inline;margin:0 0 0 40px;font:600 19px var(--mono);letter-spacing:.06em;color:var(--ink3)}
+#s-who .who-tl em{position:relative;font-style:normal}
+#s-who .who-tl small{position:absolute;left:0;top:calc(100% + 5px);font:600 28px/1 var(--hand);color:var(--ink3);white-space:nowrap}
+#s-who .who-tl i{position:absolute;left:8px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--ink)}
 #s-who .who-tl .now{color:var(--plan);font-size:36px}
 #s-who .who-tl .now i{background:var(--pen)}
 #s-who .who-note{font:700 46px/1 var(--hand);color:var(--pen);clip-path:inset(-20px 100% -20px 0)}
 #s-who .who-n1{left:640px;top:128px;transform:rotate(-6deg)}
-#s-who .who-n2{left:180px;top:892px;font-size:78px;transform:rotate(-3deg)}
+#s-who .who-n2{left:1372px;top:916px;font-size:64px;transform:rotate(-3deg)}
 /* motion: polaroid lands, name rises, then the pen */
 #s-who .who-pol{animation:none}
 #s-who.play .who-pol{animation:whoDrop .8s cubic-bezier(.2,.9,.25,1) both}
@@ -212,13 +210,14 @@ body.idle #op{opacity:0;pointer-events:none}
 @keyframes whoStick{from{transform:rotate(14deg) scale(.85);opacity:0}to{transform:rotate(4deg);opacity:1}}
 #s-who.pen .who-ink .d{stroke-dashoffset:0;transition:stroke-dashoffset .45s cubic-bezier(.5,0,.4,1)}
 #s-who.pen .who-ink .d1+.d1{transition-delay:.35s;transition-duration:.15s}
-#s-who.pen .who-ink .d2{transition-duration:1.1s;transition-delay:.7s}
-#s-who.pen .who-ink .d3{transition-delay:1.9s}
+#s-who.pen .who-ink .d2{transition-duration:1.4s;transition-delay:.7s}
+#s-who.pen .who-ink .d3{transition-delay:2.2s}
 #s-who.pen .who-tl span{opacity:1;transition:opacity .3s}
-#s-who.pen .who-tl span:nth-child(1){transition-delay:.85s}#s-who.pen .who-tl span:nth-child(2){transition-delay:1.15s}
-#s-who.pen .who-tl span:nth-child(3){transition-delay:1.45s}#s-who.pen .who-tl span:nth-child(4){transition-delay:1.75s}
+#s-who.pen .who-tl span:nth-child(1){transition-delay:.85s}#s-who.pen .who-tl span:nth-child(2){transition-delay:1.05s}
+#s-who.pen .who-tl span:nth-child(3){transition-delay:1.25s}#s-who.pen .who-tl span:nth-child(4){transition-delay:1.45s}
+#s-who.pen .who-tl span:nth-child(5){transition-delay:1.65s}#s-who.pen .who-tl span:nth-child(6){transition-delay:1.85s}#s-who.pen .who-tl span:nth-child(7){transition-delay:2.05s}
 #s-who.pen .who-n1{clip-path:inset(-20px -20px -20px 0);transition:clip-path .5s .3s steps(10)}
-#s-who.pen .who-n2{clip-path:inset(-30px -30px -30px 0);transition:clip-path .9s 2.3s steps(18)}
+#s-who.pen .who-n2{clip-path:inset(-30px -30px -30px 0);transition:clip-path .9s 2.6s steps(18)}
 #s-who.done *{animation:none!important;transition-delay:0s!important;transition-duration:0s!important}
 
 /* ───────── the pen thread (s-who → s-sdlc) */
@@ -802,24 +801,26 @@ body.snap .slide *{transition:none!important;animation:none!important}
 #s-who .pg .who-pol figcaption{font-size:38px;padding:22px 4px 30px}
 #s-who .pg .who-tape{left:150px;top:-20px;width:140px;height:42px}
 #s-who .pg .who-ink{left:0;top:0;width:740px;height:1050px}
-#s-who .pg .who-id{left:64px;top:90px;animation:none}
+#s-who .pg .who-id{left:64px;top:60px;animation:none}
 #s-who .pg .who-nm{font-size:112px;line-height:.95;margin-top:16px}
 #s-who .pg .who-role{font-size:34px;margin-top:24px}
 #s-who .pg .who-tl span{left:90px;transform:translateY(-50%);display:flex;align-items:baseline;gap:14px;font-size:32px;line-height:1;text-align:left}
 #s-who .pg .who-tl b{margin:0 0 0 40px;font-size:18px;display:inline}
+#s-who .pg .who-tl small{top:100%;font-size:27px}
 #s-who .pg .who-tl i{left:8px;top:50%;margin:-8px 0 0;bottom:auto}
 #s-who .pg .who-tl .now{font-size:36px}
-#s-who .pg .who-sticky{left:446px;top:520px;width:236px;padding:22px 22px;font-size:30px;transform:rotate(4deg);animation:none}
+#s-who .pg .who-sticky{left:214px;top:806px;width:320px;padding:22px 24px;font-size:32px;transform:rotate(4deg);animation:none}
 #s-who .pg .who-n1{left:470px;top:126px;font-size:44px}
-#s-who .pg .who-n2{left:64px;top:906px;font-size:62px}
+#s-who .pg .who-n2{left:190px;top:934px;font-size:48px}
 #s-who.pen .who-ink .d1+.d1{transition-delay:.25s;transition-duration:.12s}
 #s-who.pen .who-ink .d{transition-duration:.35s}
-#s-who.pen .who-ink .d2{transition-duration:.7s;transition-delay:.3s}
-#s-who.pen .who-ink .d3{transition-delay:.95s}
-#s-who.pen .who-tl span:nth-child(1){transition-delay:.35s}#s-who.pen .who-tl span:nth-child(2){transition-delay:.5s}
-#s-who.pen .who-tl span:nth-child(3){transition-delay:.65s}#s-who.pen .who-tl span:nth-child(4){transition-delay:.8s}
+#s-who.pen .who-ink .d2{transition-duration:.9s;transition-delay:.3s}
+#s-who.pen .who-ink .d3{transition-delay:1.25s}
+#s-who.pen .who-tl span:nth-child(1){transition-delay:.35s}#s-who.pen .who-tl span:nth-child(2){transition-delay:.48s}
+#s-who.pen .who-tl span:nth-child(3){transition-delay:.61s}#s-who.pen .who-tl span:nth-child(4){transition-delay:.74s}
+#s-who.pen .who-tl span:nth-child(5){transition-delay:.87s}#s-who.pen .who-tl span:nth-child(6){transition-delay:1s}#s-who.pen .who-tl span:nth-child(7){transition-delay:1.13s}
 #s-who.pen .who-n1{transition:clip-path .4s .1s steps(10)}
-#s-who.pen .who-n2{transition:clip-path .5s 1.1s steps(14)}
+#s-who.pen .who-n2{transition:clip-path .5s 1.45s steps(14)}
 #s-who.past .who-ink .d{stroke-dashoffset:0}#s-who.past .who-tl span{opacity:1}
 #s-who.past .who-n1,#s-who.past .who-n2{clip-path:inset(-30px -30px -30px 0)}
 
@@ -1167,7 +1168,7 @@ body.snap .slide *{transition:none!important;animation:none!important}
 .ho-fill{color:var(--pen);background:#F9E3E0}
 .ho-out small{display:block;font:600 19px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ai)}
 .ho-out b{display:block;margin-top:12px;font:600 36px/1.15 var(--mono);letter-spacing:-.02em;color:var(--ai)}
-.ho-out .ho-pen{margin-top:48px}
+.ho-out .ho-pen{margin-top:14px}
 .ho-pen{margin:0;font:700 42px/1.1 var(--hand);color:var(--pen)}
 /* the first sheet: the rules of the room on the left, the six phases (tabs) and what each one leaves behind on the right */
 .ho-rules{left:64px;top:250px;width:840px}
@@ -1229,6 +1230,7 @@ body.snap .slide *{transition:none!important;animation:none!important}
       <figcaption>Shean, Yogyakarta</figcaption>
     </figure>
     <div class="who-note who-n1 abs">that's me</div>
+    <div class="who-sticky abs">daily:<br>Claude + Codex</div>
     <svg class="who-ink abs" viewBox="0 0 740 1050" aria-hidden="true">
       <path class="d d1" pathLength="1" d="M520 196 C 500 214, 486 236, 478 262"/>
       <path class="d d1" pathLength="1" d="M466 244 L 477 265 L 495 250"/>
@@ -1241,20 +1243,22 @@ body.snap .slide *{transition:none!important;animation:none!important}
       <p class="who-role">Tech Lead <span>· DF Labs</span></p>
     </div>
     <svg class="who-ink abs" viewBox="0 0 740 1050" aria-hidden="true">
-      <path class="d d2 ink" pathLength="1" d="M106 516 C 100 580, 112 640, 104 700 S 98 820, 108 880"/>
-      <path class="d d3" pathLength="1" d="M300 838 C 270 816, 140 818, 128 846 C 116 878, 236 900, 300 884 C 340 874, 338 846, 300 834"/>
+      <path class="d d2 ink" pathLength="1" d="M106 440 C 100 480, 112 520, 105 570 S 99 660, 107 720 S 101 830, 106 888"/>
+      <path class="d d3" pathLength="1" d="M330 852 C 250 840, 70 838, 52 874 C 38 916, 250 934, 360 922 C 440 913, 472 890, 452 867 C 432 849, 380 845, 318 853"/>
     </svg>
     <div class="who-tl abs">
-      <span style="top:516px"><i></i><b>2022</b>Bangkit grad</span>
-      <span style="top:638px"><i></i><b>2024</b>intern, Berijalan</span>
-      <span style="top:760px"><i></i><b>2025</b>AstraPay</span>
-      <span style="top:860px" class="now"><i></i><b>2026</b>Tech Lead</span>
+      <span style="top:440px"><i></i><b>2022</b><em>Bangkit student, Android<small>Kotlin, graduated with distinction</small></em></span>
+      <span style="top:510px"><i></i><b>2023</b><em>Bangkit mentor<small>two years teaching Android</small></em></span>
+      <span style="top:580px"><i></i><b>2024</b><em>Frontend intern, Berijalan<small>React, my first web job</small></em></span>
+      <span style="top:650px"><i></i><b>2025</b><em>Full stack, Berijalan<small>frontend + backend</small></em></span>
+      <span style="top:720px"><i></i><b>2025</b><em>Product Developer, AstraPay<small>a year in Jakarta</small></em></span>
+      <span style="top:790px"><i></i><b>2026</b><em>Software Engineer, DF Labs<small>React + Python, with AI</small></em></span>
+      <span style="top:888px" class="now"><i></i><b>2026</b><em>Tech Lead, DF Labs</em></span>
     </div>
-    <div class="who-sticky abs">daily:<br>Claude + Codex</div>
     <div class="who-note who-n2 abs">AI drafts. I decide.</div>
   </div>
   <aside class="notes">
-    <p>I'm Shean, Tech Lead at DF Labs in Yogyakarta. [Point at the line.] Bangkit graduate in 2022, frontend intern at Berijalan in 2024, Product Developer at AstraPay in 2025, Tech Lead since this year. Fast, not senior.</p>
+    <p>I'm Shean, Tech Lead at DF Labs in Yogyakarta. [Point at the line.] I started on Android: a Bangkit student in 2022, then two years as a Bangkit mentor, teaching Android to the next batches. In 2024 I switched to the web as a frontend intern at Berijalan, and soon I was doing the backend too. Then a year as a Product Developer at AstraPay in Jakarta. This year I joined DF Labs as a software engineer, building with AI every day, and a month later I was leading the tech. Fast, not senior.</p>
     <p>Every day I build with Claude and Codex: research, decisions, code. One rule, the thread of today: AI drafts, I decide.</p>
   </aside>
 </section>
@@ -1443,14 +1447,14 @@ body.snap .slide *{transition:none!important;animation:none!important}
 <section class="slide" id="s-ask" data-place="room" data-phase="plan" data-title="Plan · AI asks first">
   <div class="pg" data-page="10">
     <div class="abs" style="left:64px;top:84px;width:612px"><div class="kick">1 of 4</div><h2 class="hl">Make the AI ask before it writes.</h2></div>
-    <div class="abs xcard" style="left:70px;top:320px;width:600px;transform:rotate(-1.2deg)"><i class="tp"></i>
+    <div class="abs xcard" style="left:70px;top:296px;width:600px;transform:rotate(-1.2deg)"><i class="tp"></i>
       <div class="who"><span>Prompt · AI</span></div>
-      <p class="prompt">Read 00-request.md: a WhatsApp chat from Nadia, founder of KILAT.
+      <p class="prompt">Nadia, founder of KILAT, a new sparkling soda, told me: they launch next month, and people on Instagram keep asking where to order. She wants a premium page where they can <span class="nw">pre-order.</span>
 
 Before you write a brief, ask me at most 5 questions whose answers would change the scope. Then wait for my answers.
 …</p>
     </div>
-    <div class="ext abs" style="left:84px;top:756px"><button data-copy="p-ask">Copy prompt</button></div>
+    <div class="ext abs" style="left:84px;top:836px"><button data-copy="p-ask">Copy prompt</button></div>
   </div>
   <div class="pg" data-page="11">
     <div class="paper sheet abs tape qa-sheet" style="left:64px;top:150px;width:612px;transform:rotate(.7deg)">
@@ -1469,6 +1473,7 @@ Before you write a brief, ask me at most 5 questions whose answers would change 
       background-image:linear-gradient(#E0766E 0 0);background-size:100% 2px;background-position:0 64px;background-repeat:no-repeat}
     .xcard .who{margin-bottom:26px}
     .xcard .prompt{font-size:21px;line-height:1.5}
+    .xcard .nw{white-space:nowrap}
     .xcard .tp{position:absolute;left:40%;top:-14px;width:120px;height:30px;background:rgba(205,216,234,.85);transform:rotate(-3deg)}
     #s-ask .qa-sheet{padding:40px 44px 34px}
     .qa{list-style:none;margin:0;padding:0;counter-reset:q}
@@ -1478,7 +1483,7 @@ Before you write a brief, ask me at most 5 questions whose answers would change 
     .qa b{font:700 36px/1.1 var(--hand);color:var(--pen);margin-top:4px}
   </style>
   <aside class="notes">
-    <p>Prompt 1 in kit/PROMPTS.md (the Copy prompt button copies all of it). Our answers are there too, to paste after the AI's questions.</p>
+    <p>Prompt 1 in kit/PROMPTS.md (the Copy prompt button copies all of it). No file to attach: we tell the AI Nadia's problem in the chat, in a sentence or two, the way she told it to us. Our answers are there too, to paste after the AI's questions.</p>
     <p>Full questions the AI asked: who should pre-order first (IG followers, cafés, resellers)? What number makes the launch a success? Take payment now, or reserve and pay on delivery? What does “premium” mean to your buyers? Is 3D needed, and must it run on cheap laptops? Team answers: IG followers 18–30 in Jakarta + Bandung; 500 pre-orders in 30 days; reserve now, pay on delivery; it looks ice cold, like an ad; yes, the can is the star, a website first, on a laptop.</p>
     <p>The single most useful prompting habit for beginners: don't ask the AI to do the work yet. Ask it to ask you. (Point at the prompt card.)</p>
     <p>The AI came back with five questions. They are exactly the holes we circled in Nadia's chat, plus two more.</p>
@@ -1492,7 +1497,7 @@ Before you write a brief, ask me at most 5 questions whose answers would change 
     <div class="abs" style="left:64px;top:84px;width:612px"><div class="kick">2 of 4</div><h2 class="hl">AI drafts. We cut.</h2></div>
     <div class="paper sheet abs tape brief-sheet" style="left:64px;top:236px;width:612px;transform:rotate(.6deg)">
       <svg class="abs brief-brace" viewBox="0 0 60 190" aria-hidden="true"><path d="M8 6 C 34 8, 30 40, 32 80 C 33 92, 40 95, 52 96 C 40 97, 33 102, 32 114 C 30 150, 34 182, 8 184"/></svg>
-      <h4>KILAT pre-order page · Brief v0.1</h4><div class="meta">drafted by AI · red pen by Shean</div>
+      <h4>KILAT pre-order page · Brief v0.1</h4><div class="meta">drafted by AI · red pen by you</div>
       <div class="k">Goal</div><p><span class="ring">500 pre-orders in 30 days</span></p>
       <div class="k">Feel in 5 seconds</div><p>“That looks ice cold. I want one.”</p>
       <div class="k">Scope</div>
@@ -1557,7 +1562,7 @@ Before you write a brief, ask me at most 5 questions whose answers would change 
   <aside class="notes">
     <p>Prompt 2 in kit/PROMPTS.md (Copy prompt, top right): “Read context/01-brief.md. Break it into tasks small enough for one person in one day. Tag each: design, frontend, data, API, QA. Write each task on one line as [tag] task.” The AI proposed 15 cards.</p>
     <p>Notice what a pre-order page really is: design work and frontend work, but also a database table for the orders, an API that saves one, and checking. Beginners often think “a website” is one task. It's fifteen.</p>
-    <p>Then the human decision. Seven cards go into version 1, this week: the design, the can, the splash, the laptop layout, a Pre-order button that opens WhatsApp, and the check. [The dotted arrow.] The pre-order form moves to version 2, with the preorders table and POST /api/preorder: Nadia already takes orders on WhatsApp, so version 1 needs no server at all. Five move to Later: payment, accounts, the dashboard, the blog, and an A/B test. And no mobile version yet: it's iteration 3, once the website proves the feeling.</p>
+    <p>Then the human decision. Seven cards go into version 1, this week: the design, the can, the splash, the website layout, a Pre-order button that opens WhatsApp, and the check. [The dotted arrow.] The pre-order form moves to version 2, with the preorders table and POST /api/preorder: Nadia already takes orders on WhatsApp, so version 1 needs no server at all. Five move to Later: payment, accounts, the dashboard, the blog, and an A/B test. And no mobile version yet: it's iteration 3, once the website proves the feeling.</p>
     <p>[The red note under the seven.] The seven don't stay on the board. They go into SOLUTIONING.md as tasks T-1 to T-7 (in the kit: context/03-solutioning.md), and the three v2 cards go in as its Version 2 list. That file is what every agent reads, so the board's decision becomes the agents' scope.</p>
     <p>[Hover a card to lift it.]</p>
   </aside>
@@ -1931,7 +1936,7 @@ Before you write a brief, ask me at most 5 questions whose answers would change 
   </div>
   <aside class="notes">
     <p>All you do is talk to one agent, the orchestrator. [The red line.] You say one sentence: build v1 of the KILAT page. It reads SOLUTIONING.md, where the decisions and the version 1 tasks T-1 to T-7 are written, and the rest of the context from our earlier phases, the six files in the folder from Plan and Design. Then it spawns one agent per group of tasks, each with a prompt like the one on the next slide.</p>
-    <p>[The purple lines branch out.] Three agents here, each with its task numbers. Agent 1, T-4 to T-6: the hero, the 3D can, the splash and the laptop layout. Agent 2, T-3: the Pre-order step, packs and a wa.me link that opens WhatsApp with the order text filled in. No server: the form and its API are version 2. Agent 3, T-7, only checks: it opens the page on a small laptop and on a big screen and runs the five Done-when checks from the brief, with a screenshot each. Every prompt points at the same folder and says when its part is done. T-1 and T-2, the design work, were done in Design.</p>
+    <p>[The purple lines branch out.] Three agents here, each with its task numbers. Agent 1, T-4 to T-6: the hero, the 3D can, the splash and the website layout. Agent 2, T-3: the Pre-order step, packs and a wa.me link that opens WhatsApp with the order text filled in. No server: the form and its API are version 2. Agent 3, T-7, only checks: it opens the page on a small laptop and on a big screen and runs the five Done-when checks from the brief, with a screenshot each. Every prompt points at the same folder and says when its part is done. T-1 and T-2, the design work, were done in Design.</p>
     <p>You don't write those three prompts; you read them. In Claude Code these are subagents (Codex and OpenCode can do the same; you'll use OpenCode's in the hands-on). The kit's 07-agent-prompt.md is the single-agent version: one prompt for all of it, which is also fine for a page this size.</p>
     <p>[Next: Agent 1's prompt lifts off and becomes the card on the next page.] This is one of the prompts the orchestrator wrote. Let's read it.</p>
   </aside>
@@ -1988,7 +1993,7 @@ Before you write a brief, ask me at most 5 questions whose answers would change 
       <div class="pl">Version 1 of the KILAT pre-order page is built.</div>
       <div class="bc-files"><b>+ product.js</b><em>935 lines</em><b>+ index.html</b><em>418 lines</em></div>
     </div>
-    <p class="abs redline wr bc-tick" style="--d:.25s;--t:.7s;--n:24">reply → orchestrator,<br>ticks T-4, T-5, T-6 in SOLUTIONING.md</p>
+    <p class="abs redline wr bc-tick" style="--d:.25s;--t:.7s;--n:24">reply → orchestrator,<br>ticks 3 tasks off the to-do list</p>
     <p class="abs redline wr bc-next" style="--d:1s;--t:.6s;--n:22">so what do we do? → our next phase: Test</p>
   </div>
   <aside class="notes">
@@ -2304,8 +2309,8 @@ Before you write a brief, ask me at most 5 questions whose answers would change 
     <p class="ho-key"><span class="ai">purple = AI</span> · <span class="pen">red = human</span></p>
     <div class="ho-rules">
       <div><b>Teams of two.</b><p class="pen-n wr" style="--d:.2s;--t:.45s;--n:14">driver types · judge judges · swap every phase</p></div>
-      <div><b>Your own problem first.</b><p class="pen-n wr" style="--d:.7s;--t:.45s;--n:14">request.md: 3–5 lines, like a client's WhatsApp</p><small>Nadia's chat (example/request.md) is only the example</small></div>
-      <div><b>OpenCode + the account you were given.</b><small>opened in hands-on/ · $20 budget; the hands-on costs under $1</small></div>
+      <div><b>Your own problem first.</b><p class="pen-n wr" style="--d:.7s;--t:.45s;--n:14">tell it to the AI in your own words</p><small>the way a client told it to you · Nadia's is only the example</small></div>
+      <div><b>OpenCode + the account you were given.</b><small>opened in hands-on/ · $20 budget</small></div>
       <div><b>Today: version 1, one web page.</b><small>server, API, mobile: later</small></div>
     </div>
     <div class="ho-six">
@@ -2322,9 +2327,9 @@ Before you write a brief, ask me at most 5 questions whose answers would change 
   <aside class="notes">
     <p>Now it's your turn. Everything is in kit/hands-on/HANDS-ON.md: three phases, Plan, Design and Implement, every prompt in order, and the Copy prompt button on each of the next sheets copies the exact text.</p>
     <p>Teams of two. One person types the prompt, the driver. The other judges what comes back, the judge. Swap after every phase.</p>
-    <p>Step 0, no AI, about five minutes: write request.md in the hands-on folder. Your own problem, three to five lines, the way a real client would send it on WhatsApp: who has the problem, what they want, by when. Keep it to something one web page could solve. Nadia's chat in example/request.md is only the example; copy it if you're stuck.</p>
+    <p>Your own problem first: one a client, or a potential client, told you. There is no file to write. In Plan, the driver tells it to the AI in the chat, in their own words, the way the client told it: who they are, what's wrong, what they want. Keep it to something one web page could solve. Nadia's problem from the talk is only the example; use it if you're stuck.</p>
     <p>One file matters more than the rest: SOLUTIONING.md. You write it in Plan. It holds every decision with its why, the tasks for version 1, what comes later, and a change log. Every agent reads it before it touches the project, so it can work without asking you, and every phase after Plan adds to it.</p>
-    <p>Setup: OpenCode, logged in to the account you were given, opened in the hands-on folder (cd hands-on, then type opencode); pick the model I name on screen. Node 18 or newer, no npm install anywhere. Today is version 1 only: one website landing page with no server, its main action a link (WhatsApp, email, a form link), the way KILAT's Pre-order opens WhatsApp. You're done when it runs on http://localhost:3000. Test, Deploy and Maintain stay what you saw in the talk; the server, the API and a mobile version come later. Each account has a $20 budget; in our dry runs the whole hands-on cost about 10 to 15 cents, so it is plenty. Still, ask for no extras until the page runs.</p>
+    <p>Setup: OpenCode, logged in to the account you were given, opened in the hands-on folder (cd hands-on, then type opencode); pick the model I name on screen. Node 18 or newer, no npm install anywhere. Today is version 1 only: one website landing page with no server, its main action a link (WhatsApp, email, a form link), the way KILAT's Pre-order opens WhatsApp. You're done when it runs on http://localhost:3000. Test, Deploy and Maintain stay what you saw in the talk; the server, the API and a mobile version come later. Each account has a $20 budget, which is plenty for today. Still, ask for no extras until the page runs.</p>
     <p>Timing: about 10 minutes per phase, Plan a little longer, about 40 minutes in all. I'll call each phase and put its sheet up.</p>
     <p>Watch for: problems that are too big (a whole marketplace, a login system); help them cut it to one screen and one action. Teams where one person does everything; make them swap.</p>
   </aside>
@@ -2337,7 +2342,7 @@ Before you write a brief, ask me at most 5 questions whose answers would change 
     <p class="ho-key"><span class="ai">purple = AI</span> · <span class="pen">red = human</span></p>
     <div class="ho-g ho-pz">
       <div class="hocard" data-prompt="p-ho-plan"><div class="who"><span>Prompt</span><span class="ext"><button data-copy="p-ho-plan">Copy prompt</button></span></div>
-        <p class="prompt">Read request.md: a message from a client.
+        <p class="prompt">A client told me this problem: &lt;tell it in your own words: who they are, what's wrong, what they want&gt;.
 Before you write anything, ask me at most 5 questions whose answers would change the scope. Then wait.</p></div>
       <div class="ho-out"><small>AI makes</small><b>≤ 5 questions</b></div>
       <p class="ho-pen ho-span wr" style="--d:.2s;--t:.5s;--n:16">Answer its questions as the client would. End your answer with:</p>
@@ -2347,8 +2352,8 @@ Before you write anything, ask me at most 5 questions whose answers would change
     </div>
   </div>
   <aside class="notes">
-    <p>Phase 1, Plan. It takes two sheets; this is the first. About 6 minutes for this half. The driver pastes the first prompt. The AI reads request.md and must ask at most five questions, then wait. It must not write anything yet.</p>
-    <p>Answer its questions as the client would: you wrote the request, you know what you meant. Then end your answer with the second prompt; that's when the AI writes brief.md: the goal as a number, who it's for, the feel in 5 seconds (the one sentence a visitor should think, like KILAT's "That looks ice cold. I want one."), in and out of scope, and four "Done when" checks. Version 1 has no server: its main action is a link, like KILAT's WhatsApp button. The server, its API and a mobile version come later.</p>
+    <p>Phase 1, Plan. It takes two sheets; this is the first. About 6 minutes for this half. The driver pastes the first prompt and replaces the part in angle brackets with the client's problem, told in their own words. The AI must ask at most five questions, then wait. It must not write anything yet.</p>
+    <p>Answer its questions as the client would: you heard the problem, you know what they meant. Then end your answer with the second prompt; that's when the AI writes brief.md: the goal as a number, who it's for, the feel in 5 seconds (the one sentence a visitor should think, like KILAT's "That looks ice cold. I want one."), in and out of scope, and four "Done when" checks. Version 1 has no server: its main action is a link, like KILAT's WhatsApp button. The server, its API and a mobile version come later.</p>
     <p>The judge reads brief.md and crosses out one thing that v1 doesn't need. Don't swap yet: Plan has one more prompt, on the next sheet.</p>
     <p>Watch for: an AI that skips the questions and writes straight away (tell them to say "ask first, then wait"); goals with no number; "Done when" checks nobody could mark true or false.</p>
   </aside>
@@ -2439,7 +2444,7 @@ When all have reported: serve public/ on http://localhost:3000 and open it there
 <div id="overview"><ol id="ov"></ol></div>
 <div id="zoom"><div class="bar"><span id="zoom-t"></span><button id="zoom-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><div class="frame" id="zoom-f"></div></div>
 
-<template id="p-ask">Read 00-request.md: a WhatsApp chat from Nadia, founder of KILAT.
+<template id="p-ask">Nadia, founder of KILAT, a new sparkling soda, told me: they launch next month, and people on Instagram keep asking where to order. She wants a premium page where they can pre-order.
 
 Before you write a brief, ask me at most 5 questions whose answers would change the scope. Then wait for my answers.
 
@@ -2447,7 +2452,7 @@ After I answer, write a one-page brief: the goal as a number, who it is for, wha
 <template id="p-board">Read context/01-brief.md. Break it into tasks small enough for one person in one day. Tag each: design, frontend, data, API, QA. Write each task on one line as [tag] task.</template>
 <template id="p-c8">Read context/01-brief.md and context/04-hmw.md, and look at can.png: our real can. Design 8 hero sections for the KILAT pre-order page, each one an answer to the How Might We. Same can in every frame (use can.png, embedded in the HTML as a base64 data URI), same copy length, each a different art direction. Two are our sketches: (1) the can turns and a splash bursts around it; (2) the can drops into a lake at sunset. Add six more. Make one HTML file, concepts.html, with no CDN and no other image files: the 8 as a 4×2 grid of 16:9 frames, each drawn with HTML, CSS and SVG and labelled with a name and one line on the idea.</template>
 <template id="p-proto">Read context/01-brief.md and look at context/05-winner.png, the concept we chose (Split Second). Build a clickable prototype of this hero as one self-contained HTML file, prototype.html: no CDN, no server, no image files. It is a website landing page for a laptop screen, 1440 px wide. Include the pre-order step: pick packs (1–10) and see the WhatsApp message it would send, e.g. &quot;Hi KILAT, I want 2 packs.&quot; Nothing is sent.</template>
-<template id="p-ho-plan">Read request.md: a message from a client.
+<template id="p-ho-plan">A client told me this problem: &lt;tell it in your own words: who they are, what&#x27;s wrong, what they want&gt;.
 Before you write anything, ask me at most 5 questions whose answers would change the scope. Then wait.</template>
 <template id="p-ho-brief">Now write brief.md, one page: the goal as a number, who it is for, &quot;Feel in 5 seconds&quot; (what a visitor should think), in and out of scope for version 1, and &quot;Done when&quot;: 4 true-or-false checks. Version 1: one landing page for a laptop screen, no server, its main action a link. Server, API, mobile: later.</template>
 <template id="p-ho-sol">Read brief.md. Write SOLUTIONING.md, the file any agent reads before it works on this project, so it never has to ask us. Sections:
@@ -4826,7 +4831,7 @@ const t="170",e={LEFT:0,MIDDLE:1,RIGHT:2,ROTATE:0,DOLLY:1,PAN:2},n={ROTATE:0,PAN
 
   // ---------- Kanban board (Plan): paper index cards
   const TYPE = { design: ['Design', '#0F8B8D'], front: ['Frontend', '#2F6FE0'], data: ['Data', '#112D69'], api: ['API', '#6B3FA8'], qa: ['QA', '#8A94A6'] };
-  const V1 = [['Hero design ×8', 'design'], ['5-second test', 'design'], ['Pre-order → WhatsApp', 'front'], ['3D can, built in code', 'front'], ['Splash on load', 'front'], ['Laptop layout, 1440\u00a0px', 'front'], ['Check acceptance list', 'qa']];
+  const V1 = [['Hero design ×8', 'design'], ['5-second test', 'design'], ['Pre-order → WhatsApp', 'front'], ['3D can, built in code', 'front'], ['Splash on load', 'front'], ['Website layout, 1440\u00a0px', 'front'], ['Check acceptance list', 'qa']];
   const V2 = [['Pre-order form', 'front'], ['preorders table', 'data'], ['POST /api/preorder', 'api']];   // the next iteration: the form moved here from v1
   const LATER = [['Online payment, QRIS', 'api'], ['User accounts', 'front'], ['Admin dashboard', 'front'], ['Blog + recipes', 'front'], ['A/B: Split vs Splash', 'design']];
   const board = document.getElementById('board'), board2 = document.getElementById('board2');
@@ -4839,7 +4844,7 @@ const t="170",e={LEFT:0,MIDDLE:1,RIGHT:2,ROTATE:0,DOLLY:1,PAN:2},n={ROTATE:0,PAN
     board.innerHTML = `<div class="abs bh" style="left:64px;top:252px">v1 · this week</div><svg class="abs" style="left:62px;top:304px" width="300" height="14" fill="none" stroke="#112D69" stroke-width="3" stroke-linecap="round"><path d="M3 8 C 80 2, 190 12, 290 5"/></svg>
       <div class="abs redline" style="left:372px;top:246px;font-size:50px;transform:rotate(-4deg)">7 ✓</div>` +
       V1.map((c, i) => note(c, ...P1[i])).join('') +
-      `<div class="abs redline" style="left:64px;top:930px;font-size:31px;white-space:nowrap;transform:rotate(-1deg)">the 7 → SOLUTIONING.md, the tasks every agent reads</div>` +
+      `<div class="abs redline" style="left:64px;top:930px;font-size:31px;white-space:nowrap;transform:rotate(-1deg)">these 7 become the AI's to-do list for v1</div>` +
       `<svg class="abs" style="left:300px;top:760px" width="440" height="90" fill="none" stroke="#5F6879" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10"><path d="M10 40 C 120 62, 300 66, 440 52"/></svg>
        <div class="abs pencil" style="left:540px;top:742px;transform:rotate(-2deg)">moved to v2</div>`;
     const P2 = [[64, 262, 2.2, 186], [282, 246, -2.4, 180], [494, 258, 1.6, 184], [92, 452, -1.3, 184], [318, 444, 2.8, 186]];
@@ -4872,7 +4877,7 @@ const t="170",e={LEFT:0,MIDDLE:1,RIGHT:2,ROTATE:0,DOLLY:1,PAN:2},n={ROTATE:0,PAN
        <svg class="abs" style="left:846px;top:462px" width="40" height="40" fill="none" stroke="#5F6879" stroke-width="3" stroke-linecap="round"><path d="M22 18 L8 8 M22 18 L6 28"/></svg>
        <div class="abs pencil" style="left:420px;top:516px;transform:rotate(-3deg)">moved to v2</div>`;
     LATER.forEach((c, i) => { h += card(c, 1190 + (i % 2) * 250 + jx(), 92 + Math.floor(i / 2) * 175 + jy() + (i % 2 ? 40 : 0), i + 4, { cls: 'later', w: 236 }); });
-    h += `<div class="abs redline" style="left:0;top:616px;white-space:nowrap;transform:rotate(-1deg)">the 7 → SOLUTIONING.md, the tasks every agent reads</div>`;
+    h += `<div class="abs redline" style="left:0;top:616px;white-space:nowrap;transform:rotate(-1deg)">these 7 become the AI's to-do list for v1</div>`;
     board.innerHTML = h;
   }
 
@@ -4920,8 +4925,8 @@ const t="170",e={LEFT:0,MIDDLE:1,RIGHT:2,ROTATE:0,DOLLY:1,PAN:2},n={ROTATE:0,PAN
       : [['splash', 2, 'cold, but loud:<br>A/B test later', 20, 10, 2.2], ['wipe', 2, 'the can waits<br>for a wipe', 340, 236, -1.6], ['crack', 1, 'the button hides<br>behind a click', 30, 450, 1.2]];
     votes.innerHTML = RUN.map(([id, n, why, x, y, r]) => { const c = C.list.find((o) => o.id === id) || { name: id };
       return `<figure class="vp stk" data-id="${id}" style="left:${x}px;top:${y}px;transform:rotate(${r}deg);--d:${(0.1 + x / 2000 + y / 2000).toFixed(2)}s"><img src="${still(id)}" alt="${c.name}"><span class="vdots">${'<i></i>'.repeat(n)}</span><figcaption>${c.name}<span class="vn">${n} of 10</span></figcaption><p class="redline">${why}</p></figure>`; }).join('') +
-      (window.SPACE ? '<p class="pencil wr" style="position:absolute;left:340px;top:640px;margin:0;transform:rotate(-2deg);--d:.9s">+ 4 more: 1 dot between them</p>'
-        : '<p class="pencil" style="position:absolute;left:350px;top:672px;margin:0;transform:rotate(-2deg)">+ 4 more: 1 dot between them</p>');
+      (window.SPACE ? '<p class="pencil wr" style="position:absolute;left:340px;top:640px;margin:0;transform:rotate(-2deg);--d:.9s">the other 4: one vote between them</p>'
+        : '<p class="pencil" style="position:absolute;left:350px;top:672px;margin:0;transform:rotate(-2deg)">the other 4: one vote between them</p>');
     votes.querySelectorAll('.vp').forEach((f) => f.addEventListener('click', () => openZoom(f.dataset.id, f.querySelector('img'))));
   }
   // fallbacks when the live concept is unavailable: the slots show the still

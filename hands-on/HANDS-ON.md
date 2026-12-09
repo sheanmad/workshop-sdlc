@@ -7,16 +7,8 @@ AI does the volume. You start it, and you judge it.
 - OpenCode, logged in to the account you were given. Pick the model the host names on screen.
 - Node 18 or newer (`node -v`). No npm install anywhere.
 - Open OpenCode in this folder: `cd hands-on`, then `opencode`. Every prompt reads and writes files here.
-- Budget: $20 on your account. The whole hands-on cost about $0.10 in our dry runs; the prompts are kept small on purpose. Keep v1 tiny and don't ask for extras until your page runs.
+- Budget: $20 on your account. The prompts are kept small on purpose. Keep v1 tiny and don't ask for extras until your page runs.
 - Today is version 1 only, like the KILAT example: one website landing page with no server, its main action a link (WhatsApp, email, a form link). A server with an API (version 2) and a mobile version come later.
-
-```
-hands-on/
-  HANDS-ON.md      this file
-  request.md       YOUR problem (you write it in step 0)
-  example/
-    request.md     Nadia's chat, the KILAT example from the talk
-```
 
 What you end with: `brief.md`, `SOLUTIONING.md` (the rules and the tasks for version 1, and what comes later), `design-a.html` / `design-b.html` / `design-c.html` (three directions), `prototype.html`, and `public/index.html` running on http://localhost:3000.
 
@@ -24,15 +16,12 @@ What you end with: `brief.md`, `SOLUTIONING.md` (the rules and the tasks for ver
 
 ---
 
-## 0 · Write the request (no AI)
-
-Write `request.md`: 3 to 5 lines, the way a real client would send it on WhatsApp. Who has the problem, what they want, by when. Keep it to something one web page could solve.
-Stuck? Copy `example/request.md` (Nadia wants a pre-order page for her soda).
-
 ## 1 · Plan: ask, brief, then the tasks
 
+Your own problem: one a client (or a potential client) told you. No file to write first: you tell it to the AI in the chat, in your own words, the way they told it to you. Keep it to something one web page could solve. Stuck? Use Nadia's problem from the talk: KILAT, a new soda, launches next month and wants a premium page where people can pre-order.
+
 ```text
-Read request.md: a message from a client.
+A client told me this problem: <tell it in your own words: who they are, what's wrong, what they want>.
 Before you write anything, ask me at most 5 questions whose answers would change the scope. Then wait.
 ```
 
