@@ -560,6 +560,9 @@ body.travel-on .tslot:not([data-slot=tile]),body.travel-on.travel-fly .tslot{vis
 @keyframes tt-pulse{50%{opacity:.55}}
 @media (prefers-reduced-motion:reduce){#talktimer.red.run{animation:none}}
 
+/* hands-on (slides 33+) has no timer: hide the clock there */
+#talktimer.ho{display:none!important}
+
 </style>
 <style>
 /* Cold-open film · all styles scoped under .cf · one linen desk, one camera */
@@ -4675,7 +4678,7 @@ const t="170",e={LEFT:0,MIDDLE:1,RIGHT:2,ROTATE:0,DOLLY:1,PAN:2},n={ROTATE:0,PAN
       toggle() { if (!st.on) return api.start(); st.paused = !st.paused; relane(); },
       reset() { st = blank(); try { localStorage.removeItem(KEY); } catch {} at = cur; shown = ''; paint(); },
       slide(i) { if (i === at) return; at = i; relane(); },
-      text: () => (st.on ? talkText(true) + (at > lastTalk ? ` · Hands-on ${mmss(secs('ho'))}` : '') + (st.paused ? ' · paused' : '') : 'Talk timer not started'),
+      text: () => (st.on ? (at > lastTalk ? 'Hands-on' : talkText(true)) + (st.paused ? ' · paused' : '') : 'Talk timer not started'),
       level: () => { const t = secs('talk'); return t >= RED ? 'red' : t >= AMBER ? 'amber' : ''; },
       get state() { return JSON.parse(JSON.stringify(st)); },
     };
