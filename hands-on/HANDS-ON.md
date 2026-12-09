@@ -4,7 +4,7 @@ Teams of two. One person types the prompt (the driver), the other judges the res
 AI does the volume. You start it, and you judge it.
 
 ## Before you start
-- OpenCode, logged in to the account you were given. Pick the model the host names on screen.
+- OpenCode, logged in to the account you were given. Pick any model you like: it's part of what you learn. Note what it costs and how long it takes.
 - Node 18 or newer (`node -v`). No npm install anywhere.
 - Open OpenCode in this folder: `cd hands-on`, then `opencode`. Every prompt reads and writes files here.
 - Budget: $20 on your account. The prompts are kept small on purpose. Keep v1 tiny and don't ask for extras until your page runs.
